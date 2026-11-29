@@ -5,9 +5,11 @@ import Icon from "../components/Icon.astro";
 import HeroRing from "../components/HeroRing.astro";
 import { site, collections, home, groupUrl, collectionUrl, vtName, countLabel, abs, meta } from "../lib/art";
 import { getImage } from "astro:assets";
+import art from "../data/art.json";
 import { allCollectionsList } from "../lib/seo";
 
 const [first, last] = site.name.split(" ");
+const sigRatio = (art.signature.width / art.signature.height).toFixed(3);
 // Posters for bands that play a video (shown until it loads, and for reduced motion).
 const posters: Record<string, string> = {};
 for (const c of collections) if (c.coverVideo) posters[c.slug] = (await getImage({ src: meta(c.coverVideo.poster), width: 1600, format: "webp" })).src;
@@ -18,8 +20,20 @@ const coverAlt = (c: (typeof collections)[number]) => c.groups.find((g) => g.slu
   fullTitle
   title={`${site.name} | Artist, creature and character designer`}
   description="Joshua Lindenblatt is a Canadian artist and graphic designer. Explore his creature and character design, illustration, the WYLD speculative biology compendium, graphic design and commissions."
+  intro
   jsonld={[{ "@type": "WebPage", "@id": abs("/"), url: abs("/"), name: site.name, about: { "@id": abs("/#joshua") }, mainEntity: allCollectionsList() }]}
 >
+  <div class="welcome" data-welcome slot="intro" aria-hidden="true">
+    <div class="door door-l"></div>
+    <div class="door door-r"></div>
+    <div class="welcome-in">
+      <p class="welcome-kicker">Joshua Lindenblatt</p>
+      <span class="welcome-sig" style={`--sig-ratio:${sigRatio}`}><span class="sig-ghost"></span><span class="sig-ink" data-welcome-ink></span></span>
+      <p class="welcome-line">Welcome to my gallery.</p>
+      <p class="welcome-count"><span>Preparing the room</span> <span class="welcome-num" data-welcome-num>0</span>%</p>
+    </div>
+  </div>
+
   <section class="hero" aria-labelledby="hero-name">
     <HeroRing />
     <div class="collage" data-collage>
@@ -100,4 +114,5 @@ const coverAlt = (c: (typeof collections)[number]) => c.groups.find((g) => g.slu
     </div>
   </section>
 </Base>
+<script src="../scripts/welcome.ts"></script>
 <script src="../scripts/ring.ts"></script>

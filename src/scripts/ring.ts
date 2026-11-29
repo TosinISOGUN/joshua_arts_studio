@@ -135,5 +135,10 @@ if (room && stage && ring && wallText) {
     else stop();
   };
   wide.addEventListener("change", activate);
-  activate();
+  // On a first visit the welcome screen plays first; the works slide in as its doors open.
+  if (document.documentElement.classList.contains("intro")) {
+    if (wide.matches) layout();   // place the works now so their pictures load behind the welcome screen
+    document.addEventListener("welcome:open", activate, { once: true });
+  }
+  else activate();
 }

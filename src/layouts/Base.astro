@@ -16,8 +16,9 @@ interface Props {
   theme?: "paper" | "night";
   page?: string;            // nav highlight
   fullTitle?: boolean;
+  intro?: boolean;          // home only: the welcome screen before the gallery opens
 }
-const { title, description, image = abs("/og/home.jpg"), imageAlt = `Artwork by ${site.name}`, type = "website", jsonld = [], theme = "paper", page = "", fullTitle = false } = Astro.props;
+const { title, description, image = abs("/og/home.jpg"), imageAlt = `Artwork by ${site.name}`, type = "website", jsonld = [], theme = "paper", page = "", fullTitle = false, intro = false } = Astro.props;
 const canonical = abs(Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "") || "/");
 const docTitle = fullTitle ? title : `${title} | ${site.name}`;
 const graph = { "@context": "https://schema.org", "@graph": [website(), person(), ...jsonld] };
@@ -58,9 +59,11 @@ const year = new Date().getFullYear();
   <link rel="sitemap" href="/sitemap.xml" />
   <script type="application/ld+json" set:html={JSON.stringify(graph)} />
   <script is:inline>document.documentElement.classList.add("js")</script>
+  {intro && <script is:inline>try { if (!sessionStorage.getItem("welcomed")) { var d = document.documentElement; d.classList.add("intro"); setTimeout(function () { d.classList.remove("intro"); }, 11000); } } catch (e) {}</script>}
   <slot name="head" />
 </head>
 <body>
+  <slot name="intro" />
   <a class="skip" href="#main">Skip to content</a>
   <header class="hd" data-hd>
     <div class="wrap hd-in">
