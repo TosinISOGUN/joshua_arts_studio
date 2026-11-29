@@ -65,7 +65,7 @@ const coverAlt = (c: (typeof collections)[number]) => c.groups.find((g) => g.slu
     <div class="sel-grid">
       {home.selected.map(({ c, g, img }, n) => (
         <a class={`sel-${"abc"[n]}`} href={groupUrl(c.slug, g.slug)} data-reveal>
-          <span class="print"><Pic file={img.file} alt={img.alt} sizes={n === 0 ? "(max-width: 1023px) 92vw, 56vw" : "(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 32vw"} vt={vtName(c.slug, g.slug)} /></span>
+          <span class="print"><Pic file={img.file} alt={img.alt} sizes={n === 0 ? "(max-width: 1023px) 92vw, 48vw" : "(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 24vw"} vt={vtName(c.slug, g.slug)} /></span>
           <span class="cap"><b>{g.title}</b><span>{g.year}</span></span>
         </a>
       ))}
