@@ -13,10 +13,16 @@ Portfolio site for Joshua Lindenblatt, artist and graphic designer. Built with A
 
 ## How the content works
 
-- **Artwork** lives in `src/assets/art/<collection>/<group>/NN.webp` with its details in `src/data/art.json`. Both are written by `scripts/prepare-art.mjs` from Joshua's original folders, which sit outside the repository at `../assets/web_artwork/<Category>/<Category>/<Title. Year. Medium>/`. A folder is one work; a folder with several images is shown as one set.
-- **Hand-kept details** are in `content/art-meta.json`: collection order and text, title fixes, image order inside a set, the home page picks, and the alt text for every image (keyed by original file name). Add alt text there for any new image.
-- **Site text** (bio, skills, education, tools, commissions, contact) is in `src/data/site.json`.
-- `src/lib/art.ts` is the only place that reads these files. When Sanity is connected, it changes and the pages stay the same.
+- **All content lives in Sanity** (project `6r5xr1xl`, dataset `production`): collections, works and their images, reviews, and the site's text. Joshua edits it at `/dashboard`; **Publish** there rebuilds the site.
+- `src/lib/art.ts` is the only place that reads Sanity, once per build. The dataset is public (it holds only what the site shows), so the build needs no token.
+- `scripts/frame-ring.mjs` runs before each build and draws frames onto the works chosen for the home page ring (`src/assets/ring/`).
+- `scripts/import-to-sanity.mjs` and `scripts/prepare-art.mjs` were used once to move Joshua's original folders into Sanity. They are kept for reference.
+
+## Dashboard
+
+- `src/pages/dashboard.astro` loads the React app in `src/dashboard/`.
+- `worker/index.ts` is its server: `/api/*` reads and writes Sanity with a token held as a Cloudflare secret, and checks the Cloudflare Access sign-in on every request. Only `siteSettings`, `collection-*` and `artwork-*` documents can be changed.
+- Local development: `npm run build`, then `npx wrangler dev`. `.dev.vars` (not in git) holds `DEV_NO_AUTH=1` and a Sanity token.
 
 ## SEO
 
@@ -24,10 +30,11 @@ Every page has its own title, description, canonical URL and share image (`publi
 
 ## Hosting
 
-- **Preview:** Vercel. `vercel.json` sends `noindex` so the preview stays out of search results.
-- **Production (planned):** Cloudflare Pages on joshstudio.org. `public/_headers` holds the headers there; no `noindex`.
+- **Cloudflare Workers** (`wrangler.jsonc`): static site plus the Worker for `/api/*` and `/media/*`. Cloudflare builds and deploys on every push to `dev`.
+- **Preview now:** https://joshua-arts-studio.oluwatomisinisogun.workers.dev, behind a Cloudflare Access sign-in and `noindex` (`public/_headers`).
+- **Launch:** joshstudio.org on Joshua's own accounts. Every step is in [HANDOVER.md](HANDOVER.md).
 
 ## Still to come
 
-- Sanity as the content store, a private `/dashboard` for Joshua (Cloudflare Access login), and publishing that rebuilds the site.
-- The enquiry form currently opens the visitor's email app; it can send directly once the Cloudflare account exists.
+- The enquiry form opens the visitor's email app; it could send directly instead.
+- Dashboard: uploading videos, and showing one work in two collections.
