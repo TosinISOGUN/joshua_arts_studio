@@ -130,7 +130,9 @@ const year = new Date().getFullYear();
           </ul>
         </div>
       </div>
-      <p class="ft-small">&copy; {year} {site.name}, {site.studio}</p>
+      {/* Easter egg: the © opens Joshua's dashboard. Looks like plain text; kept out of tab order and screen readers
+          (it is his private shortcut, and the dashboard still asks for a sign-in). */}
+      <p class="ft-small"><a class="egg" href="/dashboard" rel="nofollow" tabindex="-1" aria-hidden="true">&copy;</a> {year} {site.name}, {site.studio}</p>
     </div>
   </footer>
   <script src="../scripts/site.ts"></script>

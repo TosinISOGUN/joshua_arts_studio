@@ -362,6 +362,8 @@ a:hover > .print.stack::after { transform: rotate(3.5deg) translate(12px, 6px); 
 .ft-cols a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; overflow-wrap: anywhere; }
 .ft-cols a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .ft-small { grid-column: 1 / -1; margin: 0; padding-top: 24px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+/* The secret door to the dashboard: indistinguishable from the text around it */
+.egg, .egg:hover, .egg:visited { color: inherit; text-decoration: none; cursor: default; }
 
 /* ---------- 404 ---------- */
 .lost { min-height: 100svh; display: grid; align-content: center; gap: 28px; padding-top: var(--hd-h); }

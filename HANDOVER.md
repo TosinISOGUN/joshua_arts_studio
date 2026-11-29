@@ -110,6 +110,6 @@ A Worker cannot be moved between Cloudflare accounts, so we create it again from
 ## For Joshua
 
 - **Your site:** https://joshstudio.org
-- **Your dashboard:** https://joshstudio.org/dashboard. Type your email, enter the 6-digit code from the email (check spam the first time). You stay signed in for a week.
+- **Your dashboard:** https://joshstudio.org/dashboard. Shortcut: click the **©** at the very bottom of any page of your site (it looks like plain text on purpose). Type your email, enter the 6-digit code from the email (check spam the first time). You stay signed in for a week.
 - **Making a change:** edit, press **Save**, and when you are happy press **Publish**. The site updates in about 4 minutes.
 - **Help:** Isogun Labs.
