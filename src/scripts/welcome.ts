@@ -8,8 +8,8 @@ if (el && root.classList.contains("welcoming")) {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const ink = el.querySelector<HTMLElement>("[data-welcome-ink]")!;
   const num = el.querySelector<HTMLElement>("[data-welcome-num]")!;
-  const MIN = reduce ? 600 : 2600;   // long enough to read the welcome, even on a fast connection
-  const MAX = 8000;                  // never hold a visitor longer than this
+  const MIN = reduce ? 600 : 4000;   // long enough to read the welcome, even on a fast connection
+  const MAX = 10000;                 // never hold a visitor longer than this
 
   // What the reveal needs: the pictures in the hero shown at this width, and the fonts.
   const imgs = [...document.querySelectorAll<HTMLImageElement>(".ring-item img")];

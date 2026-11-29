@@ -118,8 +118,16 @@ for (const c of meta.collections) {
     const vg = groups.find((g) => g.videos.some((v) => v.source === c.coverVideo));
     if (!vg) throw new Error(`Cover video not found: ${c.coverVideo}`);
     const out = path.join(ROOT, "public", "media", `${c.slug}-cover.mp4`);
-    if (fresh(out)) execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", path.join(dir, vg.folder, c.coverVideo), "-an", "-c:v", "libx264", "-preset", "slow", "-crf", "25", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out]);
-    coverVideo = { src: `/media/${c.slug}-cover.mp4`, poster: vg.videos.find((v) => v.source === c.coverVideo).poster };
+    // coverTrim [start, end] in seconds keeps only that part of the clip (e.g. without the logo sting).
+    const trim = c.coverTrim ? ["-ss", String(c.coverTrim[0]), "-to", String(c.coverTrim[1])] : [];
+    if (fresh(out)) execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", path.join(dir, vg.folder, c.coverVideo), ...trim, "-an", "-c:v", "libx264", "-preset", "slow", "-crf", "25", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out]);
+    // Poster: the first moment of the loop itself, so the still matches what plays.
+    const posterOut = path.join(ROOT, "src", "assets", "media", `${c.slug}-cover-poster.webp`);
+    if (fresh(posterOut)) {
+      const frame = execFileSync("ffmpeg", ["-loglevel", "error", "-ss", "0.4", "-i", out, "-frames:v", "1", "-f", "image2pipe", "-vcodec", "png", "-"], { maxBuffer: 64 << 20 });
+      await sharp(frame).resize(1600).webp({ quality: 84 }).toFile(posterOut);
+    }
+    coverVideo = { src: `/media/${c.slug}-cover.mp4`, poster: path.relative(path.join(ROOT, "src"), posterOut).split(path.sep).join("/") };
   }
   collections.push({ slug: c.slug, title: c.title, description: c.description, bandFocus: c.bandFocus, cover: { group: coverGroup.slug, file: cover.file }, ...(coverVideo ? { coverVideo } : {}), groups });
 }

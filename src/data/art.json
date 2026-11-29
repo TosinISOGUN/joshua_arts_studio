@@ -9,7 +9,7 @@
    "slug": "personal-works",
    "title": "Personal works",
    "description": "An assortment of various art that has been created on my own time over the years, using various techniques and featuring a plethora of different subjects.",
-   "bandFocus": "50% 30%",
+   "bandFocus": "50% 0%",
    "cover": {
     "group": "archie-the-artsy-owl-fnaf",
     "file": "assets/art/personal-works/archie-the-artsy-owl-fnaf/02.webp"
@@ -536,7 +536,7 @@
    },
    "coverVideo": {
     "src": "/media/graphic-design-cover.mp4",
-    "poster": "assets/media/graphic-design-magis-brand-mockup-poster.webp"
+    "poster": "assets/media/graphic-design-cover-poster.webp"
    },
    "groups": [
     {
@@ -1177,7 +1177,7 @@
    "slug": "commissioned-works",
    "title": "Commissioned works",
    "description": "This collection includes a variety of my publicly viewable commissioned pieces from both recent and over the years.",
-   "bandFocus": "50% 25%",
+   "bandFocus": "50% 0%",
    "cover": {
     "group": "the-sandman",
     "file": "assets/art/commissioned-works/the-sandman/01.webp"
