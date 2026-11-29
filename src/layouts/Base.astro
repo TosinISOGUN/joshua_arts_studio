@@ -59,7 +59,7 @@ const year = new Date().getFullYear();
   <link rel="sitemap" href="/sitemap.xml" />
   <script type="application/ld+json" set:html={JSON.stringify(graph)} />
   <script is:inline>document.documentElement.classList.add("js")</script>
-  {intro && <script is:inline>try { var nav = performance.getEntriesByType("navigation")[0]; if ((nav && nav.type === "reload") || !sessionStorage.getItem("welcomed")) { var d = document.documentElement; d.classList.add("intro"); setTimeout(function () { d.classList.remove("intro"); }, 11000); } } catch (e) {}</script>}
+  {intro && <script is:inline>try { var nav = performance.getEntriesByType("navigation")[0]; if ((nav && nav.type === "reload") || !sessionStorage.getItem("welcomed")) { var d = document.documentElement; d.classList.add("welcoming"); setTimeout(function () { d.classList.remove("welcoming"); }, 11000); } } catch (e) {}</script>}
   <slot name="head" />
 </head>
 <body>

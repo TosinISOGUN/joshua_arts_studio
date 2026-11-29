@@ -143,11 +143,7 @@ if (room && stage && ring && wallText) {
     else stop();
   };
   wide.addEventListener("change", activate);
-  // On a first visit the welcome screen plays first; the works slide in as its doors open.
-  if (document.documentElement.classList.contains("intro")) {
-    if (wide.matches) layout();   // place the works now so their pictures load behind the welcome screen
-    // Measure again as the doors open: the room can report a wrong size while the welcome screen covers it.
-    document.addEventListener("welcome:open", () => { built = false; activate(); }, { once: true });
-  }
-  else activate();
+  // Behind the welcome screen the room is set up and already turning, so the doors open onto a gallery in motion.
+  if (document.documentElement.classList.contains("welcoming")) { rot = 0; vel = cruise; }
+  activate();
 }

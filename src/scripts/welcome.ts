@@ -4,7 +4,7 @@
 const root = document.documentElement;
 const el = document.querySelector<HTMLElement>("[data-welcome]");
 
-if (el && root.classList.contains("intro")) {
+if (el && root.classList.contains("welcoming")) {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const wide = matchMedia("(min-width: 1024px)").matches;
   const ink = el.querySelector<HTMLElement>("[data-welcome-ink]")!;
@@ -18,7 +18,8 @@ if (el && root.classList.contains("intro")) {
   let ready = 0;
   const total = imgs.length + 1;
   const tick = () => { ready++; };
-  imgs.forEach((img) => (img.complete ? tick() : (img.addEventListener("load", tick, { once: true }), img.addEventListener("error", tick, { once: true }))));
+  // A picture counts once it is downloaded and decoded, so it paints the moment the doors open.
+  imgs.forEach((img) => { img.decode().then(tick, tick); });
   document.fonts.ready.then(tick);
 
   const t0 = performance.now();
@@ -48,7 +49,7 @@ if (el && root.classList.contains("intro")) {
       el!.classList.add("open");                        // doors part, text fades
       try { sessionStorage.setItem("welcomed", "1"); } catch {}
       setTimeout(() => {
-        root.classList.remove("intro");                 // hero animations start now
+        root.classList.remove("welcoming");                 // hero animations start now
         document.dispatchEvent(new Event("welcome:open"));
       }, reduce ? 0 : 380);
       setTimeout(() => el!.remove(), reduce ? 400 : 1700);
