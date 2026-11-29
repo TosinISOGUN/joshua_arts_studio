@@ -1,6 +1,6 @@
 // Home welcome screen (first visit in a session, and on every reload; the decision is made in <head>, see Base.astro).
 // Joshua's signature inks in from 0 to 100% as the hero pictures arrive, then the gallery doors open
-// and the room is revealed. Click or press any key to skip. Without JavaScript none of this shows.
+// and the room is revealed. It always runs to 100% (no skipping). Without JavaScript none of this shows.
 const root = document.documentElement;
 const el = document.querySelector<HTMLElement>("[data-welcome]");
 
@@ -68,7 +68,4 @@ if (el && root.classList.contains("welcoming")) {
     }, pause);
   }
 
-  const skip = () => open();
-  el.addEventListener("click", skip);
-  addEventListener("keydown", skip, { once: true });
 }
