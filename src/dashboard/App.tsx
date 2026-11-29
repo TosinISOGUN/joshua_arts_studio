@@ -1,5 +1,5 @@
 // Joshua's studio dashboard: the shell (sidebar, publish bar, messages) around the screens.
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { api, type Content, type Mutation } from "./api";
 import { Icon } from "./ui";
 import { Collections } from "./Collections";
@@ -33,6 +33,20 @@ export default function App() {
   const [toast, setToast] = useState<{ text: string; bad?: boolean } | null>(null);
   const [publishing, setPublishing] = useState<number | null>(null);   // time the update started
   const [error, setError] = useState("");
+  // Phones and tablets: the sidebar slides in from the left behind a menu button.
+  const [menu, setMenu] = useState(false);
+  const menuBtn = useRef<HTMLButtonElement>(null);
+  const side = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!menu) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") closeMenu(); };
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    side.current?.querySelector<HTMLElement>("[aria-current=page], .nav-item")?.focus();
+    return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
+  }, [menu]);
+  const closeMenu = () => { setMenu(false); menuBtn.current?.focus(); };
+  const go = (id: ScreenId) => { setScreen(id); setMenu(false); window.scrollTo(0, 0); };
 
   const load = useCallback(async () => {
     try { setContent(await api.content()); setError(""); } catch (e) { setError((e as Error).message); }
@@ -63,12 +77,22 @@ export default function App() {
   const props = { content, save };
 
   return (
-    <div className="shell">
-      <aside className="side">
-        <a className="brand" href="/" target="_blank" rel="noopener"><span className="sig-mark" /><span><b>{s.name}</b><small>Studio dashboard</small></span></a>
+    <div className={`shell${menu ? " menu-open" : ""}`}>
+      {/* Phones and tablets only */}
+      <header className="topbar">
+        <button ref={menuBtn} type="button" className="menu-btn" aria-label="Open the menu" aria-expanded={menu} aria-controls="side" onClick={() => setMenu(true)}><Icon name="list" size={24} /></button>
+        <span className="topbar-title"><span className="sig-mark" /><span><b>{s.name}</b><small>{SCREENS.find((x) => x.id === screen)?.label}</small></span></span>
+      </header>
+      <div className="scrim" aria-hidden="true" onClick={closeMenu} />
+
+      <aside className="side" id="side" ref={side} aria-label="Menu">
+        <div className="side-top">
+          <a className="brand" href="/" target="_blank" rel="noopener"><span className="sig-mark" /><span><b>{s.name}</b><small>Studio dashboard</small></span></a>
+          <button type="button" className="side-close" aria-label="Close the menu" onClick={closeMenu}><Icon name="x" size={22} /></button>
+        </div>
         <nav aria-label="Dashboard">
           {SCREENS.map((x) => (
-            <button key={x.id} type="button" className="nav-item" aria-current={screen === x.id ? "page" : undefined} onClick={() => setScreen(x.id)}>
+            <button key={x.id} type="button" className="nav-item" aria-current={screen === x.id ? "page" : undefined} onClick={() => go(x.id)}>
               <Icon name={x.icon} size={20} /> {x.label}
             </button>
           ))}

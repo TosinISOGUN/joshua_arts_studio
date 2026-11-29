@@ -24,8 +24,9 @@ import i_image from "@phosphor-icons/core/assets/regular/image-square.svg?raw";
 import i_images from "@phosphor-icons/core/assets/regular/images.svg?raw";
 import i_quotes from "@phosphor-icons/core/assets/regular/quotes.svg?raw";
 import i_signOut from "@phosphor-icons/core/assets/regular/sign-out.svg?raw";
+import i_list from "@phosphor-icons/core/assets/regular/list.svg?raw";
 import i_warning from "@phosphor-icons/core/assets/regular/warning-circle.svg?raw";
-const ICONS: Record<string, string> = { dots: i_dots, up: i_up, down: i_down, plus: i_plus, x: i_x, eye: i_eye, eyeOff: i_eyeOff, upload: i_upload, trash: i_trash, arrowLeft: i_arrowLeft, external: i_external, check: i_check, folder: i_folder, house: i_house, user: i_user, brush: i_brush, envelope: i_envelope, rocket: i_rocket, image: i_image, images: i_images, warning: i_warning, quotes: i_quotes, signOut: i_signOut };
+const ICONS: Record<string, string> = { dots: i_dots, up: i_up, down: i_down, plus: i_plus, x: i_x, eye: i_eye, eyeOff: i_eyeOff, upload: i_upload, trash: i_trash, arrowLeft: i_arrowLeft, external: i_external, check: i_check, folder: i_folder, house: i_house, user: i_user, brush: i_brush, envelope: i_envelope, rocket: i_rocket, image: i_image, images: i_images, warning: i_warning, quotes: i_quotes, signOut: i_signOut, list: i_list };
 const inner = (svg: string) => svg.replace(/^<svg[^>]*>|<\/svg>\s*$/g, "");
 export function Icon({ name, size = 18 }: { name: string; size?: number }) {
   return <svg width={size} height={size} viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" dangerouslySetInnerHTML={{ __html: inner(ICONS[name] ?? "") }} />;
