@@ -31,7 +31,7 @@ export function Reviews({ content, save }: { content: Content; save: Save }) {
       <header className="screen-head">
         <div>
           <p className="eyebrow">Pages</p><h1>Reviews</h1>
-          <p className="lede">Kind words from clients. They appear on the Commissions page, in the order below, once at least one is shown. Only add words the client agreed to share.</p>
+          <p className="lede">Kind words from clients. They appear on the Commissions page once at least one is shown, and the first three also appear on the home page. Drag to choose the order. Only add words the client agreed to share.</p>
         </div>
         <button type="button" className="btn" onClick={() => setList([blank(), ...list])}><Icon name="plus" /> Add a review</button>
       </header>

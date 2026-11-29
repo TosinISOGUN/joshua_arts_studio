@@ -1,0 +1,29 @@
+---
+// Client reviews as white cards. Renders nothing until Joshua has at least one shown review.
+// Commissions page: all of them. Home page: the first `limit`, with a link to the rest.
+import { site, groupUrl } from "../lib/art";
+interface Props { limit?: number; id?: string }
+const { limit, id = "words-h" } = Astro.props;
+const list = limit ? site.reviews.slice(0, limit) : site.reviews;
+const more = limit ? site.reviews.length - list.length : 0;
+---
+{list.length > 0 && (
+  <section class="wrap words" aria-labelledby={id}>
+    <div class="reel-head">
+      <h2 class="h2" id={id} data-reveal>In their words</h2>
+      {more > 0 && <a class="tlink" href="/commissions#words-h">More from clients</a>}
+    </div>
+    <div class={`words-list${list.length === 1 ? " one" : ""}`}>
+      {list.map((r) => (
+        <figure class="word" data-reveal>
+          <blockquote>{r.quote.split(/\n+/).filter(Boolean).map((line) => <p>{line}</p>)}</blockquote>
+          <figcaption>
+            <b>{r.name}</b>
+            {r.context && <span>{r.context}</span>}
+            {r.work && <a class="tlink" href={groupUrl(r.work.collection, r.work.group)}>{r.work.title}</a>}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+)}

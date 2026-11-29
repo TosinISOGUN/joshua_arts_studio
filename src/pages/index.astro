@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import Pic from "../components/Pic.astro";
 import Icon from "../components/Icon.astro";
 import HeroRing from "../components/HeroRing.astro";
+import Reviews from "../components/Reviews.astro";
 import { site, collections, home, groupUrl, collectionUrl, vtName, countLabel, abs, sized } from "../lib/art";
 import art from "../data/art.json";
 import { allCollectionsList } from "../lib/seo";
@@ -95,6 +96,8 @@ const coverAlt = (c: (typeof collections)[number]) => c.groups.find((g) => g.slu
       <a class="tlink" href="/about">More about me</a>
     </div>
   </section>
+
+  <Reviews limit={3} id="home-words-h" />
 
   <section class="ask" aria-labelledby="ask-h">
     <div class="wrap ask-in">
