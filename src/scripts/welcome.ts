@@ -1,4 +1,4 @@
-// Home welcome screen (first visit in a session only; the decision is made in <head>, see Base.astro).
+// Home welcome screen (first visit in a session, and on every reload; the decision is made in <head>, see Base.astro).
 // Joshua's signature inks in from 0 to 100% as the hero pictures arrive, then the gallery doors open
 // and the room is revealed. Click or press any key to skip. Without JavaScript none of this shows.
 const root = document.documentElement;
