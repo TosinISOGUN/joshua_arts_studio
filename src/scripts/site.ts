@@ -4,10 +4,11 @@ root.classList.add("js");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-// Header: solid once scrolled, tucks away on the way down, returns on the way up.
+// Header: solid once scrolled, tucks away on the way down, returns on the way up
+// and as soon as scrolling stops.
 const hd = document.querySelector<HTMLElement>("[data-hd]");
 if (hd) {
-  let last = scrollY, ticking = false;
+  let last = scrollY, ticking = false, idle = 0;
   const update = () => {
     const y = scrollY;
     hd.classList.toggle("scrolled", y > 8);
@@ -15,7 +16,11 @@ if (hd) {
     if (!sheetOpen) hd.classList.toggle("away", y > last && y > 240);
     last = y; ticking = false;
   };
-  addEventListener("scroll", () => { if (!ticking) { requestAnimationFrame(update); ticking = true; } }, { passive: true });
+  addEventListener("scroll", () => {
+    if (!ticking) { requestAnimationFrame(update); ticking = true; }
+    clearTimeout(idle);
+    idle = window.setTimeout(() => hd.classList.remove("away"), 250);
+  }, { passive: true });
   update();
 }
 
