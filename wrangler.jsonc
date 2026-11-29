@@ -1,14 +1,20 @@
-// Cloudflare Workers (static assets): serves the Astro build in dist/.
+// Cloudflare Workers: serves the Astro build in dist/ as static assets.
 // Cloudflare's Git integration runs `npm run build`, then `npx wrangler deploy` with this file.
-// The /dashboard API (Sanity writes) will be added here later as a Worker script ("main").
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "joshua-arts-studio",
   "compatibility_date": "2025-11-01",
+  // A small Worker answers byte-range requests for video (see worker/index.ts). The /dashboard API goes here later.
+  "main": "./worker/index.ts",
+  "workers_dev": true,
+  "preview_urls": true,
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     // /about serves about.html; unknown paths get the site's own 404 page.
     "html_handling": "drop-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    // Only these paths go through the Worker; everything else is served directly.
+    "run_worker_first": ["/media/*"]
   }
 }
