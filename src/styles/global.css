@@ -390,27 +390,19 @@ a:hover > .print.stack::after { transform: rotate(3.5deg) translate(12px, 6px); 
   .ring, .ring-text { position: absolute; left: 50%; top: 44%; width: 0; height: 0; margin: 0; padding: 0; list-style: none; transform-style: preserve-3d; will-change: transform; }
   .ring-item { position: absolute; left: 0; top: 0; transform-style: preserve-3d; backface-visibility: hidden; }
   .ring-item a { display: block; width: 100%; height: 100%; transform-style: preserve-3d; text-decoration: none; -webkit-user-drag: none; }
-  .ring-item .print { height: 100%; padding: 6px; transition: transform .7s var(--ease), box-shadow .7s var(--ease); }
+  .ring-item .print { height: 100%; padding: 0; background: transparent; transition: transform .7s var(--ease), box-shadow .7s var(--ease); }
   .ring-item img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
   .ring-item a:hover .print { transform: translateZ(60px); box-shadow: var(--shadow-lift); }
   .ring-item a:focus-visible { outline: none; }
   .ring-item a:focus-visible .print { outline: 4px solid var(--accent); outline-offset: 4px; }
   .ring-text { font-family: var(--display); font-weight: 760; font-stretch: 82%; line-height: 1; color: var(--ink); }
   .ring-ch { position: absolute; left: 0; top: 0; backface-visibility: hidden; white-space: pre; }
-  .ring-star { color: var(--accent); }
-  .ring-star svg { display: block; width: .62em; height: .62em; }
-  .ring-item.off, .ring-ch.off { visibility: hidden; }
-  .ring-hint { position: absolute; left: 50%; top: 44%; z-index: 3; display: grid; place-items: center; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: var(--ink); color: var(--paper); pointer-events: none; box-shadow: 0 10px 30px -8px rgba(0, 0, 0, .4); transition: opacity .6s, transform .6s var(--ease); animation: hint 2.6s 2s var(--ease) infinite; }
-  .ring-hint.gone { opacity: 0; transform: scale(.6); animation: none; }
-  @keyframes hint { 0%, 100% { transform: translateX(0); } 30% { transform: translateX(-8px); } 60% { transform: translateX(8px); } }
+  .ring-item.off { visibility: hidden; }
   .hero-foot { grid-row: 2; text-align: center; pointer-events: none; padding-bottom: clamp(24px, 5vh, 56px); }
   .hero-foot a, .hero-foot button { pointer-events: auto; }
   .giant { font-size: clamp(40px, 4.2vw, 76px); letter-spacing: -0.01em; line-height: .95; margin: 0; }
   .hero-row { grid-template-columns: 1fr; justify-items: center; gap: 18px; margin-top: 14px; padding-top: 0; border-top: 0; }
   .hero-row .lede { text-align: center; max-width: 58ch; }
-}
-@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
-  .ring-hint { animation: none; }
 }
 
 /* ---------- Tablets and phones ---------- */

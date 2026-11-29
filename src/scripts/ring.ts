@@ -1,25 +1,26 @@
 // Home hero ring (1024 px and wider). The works sit on the inside of a cylinder around the viewer;
 // the ring turns slowly on its own, can be dragged (with a glide afterwards), slows on hover and
-// brings a focused work to the front. Joshua's name runs around the room above the works.
+// brings a focused work to the front. The studio name is lettered on the far wall and stays put.
 const room = document.querySelector<HTMLElement>("[data-room]");
 const stage = document.querySelector<HTMLElement>("[data-stage]");
 const ring = document.querySelector<HTMLElement>("[data-ring]");
-const textRing = document.querySelector<HTMLElement>("[data-ring-text]");
-const hint = document.querySelector<HTMLElement>("[data-hint]");
-const starTpl = document.querySelector<HTMLTemplateElement>("[data-star]");
+const wallText = document.querySelector<HTMLElement>("[data-ring-text]");
 
-if (room && stage && ring && textRing) {
+if (room && stage && ring && wallText) {
   const wide = matchMedia("(min-width: 1024px)");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const items = [...ring.querySelectorAll<HTMLElement>(".ring-item")];
-  const WORDS = "JOSHUA LINDENBLATT * ";
+  const WORDS = wallText.dataset.words || "";
   const CRUISE = reduce ? 0 : -3.2;   // degrees per second; negative turns the works to the left
   const HOVER = reduce ? 0 : -0.5;
-  const CULL = 84;                    // works further round than this are behind the viewer
+  const CULL = 84;                    // works further round than this are out of view
+  // Viewpoint distance as a share of the room's radius. Smaller = closer to the wall = works at the
+  // screen edges look much larger than the one in front, so the curve of the wall reads strongly.
+  const DEPTH = 0.38;
 
-  let angles: number[] = [], letterAngles: number[] = [], letters: HTMLElement[] = [];
-  let shown: boolean[] = [], letterShown: boolean[] = [];
-  let rot = reduce ? 0 : 70, vel = reduce ? 0 : -60, cruise = CRUISE, textRot = 0;
+  let angles: number[] = [], shown: boolean[] = [];
+  // Intro: the works slide in from the side, slow down and settle into the cruising turn.
+  let rot = reduce ? 0 : 70, vel = reduce ? 0 : -60, cruise = CRUISE;
   let dragging = false, moved = 0, lastX = 0, lastT = 0, focusTarget: number | null = null;
   let running = false, raf = 0, prev = 0, onScreen = true, built = false;
 
@@ -27,12 +28,12 @@ if (room && stage && ring && textRing) {
 
   function layout() {
     const W = room!.clientWidth;
-    const h = Math.max(130, Math.min(320, W * 0.165));        // height of a work, in world pixels
+    const h = Math.max(150, Math.min(400, W * 0.2));          // height of a work, in world pixels
     const gap = h * 0.3;
     const widths = items.map((el) => h * Math.min(1.7, Math.max(0.6, parseFloat(el.dataset.aspect || "1"))));
     const total = widths.reduce((s, w) => s + w + gap, 0);
     const R = total / (2 * Math.PI);
-    stage!.style.perspective = `${R * 1.02}px`;
+    stage!.style.perspective = `${R * DEPTH}px`;
     let acc = 0;
     angles = widths.map((w) => { const a = ((acc + w / 2) / total) * 360; acc += w + gap; return a; });
     items.forEach((el, i) => {
@@ -40,45 +41,39 @@ if (room && stage && ring && textRing) {
       el.style.height = `${h}px`;
       el.style.transform = `translate(-50%, -50%) rotateY(${-angles[i]}deg) translateZ(${-R}px)`;
     });
-    ring!.style.setProperty("--lift", `${h * 0.22}px`);
-    room!.style.setProperty("--item-h", `${h}px`);
+    ring!.style.setProperty("--lift", `${h * 0.2}px`);
 
-    // Name around the room, repeated to fill the circle, in even steps.
-    const fs = h * 0.3;
-    const pitch = fs * 0.86;
-    // Whole repeats only, so the name never breaks where the loop joins.
-    const reps = Math.max(1, Math.floor((2 * Math.PI * R) / (pitch * WORDS.length)));
-    const seq = Array.from({ length: reps }, () => [...WORDS]).flat();
-    const count = seq.length;
-    textRing!.textContent = "";
-    textRing!.style.fontSize = `${fs}px`;
-    textRing!.style.setProperty("--ty", `${-(h / 2 + fs * 1.15)}px`);
-    letters = []; letterAngles = [];
-    seq.forEach((ch, i) => {
+    // Studio name on the far wall: centred in front, letters spaced evenly along the curve.
+    const fs = h * 0.42;
+    const pitch = fs * 0.84;
+    const chars = [...WORDS];
+    // Narrow characters take less room along the wall.
+    const weight = (ch: string) => (ch === "’" || ch === "'" ? 0.45 : ch === " " ? 0.75 : 1);
+    const span = chars.reduce((t, ch) => t + weight(ch), 0);
+    wallText!.textContent = "";
+    wallText!.style.fontSize = `${fs}px`;
+    wallText!.style.transform = `translateY(${-(h / 2 + fs * 1.05)}px)`;
+    let along = -span / 2;
+    chars.forEach((ch) => {
       const s = document.createElement("span");
       s.className = "ring-ch";
-      if (ch === "*" && starTpl) s.append(starTpl.content.cloneNode(true)), s.classList.add("ring-star");
-      else s.textContent = ch === " " ? " " : ch;
-      const a = (i / count) * 360;
+      s.textContent = ch === " " ? " " : ch;
+      const wgt = weight(ch);
+      const a = (((along + wgt / 2) * pitch) / R) * (180 / Math.PI);
+      along += wgt;
       s.style.transform = `translate(-50%, -50%) rotateY(${-a}deg) translateZ(${-R}px)`;
-      textRing!.append(s);
-      letters.push(s); letterAngles.push(a);
+      wallText!.append(s);
     });
-    shown = items.map(() => true); letterShown = letters.map(() => true);
+    shown = items.map(() => true);
     built = true;
     paint(true);
   }
 
   function paint(force = false) {
     ring!.style.transform = `translateY(var(--lift)) rotateY(${-rot}deg)`;
-    textRing!.style.transform = `translateY(var(--ty)) rotateY(${-textRot}deg)`;
     items.forEach((el, i) => {
       const v = Math.abs(norm(angles[i] + rot)) < CULL;
       if (v !== shown[i] || force) { el.classList.toggle("off", !v); shown[i] = v; }
-    });
-    letters.forEach((el, i) => {
-      const v = Math.abs(norm(letterAngles[i] + textRot)) < CULL;
-      if (v !== letterShown[i] || force) { el.classList.toggle("off", !v); letterShown[i] = v; }
     });
   }
 
@@ -94,8 +89,6 @@ if (room && stage && ring && textRing) {
       vel += (cruise - vel) * Math.min(1, dt * 1.6);   // glide back to the cruising speed
       rot += vel * dt;
     }
-    // The name turns a little slower than the works, which gives the room some depth.
-    textRot += (reduce ? 0 : -2.1) * dt + (dragging || focusTarget !== null ? 0 : (vel - cruise) * dt * 0.6);
     paint();
     if (running) raf = requestAnimationFrame(frame);
   }
@@ -116,11 +109,10 @@ if (room && stage && ring && textRing) {
   stage.addEventListener("pointermove", (e) => {
     if (!dragging) return;
     const now = performance.now(), dx = e.clientX - lastX;
-    const deg = dx * 0.09;
-    rot += deg; textRot += deg * 0.7; moved += Math.abs(dx);
+    const deg = dx * 0.07;
+    rot += deg; moved += Math.abs(dx);
     vel = (deg / Math.max(8, now - lastT)) * 1000;
     lastX = e.clientX; lastT = now;
-    if (moved > 8) hint?.classList.add("gone");
   });
   const end = () => { dragging = false; room.classList.remove("grabbing"); };
   stage.addEventListener("pointerup", end);
@@ -134,7 +126,7 @@ if (room && stage && ring && textRing) {
 
   // Keyboard: the focused work turns to the front.
   items.forEach((el, i) => {
-    el.addEventListener("focusin", () => { focusTarget = -angles[i]; hint?.classList.add("gone"); });
+    el.addEventListener("focusin", () => { focusTarget = -angles[i]; });
     el.addEventListener("focusout", () => { focusTarget = null; });
   });
 

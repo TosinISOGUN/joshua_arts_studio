@@ -1,16 +1,15 @@
 ---
 // Laptop and desktop hero: a white gallery room with Joshua's work turning on a ring around the wall,
-// and his name wrapped around the room above it. Pure HTML and CSS 3D (no canvas), driven by ring.ts.
+// and the studio name lettered on the far wall. Pure HTML and CSS 3D (no canvas), driven by ring.ts.
 // Hidden below 1024 px, where the collage hero shows instead.
 import Pic from "./Pic.astro";
-import Icon from "./Icon.astro";
 import { home, groupUrl } from "../lib/art";
 ---
 <div class="room" data-room aria-label="Featured work, turning gallery. Drag to turn it." role="region">
   <div class="room-ceiling" aria-hidden="true"></div>
   <div class="room-floor" aria-hidden="true"></div>
   <div class="ring-stage" data-stage>
-    <div class="ring-text" data-ring-text aria-hidden="true"></div>
+    <div class="ring-text" data-ring-text data-words="JOSH’S STUDIO ARTS" aria-hidden="true"></div>
     <ul class="ring" data-ring>
       {home.ring.map(({ c, g, img }) => (
         <li class="ring-item" data-aspect={(img.width / img.height).toFixed(3)}>
@@ -21,6 +20,4 @@ import { home, groupUrl } from "../lib/art";
       ))}
     </ul>
   </div>
-  <span class="ring-hint" data-hint aria-hidden="true"><Icon name="arrows-left-right" size={20} /></span>
-  <template data-star><Icon name="star-four" weight="fill" size={64} /></template>
 </div>
