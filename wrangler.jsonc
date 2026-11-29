@@ -4,10 +4,18 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "joshua-arts-studio",
   "compatibility_date": "2025-11-01",
-  // A small Worker answers byte-range requests for video (see worker/index.ts). The /dashboard API goes here later.
+  // The Worker (worker/index.ts): the /dashboard API and byte-range answers for video.
   "main": "./worker/index.ts",
   "workers_dev": true,
   "preview_urls": true,
+  // Public settings. Secrets (SANITY_WRITE_TOKEN, DEPLOY_HOOK_URL) are set in Cloudflare, never here.
+  // ACCESS_TEAM_DOMAIN and ACCESS_AUD come from the Cloudflare Access application that guards /dashboard.
+  "vars": {
+    "SANITY_PROJECT_ID": "6r5xr1xl",
+    "SANITY_DATASET": "production",
+    "ACCESS_TEAM_DOMAIN": "",
+    "ACCESS_AUD": ""
+  },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
@@ -15,6 +23,6 @@
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page",
     // Only these paths go through the Worker; everything else is served directly.
-    "run_worker_first": ["/media/*"]
+    "run_worker_first": ["/api/*", "/media/*"]
   }
 }

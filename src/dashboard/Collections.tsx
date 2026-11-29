@@ -1,0 +1,229 @@
+// Collections: reorder and hide them, edit their text, and manage the works inside each one.
+import { useMemo, useState } from "react";
+import { api, key, ref, slugify, thumb, uniqueId, pickImage, type Artwork, type Collection, type Content, type Mutation, type ArtImage } from "./api";
+import { Drawer, Drop, Field, Icon, Sortable, moved } from "./ui";
+
+type Save = (m: Mutation[], done: string) => Promise<boolean>;
+const reorder = (ids: string[]): Mutation[] => ids.map((id, n) => ({ patch: { id, set: { order: n + 1 } } }));
+
+export function Collections({ content, save }: { content: Content; save: Save }) {
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [adding, setAdding] = useState(false);
+  const open = content.collections.find((c) => c._id === openId);
+  const works = (c: Collection) => content.artworks.filter((a) => a.collection._ref === c._id);
+
+  if (open) return <CollectionView c={open} content={content} save={save} back={() => setOpenId(null)} />;
+  return (
+    <section>
+      <header className="screen-head">
+        <div><p className="eyebrow">Your gallery</p><h1>Collections</h1>
+          <p className="lede">Drag to change the order they appear on the site. Hide a collection to take it off the site without deleting anything.</p></div>
+        <button type="button" className="btn" onClick={() => setAdding(true)}><Icon name="plus" /> New collection</button>
+      </header>
+      <Sortable items={content.collections} className="rows" itemClass="row"
+        onMove={(a, b) => save(reorder(moved(content.collections, a, b).map((c) => c._id)), "Order saved")}
+        render={(c, _i, handle) => {
+          const cover = pickImage(content, c.cover);
+          const n = works(c).length;
+          return (
+            <>
+              {handle}
+              <button type="button" className="row-main" onClick={() => setOpenId(c._id)}>
+                <span className="print print-sm">{cover?.image?.url ? <img src={thumb(cover.image.url, 160, 160)} alt="" /> : <span className="ph" />}</span>
+                <span className="row-text"><b>{c.title}</b><span>{n} {n === 1 ? "work" : "works"}{c.theme === "night" ? " · night theme" : ""}</span></span>
+              </button>
+              <button type="button" className={`pill${c.hidden ? " off" : ""}`} onClick={() => save([{ patch: { id: c._id, set: { hidden: !c.hidden } } }], c.hidden ? `${c.title} is shown` : `${c.title} is hidden`)}>
+                <Icon name={c.hidden ? "eyeOff" : "eye"} size={16} /> {c.hidden ? "Hidden" : "Shown"}
+              </button>
+            </>
+          );
+        }} />
+      <NewCollection open={adding} close={() => setAdding(false)} content={content} save={save} />
+    </section>
+  );
+}
+
+function NewCollection({ open, close, content, save }: { open: boolean; close: () => void; content: Content; save: Save }) {
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const create = async () => {
+    const slug = slugify(title);
+    const id = uniqueId("collection", slug, new Set(content.collections.map((c) => c._id)));
+    const ok = await save([{ create: { _id: id, _type: "collection", title: title.trim(), slug: { _type: "slug", current: id.replace(/^collection-/, "") }, description: description.trim(), theme: "paper", bandFocus: "50% 50%", order: content.collections.length + 1 } }], `${title} created. Add works to it to show it on the site.`);
+    if (ok) { setTitle(""); setDescription(""); close(); }
+  };
+  return (
+    <Drawer open={open} title="New collection" onClose={close}
+      footer={<><button type="button" className="btn-ghost" onClick={close}>Cancel</button><button type="button" className="btn" disabled={!title.trim()} onClick={create}>Create collection</button></>}>
+      <Field label="Name"><input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="For example, Sketchbook" autoFocus /></Field>
+      <Field label="Description" hint="One or two sentences shown at the top of the collection."><textarea rows={4} value={description} onChange={(e) => setDescription(e.target.value)} /></Field>
+      <p className="note">A collection appears on the site once it has at least one work in it.</p>
+    </Drawer>
+  );
+}
+
+function CollectionView({ c, content, save, back }: { c: Collection; content: Content; save: Save; back: () => void }) {
+  const works = content.artworks.filter((a) => a.collection._ref === c._id);
+  const [editing, setEditing] = useState<string | null>(null);   // artwork id, or "new"
+  const [form, setForm] = useState({ title: c.title, description: c.description, theme: c.theme, bandFocus: c.bandFocus || "50% 50%" });
+  const changed = form.title !== c.title || form.description !== c.description || form.theme !== c.theme || form.bandFocus !== (c.bandFocus || "50% 50%");
+  const cover = pickImage(content, c.cover);
+  const editingWork = works.find((w) => w._id === editing);
+
+  const remove = async () => {
+    if (works.length) return alert("Move or delete the works in this collection first.");
+    if (confirm(`Delete the collection "${c.title}"? This cannot be undone.`) && (await save([{ delete: { id: c._id } }], `${c.title} deleted`))) back();
+  };
+
+  return (
+    <section>
+      <button type="button" className="back" onClick={back}><Icon name="arrowLeft" size={16} /> All collections</button>
+      <header className="screen-head">
+        <div><p className="eyebrow">Collection</p><h1>{c.title}</h1></div>
+        <button type="button" className="btn" onClick={() => setEditing("new")}><Icon name="plus" /> Add a work</button>
+      </header>
+
+      <div className="split">
+        <div className="card">
+          <h2 className="card-title">Details</h2>
+          <Field label="Name"><input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} /></Field>
+          <Field label="Description"><textarea rows={4} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></Field>
+          <Field label="Look" hint="Night gives the collection pages a dark gallery wall, as WYLD has.">
+            <span className="seg">
+              {(["paper", "night"] as const).map((t) => <button key={t} type="button" aria-pressed={form.theme === t} onClick={() => setForm({ ...form, theme: t })}>{t === "paper" ? "Paper" : "Night"}</button>)}
+            </span>
+          </Field>
+          <div className="row-actions">
+            <button type="button" className="btn-ghost danger" onClick={remove}><Icon name="trash" size={16} /> Delete collection</button>
+            <button type="button" className="btn" disabled={!changed || !form.title.trim()} onClick={() => save([{ patch: { id: c._id, set: { title: form.title.trim(), description: form.description.trim(), theme: form.theme, bandFocus: form.bandFocus } } }], "Collection saved")}>Save details</button>
+          </div>
+        </div>
+        <div className="card">
+          <h2 className="card-title">Cover</h2>
+          <p className="note">Shown on the home page band and the Work page. Choose it from the works below with “Use as cover”.</p>
+          <div className="cover-box" style={{ ["--focus" as string]: form.bandFocus }}>
+            {cover?.image?.url ? <img src={thumb(cover.image.url, 900)} alt="" style={{ objectPosition: form.bandFocus }} /> : <span className="ph" />}
+          </div>
+          <Field label="Which part of the cover to show on the home page band" hint="Slide to move the crop up or down.">
+            <input type="range" min={0} max={100} value={parseInt(form.bandFocus.split(" ")[1]) || 50} onChange={(e) => setForm({ ...form, bandFocus: `50% ${e.target.value}%` })} />
+          </Field>
+        </div>
+      </div>
+
+      <h2 className="section-title">Works <span>{works.length}</span></h2>
+      {!works.length && <p className="empty">No works yet. Add the first one with “Add a work”.</p>}
+      <Sortable items={works} className="tiles" itemClass="tile"
+        onMove={(a, b) => save(reorder(moved(works, a, b).map((w) => w._id)), "Order saved")}
+        render={(w, _i, handle) => (
+          <>
+            <button type="button" className="tile-main" onClick={() => setEditing(w._id)}>
+              <span className="print">{w.images[0]?.url ? <img src={thumb(w.images[0].url, 400, 400)} alt="" loading="lazy" /> : <span className="ph" />}</span>
+              <span className="tile-cap"><b>{w.title}</b><span>{w.year}{w.images.length > 1 ? ` · ${w.images.length} images` : ""}</span></span>
+              {w.hidden && <span className="badge">Hidden</span>}
+            </button>
+            <div className="tile-tools">
+              {handle}
+              {w.images[0] && <button type="button" className="btn-ghost sm" onClick={() => save([{ patch: { id: c._id, set: { cover: { _type: "pick", artwork: ref(w._id), imageKey: w.images[0]._key } } } }], "Cover changed")}>Use as cover</button>}
+            </div>
+          </>
+        )} />
+
+      <ArtworkEditor key={editing ?? "none"} open={!!editing} work={editingWork} collection={c} content={content} save={save} close={() => setEditing(null)} />
+    </section>
+  );
+}
+
+// Add or edit one work: its details and images.
+function ArtworkEditor({ open, work, collection, content, save, close }: {
+  open: boolean; work?: Artwork; collection: Collection; content: Content; save: Save; close: () => void;
+}) {
+  const [title, setTitle] = useState(work?.title ?? "");
+  const [year, setYear] = useState(work?.year ?? String(new Date().getFullYear()));
+  const [medium, setMedium] = useState(work?.medium ?? "");
+  const [colId, setColId] = useState(work?.collection._ref ?? collection._id);
+  const [hidden, setHidden] = useState(!!work?.hidden);
+  const [images, setImages] = useState<ArtImage[]>(work?.images ?? []);
+  const [busy, setBusy] = useState("");
+  const missingAlt = images.some((i) => !i.alt?.trim());
+  const ids = useMemo(() => new Set(content.artworks.map((a) => a._id)), [content.artworks]);
+
+  const add = async (files: File[]) => {
+    const list = files.filter((f) => f.type.startsWith("image/"));
+    for (const [n, f] of list.entries()) {
+      setBusy(`Uploading ${n + 1} of ${list.length}…`);
+      try {
+        const up = await api.upload(f);
+        setImages((xs) => [...xs, { _type: "artImage", _key: key(), image: { _type: "image", asset: ref(up.id) }, alt: "", source: f.name, url: up.url }]);
+      } catch (e) { alert(`${f.name}: ${(e as Error).message}`); }
+    }
+    setBusy("");
+  };
+
+  const submit = async () => {
+    const clean = images.map(({ url, ...i }) => ({ ...i, alt: i.alt.trim() }));
+    const fields = { title: title.trim(), year: year.trim(), medium: medium.trim(), hidden, images: clean };
+    if (work) {
+      const moving = colId !== work.collection._ref;
+      const order = moving ? content.artworks.filter((a) => a.collection._ref === colId).length + 1 : work.order;
+      if (await save([{ patch: { id: work._id, set: { ...fields, collection: ref(colId), order } } }], `${fields.title} saved`)) close();
+    } else {
+      const id = uniqueId("artwork", slugify(fields.title), ids);
+      const order = content.artworks.filter((a) => a.collection._ref === colId).length + 1;
+      if (await save([{ create: { _id: id, _type: "artwork", ...fields, slug: { _type: "slug", current: id.replace(/^artwork-/, "") }, collection: ref(colId), order, videos: [] } }], `${fields.title} added`)) close();
+    }
+  };
+
+  // Deleting a work also takes it off the home page and out of any collection cover that uses it.
+  const remove = async () => {
+    if (!work || !confirm(`Delete "${work.title}" and its images from the site? This cannot be undone.`)) return;
+    const s = content.site;
+    const keep = (list: typeof s.home.ring) => list.filter((p) => p.artwork._ref !== work._id);
+    const m: Mutation[] = [{ patch: { id: "siteSettings", set: { "home.ring": keep(s.home.ring), "home.selected": keep(s.home.selected), "home.collage": keep(s.home.collage) } } }];
+    for (const c of content.collections.filter((c) => c.cover?.artwork._ref === work._id)) {
+      const other = content.artworks.find((a) => a.collection._ref === c._id && a._id !== work._id && a.images.length);
+      m.push(other ? { patch: { id: c._id, set: { cover: { _type: "pick", artwork: ref(other._id), imageKey: other.images[0]._key } } } } : { patch: { id: c._id, unset: ["cover"] } });
+    }
+    m.push({ delete: { id: work._id } });
+    if (await save(m, `${work.title} deleted`)) close();
+  };
+
+  const ready = title.trim() && images.length && !missingAlt && !busy;
+  return (
+    <Drawer open={open} title={work ? work.title : "New work"} onClose={close}
+      footer={<>
+        {work && <button type="button" className="btn-ghost danger" onClick={remove}><Icon name="trash" size={16} /> Delete</button>}
+        <span className="grow" />
+        {!ready && !busy && <span className="foot-hint">{!title.trim() ? "Add a title" : !images.length ? "Add at least one image" : missingAlt ? "Describe every image" : ""}</span>}
+        <button type="button" className="btn" disabled={!ready} onClick={submit}>{work ? "Save changes" : "Add to collection"}</button>
+      </>}>
+      <div className="f2">
+        <Field label="Title" wide><input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title of the work" /></Field>
+        <Field label="Year"><input value={year} onChange={(e) => setYear(e.target.value)} inputMode="numeric" /></Field>
+      </div>
+      <Field label="Medium" hint="For example, Digital illustration, or Ink and watercolour."><input value={medium} onChange={(e) => setMedium(e.target.value)} /></Field>
+      <div className="f2">
+        <Field label="Collection">
+          <select value={colId} onChange={(e) => setColId(e.target.value)}>{content.collections.map((c) => <option key={c._id} value={c._id}>{c.title}</option>)}</select>
+        </Field>
+        <Field label="On the site">
+          <span className="seg"><button type="button" aria-pressed={!hidden} onClick={() => setHidden(false)}>Shown</button><button type="button" aria-pressed={hidden} onClick={() => setHidden(true)}>Hidden</button></span>
+        </Field>
+      </div>
+
+      <h3 className="sub">Images <span>The first one leads; drag to reorder.</span></h3>
+      <Sortable items={images} className="img-list" itemClass="img-row" onMove={(a, b) => setImages(moved(images, a, b))} render={(img, i, handle) => (
+        <>
+          {handle}
+          <span className="print print-sm">{img.url ? <img src={thumb(img.url, 160, 160)} alt="" /> : <span className="ph" />}</span>
+          <Field label={i === 0 ? "Description (main image)" : "Description"} hint={!img.alt.trim() ? "Needed: describe what the image shows, for people who cannot see it." : undefined}>
+            <input value={img.alt} placeholder="What does the image show?" className={!img.alt.trim() ? "needs" : ""}
+              onChange={(e) => setImages(images.map((x, j) => (j === i ? { ...x, alt: e.target.value } : x)))} />
+          </Field>
+          <button type="button" className="icon-btn" aria-label="Remove image" onClick={() => setImages(images.filter((_, j) => j !== i))}><Icon name="x" /></button>
+        </>
+      )} />
+      <Drop onFiles={add} label="Drop images here, or click to choose" busy={busy} />
+      {work?.videos?.length ? <p className="note">This work also has {work.videos.length === 1 ? "a video" : `${work.videos.length} videos`}, kept as they are.</p> : null}
+    </Drawer>
+  );
+}

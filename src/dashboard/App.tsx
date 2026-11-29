@@ -1,0 +1,102 @@
+// Joshua's studio dashboard: the shell (sidebar, publish bar, messages) around the screens.
+import { useCallback, useEffect, useState } from "react";
+import { api, type Content, type Mutation } from "./api";
+import { Icon } from "./ui";
+import { Collections } from "./Collections";
+import { Home } from "./Home";
+import { About, Commissions, Contact } from "./Texts";
+
+const SCREENS = [
+  { id: "collections", label: "Collections", icon: "folder" },
+  { id: "home", label: "Home page", icon: "house" },
+  { id: "about", label: "About", icon: "user" },
+  { id: "commissions", label: "Commissions", icon: "brush" },
+  { id: "contact", label: "Contact and links", icon: "envelope" },
+] as const;
+type ScreenId = (typeof SCREENS)[number]["id"];
+
+const since = (iso?: string) => {
+  if (!iso) return "never";
+  const m = Math.round((Date.now() - Date.parse(iso)) / 60000);
+  if (m < 1) return "just now";
+  if (m < 60) return `${m} min ago`;
+  const h = Math.round(m / 60);
+  return h < 24 ? `${h} h ago` : new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short" });
+};
+
+export default function App() {
+  const [content, setContent] = useState<Content | null>(null);
+  const [me, setMe] = useState("");
+  const [screen, setScreen] = useState<ScreenId>(() => (location.hash.slice(1) as ScreenId) || "collections");
+  const [toast, setToast] = useState<{ text: string; bad?: boolean } | null>(null);
+  const [publishing, setPublishing] = useState<number | null>(null);   // time the update started
+  const [error, setError] = useState("");
+
+  const load = useCallback(async () => {
+    try { setContent(await api.content()); setError(""); } catch (e) { setError((e as Error).message); }
+  }, []);
+  useEffect(() => { load(); api.me().then((r) => setMe(r.email)).catch(() => {}); }, [load]);
+  useEffect(() => { history.replaceState(null, "", `#${screen}`); }, [screen]);
+  useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(null), toast.bad ? 7000 : 3500); return () => clearTimeout(t); }, [toast]);
+  // The website rebuild takes about 3 to 4 minutes; show progress for that long.
+  const [, tick] = useState(0);
+  useEffect(() => { if (!publishing) return; const t = setInterval(() => { tick((n) => n + 1); if (Date.now() - publishing > 240_000) setPublishing(null); }, 1000); return () => clearInterval(t); }, [publishing]);
+
+  const save = useCallback(async (mutations: Mutation[], done: string) => {
+    try { await api.save(mutations); await load(); setToast({ text: done }); return true; }
+    catch (e) { setToast({ text: (e as Error).message, bad: true }); return false; }
+  }, [load]);
+
+  const publish = async () => {
+    try { await api.publish(); setPublishing(Date.now()); await load(); setToast({ text: "Updating the website. It takes about 3 minutes." }); }
+    catch (e) { setToast({ text: (e as Error).message, bad: true }); }
+  };
+
+  if (error && !content) return <div className="boot"><Icon name="warning" size={28} /><p>{error}</p><button type="button" className="btn" onClick={() => location.reload()}>Try again</button></div>;
+  if (!content) return <div className="boot"><span className="sig-mark big" /><p>Opening your studio…</p></div>;
+
+  const s = content.site;
+  const pending = s.lastEditedAt && (!s.lastPublishedAt || s.lastEditedAt > s.lastPublishedAt);
+  const left = publishing ? Math.max(0, 210 - Math.round((Date.now() - publishing) / 1000)) : 0;
+  const props = { content, save };
+
+  return (
+    <div className="shell">
+      <aside className="side">
+        <a className="brand" href="/" target="_blank" rel="noopener"><span className="sig-mark" /><span><b>{s.name}</b><small>Studio dashboard</small></span></a>
+        <nav aria-label="Dashboard">
+          {SCREENS.map((x) => (
+            <button key={x.id} type="button" className="nav-item" aria-current={screen === x.id ? "page" : undefined} onClick={() => setScreen(x.id)}>
+              <Icon name={x.icon} size={20} /> {x.label}
+            </button>
+          ))}
+        </nav>
+        <div className="side-foot">
+          <a className="nav-item" href="/" target="_blank" rel="noopener"><Icon name="external" size={20} /> View the website</a>
+          {me && <p className="who">Signed in as {me}</p>}
+        </div>
+      </aside>
+
+      <div className="main">
+        <div className={`publish${pending ? " pending" : ""}${publishing ? " busy" : ""}`} role="status">
+          <span className="dot" />
+          <span className="publish-text">
+            {publishing ? <><b>Updating the website</b> about {Math.ceil(left / 60) || 1} min left. You can keep working.</>
+              : pending ? <><b>You have changes that are not on the website yet.</b> Publish when you are ready.</>
+                : <><b>The website is up to date.</b> Last published {since(s.lastPublishedAt)}.</>}
+          </span>
+          <button type="button" className="btn btn-accent" disabled={!!publishing || !pending} onClick={publish}><Icon name="rocket" /> Publish</button>
+        </div>
+        <main className="screen" key={screen}>
+          {screen === "collections" && <Collections {...props} />}
+          {screen === "home" && <Home {...props} />}
+          {screen === "about" && <About {...props} />}
+          {screen === "commissions" && <Commissions {...props} />}
+          {screen === "contact" && <Contact {...props} />}
+        </main>
+      </div>
+
+      {toast && <div className={`toast${toast.bad ? " bad" : ""}`} role="alert"><Icon name={toast.bad ? "warning" : "check"} /> {toast.text}</div>}
+    </div>
+  );
+}

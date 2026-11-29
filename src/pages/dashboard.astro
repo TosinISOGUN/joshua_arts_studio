@@ -1,0 +1,25 @@
+---
+// Joshua's private dashboard. Cloudflare Access asks for a login before this page and /api/* load;
+// the Worker checks that login again on every save. Never indexed.
+import "../styles/fonts.css";
+import "../dashboard/dashboard.css";
+import displayFont from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2?url";
+import textFont from "@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url";
+import App from "../dashboard/App";
+---
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8" />
+  <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Studio dashboard</title>
+  <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" />
+</head>
+<body>
+  <App client:only="react" />
+  <noscript><p style="padding:40px">The dashboard needs JavaScript turned on.</p></noscript>
+</body>
+</html>

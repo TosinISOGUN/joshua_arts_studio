@@ -33,11 +33,11 @@ const QUERY = `{
     tools[]{name, for}, commissions, email, instagram, reviews, "portrait": portrait.asset->url,
     "home": home{ "collage": collage[]${pickQ}, "selected": selected[]${pickQ}, "ring": ring[]${pickQ} }
   },
-  "collections": *[_type == "collection"] | order(order asc){
+  "collections": *[_type == "collection" && hidden != true] | order(order asc){
     "slug": slug.current, title, description, theme, bandFocus,
     "cover": cover{ "group": artwork->slug.current, imageKey },
     "coverVideo": coverVideo.asset->url, "coverPoster": coverPoster.asset->url,
-    "groups": *[_type == "artwork" && references(^._id)] | order(order asc){
+    "groups": *[_type == "artwork" && references(^._id) && hidden != true && count(images) > 0] | order(order asc){
       "slug": slug.current, title, year, medium,
       "images": images[]{ "key": _key, alt, source, "file": image.asset->url,
         "width": image.asset->metadata.dimensions.width, "height": image.asset->metadata.dimensions.height },
@@ -64,7 +64,8 @@ if (!data?.site || !data.collections?.length) throw new Error("Sanity returned n
 
 export const site: Site = { ...data.site, url: SITE_URL, wallText: data.site.wallText || "JOSH’S STUDIO ARTS", reviews: data.site.reviews ?? [] };
 
-export const collections: Collection[] = data.collections.map((c: any) => {
+// Hidden collections and works, and works without images, never reach the site; neither do empty collections.
+export const collections: Collection[] = data.collections.filter((c: any) => c.groups?.length).map((c: any) => {
   const groups: Group[] = c.groups.map((g: any) => ({ ...g, images: g.images ?? [], videos: g.videos ?? [] }));
   const coverGroup = groups.find((g) => g.slug === c.cover?.group) ?? groups[0];
   const coverImg = coverGroup.images.find((i) => i.key === c.cover?.imageKey) ?? coverGroup.images[0];
