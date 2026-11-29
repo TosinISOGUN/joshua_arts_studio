@@ -400,7 +400,7 @@ a:hover > .print.stack::after { transform: rotate(3.5deg) translate(12px, 6px); 
   .ring-item.off { visibility: hidden; }
   .hero-foot { grid-row: 2; text-align: center; pointer-events: none; padding-bottom: clamp(24px, 5vh, 56px); }
   .hero-foot a, .hero-foot button { pointer-events: auto; }
-  .giant { font-size: clamp(40px, 4.2vw, 76px); letter-spacing: -0.01em; line-height: .95; margin: 0; }
+  .giant { font-size: clamp(64px, 7.6vw, 140px); letter-spacing: -0.02em; line-height: .9; margin: 0; }
   .hero-row { grid-template-columns: 1fr; justify-items: center; gap: 18px; margin-top: 14px; padding-top: 0; border-top: 0; }
   .hero-row .lede { text-align: center; max-width: 58ch; }
 }

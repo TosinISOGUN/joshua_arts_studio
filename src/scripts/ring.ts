@@ -16,7 +16,7 @@ if (room && stage && ring && wallText) {
   const CULL = 84;                    // works further round than this are out of view
   // Viewpoint distance as a share of the room's radius. Smaller = closer to the wall = works at the
   // screen edges look much larger than the one in front, so the curve of the wall reads strongly.
-  const DEPTH = 0.38;
+  const DEPTH = 0.42;
 
   let angles: number[] = [], shown: boolean[] = [];
   // Intro: the works slide in from the side, slow down and settle into the cruising turn.
@@ -28,8 +28,8 @@ if (room && stage && ring && wallText) {
 
   function layout() {
     const W = room!.clientWidth;
-    const h = Math.max(150, Math.min(400, W * 0.2));          // height of a work, in world pixels
-    const gap = h * 0.3;
+    const h = Math.max(260, Math.min(720, W * 0.34, room!.clientHeight * 0.52)); // height of a work, in world pixels (fits short laptop screens too)
+    const gap = h * 0.2;
     const widths = items.map((el) => h * Math.min(1.7, Math.max(0.6, parseFloat(el.dataset.aspect || "1"))));
     const total = widths.reduce((s, w) => s + w + gap, 0);
     const R = total / (2 * Math.PI);
@@ -41,10 +41,10 @@ if (room && stage && ring && wallText) {
       el.style.height = `${h}px`;
       el.style.transform = `translate(-50%, -50%) rotateY(${-angles[i]}deg) translateZ(${-R}px)`;
     });
-    ring!.style.setProperty("--lift", `${h * 0.2}px`);
+    ring!.style.setProperty("--lift", `${h * 0.06}px`);
 
     // Studio name on the far wall: centred in front, letters spaced evenly along the curve.
-    const fs = h * 0.42;
+    const fs = h * 0.3;
     const pitch = fs * 0.84;
     const chars = [...WORDS];
     // Narrow characters take less room along the wall.
