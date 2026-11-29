@@ -3,10 +3,14 @@ import Base from "../layouts/Base.astro";
 import Pic from "../components/Pic.astro";
 import Icon from "../components/Icon.astro";
 import HeroRing from "../components/HeroRing.astro";
-import { site, collections, home, groupUrl, collectionUrl, vtName, countLabel, abs } from "../lib/art";
+import { site, collections, home, groupUrl, collectionUrl, vtName, countLabel, abs, meta } from "../lib/art";
+import { getImage } from "astro:assets";
 import { allCollectionsList } from "../lib/seo";
 
 const [first, last] = site.name.split(" ");
+// Posters for bands that play a video (shown until it loads, and for reduced motion).
+const posters: Record<string, string> = {};
+for (const c of collections) if (c.coverVideo) posters[c.slug] = (await getImage({ src: meta(c.coverVideo.poster), width: 1600, format: "webp" })).src;
 const coverOf = (c: (typeof collections)[number]) => c.cover.file;
 const coverAlt = (c: (typeof collections)[number]) => c.groups.find((g) => g.slug === c.cover.group)!.images.find((i) => i.file === c.cover.file)!.alt;
 ---
@@ -49,7 +53,9 @@ const coverAlt = (c: (typeof collections)[number]) => c.groups.find((g) => g.slu
     </div>
     {collections.map((c, i) => (
       <a class={`band band-${c.slug}`} href={collectionUrl(c.slug)}>
-        <Pic file={coverOf(c)} alt={coverAlt(c)} sizes="100vw" class="band-img" fit="cover" focus={c.bandFocus} max={2400} />
+        {c.coverVideo
+          ? <video class="band-img" src={c.coverVideo.src} poster={posters[c.slug]} muted loop playsinline autoplay preload="none" data-inview aria-hidden="true" style={`object-fit:cover;object-position:${c.bandFocus}`}></video>
+          : <Pic file={coverOf(c)} alt={coverAlt(c)} sizes="100vw" class="band-img" fit="cover" focus={c.bandFocus} max={2400} />}
         <span class="wrap band-txt">
           <span>
             <span class="band-n">{String(i + 1).padStart(2, "0")} / {countLabel(c.groups.length, "work", "works")}</span>

@@ -10,7 +10,7 @@ export { site };
 export type Img = { file: string; width: number; height: number; alt: string; source: string };
 export type Video = { src: string; poster: string; label: string };
 export type Group = { slug: string; title: string; year: string; medium: string; images: Img[]; videos: Video[] };
-export type Collection = { slug: string; title: string; description: string; bandFocus: string; cover: { group: string; file: string }; groups: Group[] };
+export type Collection = { slug: string; title: string; description: string; bandFocus: string; cover: { group: string; file: string }; coverVideo?: { src: string; poster: string }; groups: Group[] };
 
 export const collections = art.collections as Collection[];
 

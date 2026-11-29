@@ -112,7 +112,16 @@ for (const c of meta.collections) {
   const coverGroup = groups.find((g) => g.images.some((i) => i.source === c.cover)) ?? groups[0];
   const cover = coverGroup.images.find((i) => i.source === c.cover) ?? coverGroup.images[0];
   await ogImage(path.join(ROOT, "src", cover.file), path.join(ROOT, "public", "og", `${c.slug}.jpg`));
-  collections.push({ slug: c.slug, title: c.title, description: c.description, bandFocus: c.bandFocus, cover: { group: coverGroup.slug, file: cover.file }, groups });
+  // Optional moving cover for the home page band: a silent loop at the source resolution.
+  let coverVideo;
+  if (c.coverVideo) {
+    const vg = groups.find((g) => g.videos.some((v) => v.source === c.coverVideo));
+    if (!vg) throw new Error(`Cover video not found: ${c.coverVideo}`);
+    const out = path.join(ROOT, "public", "media", `${c.slug}-cover.mp4`);
+    if (fresh(out)) execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", path.join(dir, vg.folder, c.coverVideo), "-an", "-c:v", "libx264", "-preset", "slow", "-crf", "25", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out]);
+    coverVideo = { src: `/media/${c.slug}-cover.mp4`, poster: vg.videos.find((v) => v.source === c.coverVideo).poster };
+  }
+  collections.push({ slug: c.slug, title: c.title, description: c.description, bandFocus: c.bandFocus, cover: { group: coverGroup.slug, file: cover.file }, ...(coverVideo ? { coverVideo } : {}), groups });
 }
 
 // Home picks point at images by their original file name.

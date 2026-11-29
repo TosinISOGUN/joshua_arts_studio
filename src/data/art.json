@@ -534,6 +534,10 @@
     "group": "magis-brand-mockup",
     "file": "assets/art/graphic-design/magis-brand-mockup/01.webp"
    },
+   "coverVideo": {
+    "src": "/media/graphic-design-cover.mp4",
+    "poster": "assets/media/graphic-design-magis-brand-mockup-poster.webp"
+   },
    "groups": [
     {
      "slug": "animated-mascot-design",
