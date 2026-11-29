@@ -393,29 +393,9 @@ a:hover > .print.stack::after { transform: rotate(3.5deg) translate(12px, 6px); 
   .ring, .ring-text { position: absolute; left: 50%; top: 44%; width: 0; height: 0; margin: 0; padding: 0; list-style: none; transform-style: preserve-3d; will-change: transform; }
   .ring-item { position: absolute; left: 0; top: 0; transform-style: preserve-3d; backface-visibility: hidden; }
   .ring-item a { display: block; width: 100%; height: 100%; transform-style: preserve-3d; text-decoration: none; -webkit-user-drag: none; }
-  /* Gallery frames: carved gilt, dark walnut, black lacquer with a gold lip, silver leaf (cycled). */
-  .ring-item .print { height: 100%; padding: var(--fw, 18px); border-radius: 2px; outline: 1px solid transparent; backface-visibility: hidden; transition: transform .7s var(--ease), box-shadow .7s var(--ease);
-    --f1: #7a5a1e; --f2: #f1dc8f; --f3: #a8842f; --f4: #fff0b8; --lip: #3a2a0c;
-    background:
-      linear-gradient(135deg, var(--f1) 0%, var(--f2) 18%, var(--f3) 38%, var(--f4) 52%, var(--f3) 68%, var(--f2) 84%, var(--f1) 100%);
-    box-shadow:
-      inset 0 0 0 1px rgba(0, 0, 0, .45),
-      inset 0 0 0 calc(var(--fw, 18px) * .28) rgba(255, 255, 255, .14),
-      inset 0 0 0 calc(var(--fw, 18px) * .3) rgba(0, 0, 0, .22),
-      inset 0 0 0 calc(var(--fw, 18px) * .62) rgba(255, 255, 255, .08),
-      inset 0 0 0 calc(var(--fw, 18px) * .64) rgba(0, 0, 0, .18),
-      0 2px 3px rgba(0, 0, 0, .25), 0 26px 40px -16px rgba(30, 24, 10, .55); }
-  .ring-item .print::after { content: ""; position: absolute; inset: var(--fw, 18px); pointer-events: none;
-    box-shadow: 0 0 0 2px var(--lip), inset 0 3px 8px rgba(0, 0, 0, .45), inset 0 0 0 1px rgba(255, 255, 255, .12); }
-  .ring-item:nth-child(4n + 2) .print { --f1: #2b1a10; --f2: #6b4429; --f3: #3e2616; --f4: #8a5a36; --lip: #c9a55a;
-    background:
-      linear-gradient(135deg, var(--f1), var(--f2) 22%, var(--f3) 45%, var(--f4) 60%, var(--f3) 78%, var(--f1)); }
-  .ring-item:nth-child(4n + 3) .print { --f1: #0c0c0e; --f2: #3a3a40; --f3: #141417; --f4: #4a4a52; --lip: #d6b55f;
-    background: linear-gradient(135deg, var(--f1), var(--f2) 20%, var(--f3) 45%, var(--f4) 58%, var(--f3) 75%, var(--f1)); }
-  .ring-item:nth-child(4n + 4) .print { --f1: #7d8085; --f2: #f4f5f6; --f3: #a9adb3; --f4: #ffffff; --lip: #4a4d52;
-    background:
-      linear-gradient(135deg, var(--f1), var(--f2) 18%, var(--f3) 40%, var(--f4) 54%, var(--f3) 70%, var(--f2) 86%, var(--f1)); }
-  .ring-item img { width: 100%; height: 100%; object-fit: cover; outline: 1px solid transparent; pointer-events: none; -webkit-user-drag: none; }
+  /* The frame and its wall shadow are baked into each picture (scripts/frame-ring.mjs), so every edge stays smooth as it turns. */
+  .ring-item .print { height: 100%; padding: 0; background: none; box-shadow: none; }
+  .ring-item img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; -webkit-user-drag: none; }
   .ring-item a:focus-visible { outline: none; }
   .ring-item a:focus-visible .print { outline: 4px solid var(--accent); outline-offset: 4px; }
   .ring-text { font-family: var(--display); font-weight: 760; font-stretch: 82%; line-height: 1; color: var(--ink); }

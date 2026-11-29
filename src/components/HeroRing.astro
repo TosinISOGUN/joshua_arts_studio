@@ -3,7 +3,9 @@
 // and the studio name lettered on the far wall. Pure HTML and CSS 3D (no canvas), driven by ring.ts.
 // Hidden below 1024 px, where the collage hero shows instead.
 import Pic from "./Pic.astro";
-import { home, groupUrl } from "../lib/art";
+import { home, groupUrl, meta } from "../lib/art";
+// Each picture already carries its frame (see scripts/frame-ring.mjs).
+const framed = (n: number) => `assets/ring/${String(n + 1).padStart(2, "0")}.webp`;
 ---
 <div class="room" data-room aria-label="Featured work, turning gallery. Drag to turn it." role="region">
   <div class="room-ceiling" aria-hidden="true"></div>
@@ -11,13 +13,13 @@ import { home, groupUrl } from "../lib/art";
   <div class="ring-stage" data-stage>
     <div class="ring-text" data-ring-text data-words="JOSH’S STUDIO ARTS" aria-hidden="true"></div>
     <ul class="ring" data-ring>
-      {home.ring.map(({ c, g, img }) => (
-        <li class="ring-item" data-aspect={(img.width / img.height).toFixed(3)}>
+      {home.ring.map(({ c, g, img }, n) => { const fm = meta(framed(n)); return (
+        <li class="ring-item" data-aspect={(fm.width / fm.height).toFixed(3)}>
           <a href={groupUrl(c.slug, g.slug)} draggable="false" aria-label={`${g.title}, ${g.year}, from ${c.title}`}>
-            <span class="print"><Pic file={img.file} alt={img.alt} sizes="280px" max={800} /></span>
+            <span class="print"><Pic file={framed(n)} alt={img.alt} sizes="(min-width: 1600px) 640px, 480px" max={1100} /></span>
           </a>
         </li>
-      ))}
+      ); })}
     </ul>
   </div>
 </div>

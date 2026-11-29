@@ -41,7 +41,6 @@ if (room && stage && ring && wallText) {
       el.style.transform = `translate(-50%, -50%) rotateY(${-angles[i]}deg) translateZ(${-R}px)`;
     });
     ring!.style.setProperty("--lift", `${h * 0.04}px`);
-    ring!.style.setProperty("--fw", `${Math.round(h * 0.07)}px`);   // frame width
 
     // Studio name on the far wall: centred in front, letters spaced evenly along the curve.
     const fs = h * 0.24;
