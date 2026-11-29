@@ -55,7 +55,7 @@ const desc = `${g.title} (${g.year}), ${g.medium.toLowerCase()} by ${site.name}.
           <div><dt>Collection</dt><dd><a href={collectionUrl(c.slug)}>{c.title}</a></dd></div>
           {g.images.length + g.videos.length > 1 && <div><dt>In this set</dt><dd>{countLabel(g.images.length, "image", "images")}{g.videos.length ? `, ${countLabel(g.videos.length, "video", "videos")}` : ""}</dd></div>}
         </dl>
-        <a class="btn" href={`/commissions?piece=${encodeURIComponent(g.title)}#enquire`}>Enquire <Icon name="arrow-right" size={18} /></a>
+        <a class="btn" href={`/enquire?piece=${encodeURIComponent(g.title)}`}>Enquire <Icon name="arrow-right" size={18} /></a>
         <p class="info-note">Select an image to see it larger.</p>
         <nav class="steps" aria-label="More in this collection">
           <a href={groupUrl(c.slug, prev.slug)} rel="prev"><Icon name="arrow-left" size={18} /> Previous</a>

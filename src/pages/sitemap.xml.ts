@@ -16,6 +16,7 @@ export const GET: APIRoute = async () => {
     entry("/work", [], "0.9"),
     entry("/about", [{ loc: abs("/og/about.jpg"), title: site.name, caption: `Portrait of ${site.name}` }], "0.8"),
     entry("/commissions", [], "0.8"),
+    entry("/enquire", [], "0.7"),
   ];
   for (const c of collections) {
     urls.push(entry(collectionUrl(c.slug), [], "0.9"));

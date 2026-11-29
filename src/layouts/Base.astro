@@ -76,7 +76,7 @@ const year = new Date().getFullYear();
           {nav.map(([t, h]) => <li><a href={h} aria-current={page === t ? "page" : undefined}>{t}</a></li>)}
         </ul>
       </nav>
-      <a class="btn hd-btn" href="/commissions#enquire">Enquire</a>
+      <a class="btn hd-btn" href="/enquire" aria-current={page === "Enquire" ? "page" : undefined}>Enquire</a>
       <button class="m-btn" type="button" aria-expanded="false" aria-controls="sheet" data-menu>
         <Icon name="list" size={22} /><span>Menu</span>
       </button>
@@ -97,7 +97,7 @@ const year = new Date().getFullYear();
       </ul>
     </nav>
     <div class="wrap sheet-foot">
-      <a class="btn" href="/commissions#enquire">Enquire</a>
+      <a class="btn" href="/enquire">Enquire</a>
       <a class="tlink" href={site.instagram.url} rel="me noopener" target="_blank">Instagram<span class="sr"> (opens in a new tab)</span></a>
     </div>
   </dialog>
@@ -116,7 +116,7 @@ const year = new Date().getFullYear();
         </div>
         <div>
           <p class="ft-h">Studio</p>
-          <ul>{nav.slice(1).map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul>
+          <ul>{nav.slice(1).map(([t, h]) => <li><a href={h}>{t}</a></li>)}<li><a href="/enquire">Enquire</a></li></ul>
         </div>
         <div>
           <p class="ft-h">Contact</p>

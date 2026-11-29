@@ -9,7 +9,7 @@ const tilt = [-1.5, 1, -0.6, 1.4, -1, 0.6, -1.3, 0.9, -0.5];
 ---
 <Base title="Commissions" page="Commissions"
   description={`Commission ${site.name} for creature or character design concepts. Send your idea, deadline and references; pricing is given by email.`}
-  jsonld={[{ "@type": "ContactPage", "@id": abs("/commissions"), url: abs("/commissions"), name: `Commission ${site.name}`, about: { "@type": "Service", name: "Creature and character design concepts", provider: { "@id": abs("/#joshua") } } }, breadcrumbs([["Home", "/"], ["Commissions", "/commissions"]])]}>
+  jsonld={[{ "@type": "WebPage", "@id": abs("/commissions"), url: abs("/commissions"), name: `Commission ${site.name}`, mainEntity: { "@type": "Service", "@id": abs("/commissions#service"), name: "Creature and character design concepts", provider: { "@id": abs("/#joshua") }, potentialAction: { "@type": "CommunicateAction", target: abs("/enquire") } } }, breadcrumbs([["Home", "/"], ["Commissions", "/commissions"]])]}>
   <section class="wrap pagehead">
     <h1 class="h1"><span class="ln"><span>Commissions</span></span></h1>
   </section>
@@ -38,29 +38,11 @@ const tilt = [-1.5, 1, -0.6, 1.4, -1, 0.6, -1.3, 0.9, -0.5];
     </div>
   </section>
 
-  <section class="wrap enq" id="enquire" aria-labelledby="enq-h">
-    <div class="enq-l" data-reveal>
-      <h2 class="h2" id="enq-h">Enquire</h2>
-      <p>Tell me about the creature or character you have in mind. The form opens an email to me with your details filled in, or you can write to me directly.</p>
-      <a class="mail" href={`mailto:${site.email}`}><Icon name="envelope-simple" size={24} /> {site.email}</a>
+  <section class="ask" aria-labelledby="ask-h">
+    <div class="wrap ask-in">
+      <h2 class="ask-line" id="ask-h" data-reveal>Have a <em>creature</em> or character in mind?</h2>
+      <p class="ask-sub" data-reveal>Send your idea, deadline and references, and I will reply by email.</p>
+      <a class="btn" href="/enquire" data-reveal>Enquire <Icon name="arrow-right" size={18} /></a>
     </div>
-    <form class="form" data-enquiry data-to={site.email} novalidate>
-      <div class="f2">
-        <label class="field">Your name<input name="name" type="text" autocomplete="name" required /><span class="err" data-err="name" aria-live="polite"></span></label>
-        <label class="field">Your email<input name="email" type="email" autocomplete="email" required /><span class="err" data-err="email" aria-live="polite"></span></label>
-      </div>
-      <div class="f2">
-        <label class="field">Type of commission
-          <select name="type">{site.commissions.takes.map((t) => <option>{t.replace(/s$/, "")}</option>)}</select>
-        </label>
-        <label class="field">Deadline <small>(optional)</small><input name="deadline" type="text" placeholder="For example, March 2027" /></label>
-      </div>
-      <label class="field">About the project<textarea name="details" rows="6" required></textarea><span class="err" data-err="details" aria-live="polite"></span></label>
-      <label class="field">Reference links <small>(optional)</small><input name="refs" type="text" placeholder="Links to images or a mood board" /></label>
-      <div class="form-foot">
-        <button class="btn btn-accent" type="submit">Send enquiry <Icon name="arrow-right" size={18} /></button>
-        <p data-sent aria-live="polite">This opens your email app with everything filled in.</p>
-      </div>
-    </form>
   </section>
 </Base>
