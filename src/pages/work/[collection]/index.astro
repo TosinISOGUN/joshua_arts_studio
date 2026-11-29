@@ -12,7 +12,7 @@ const { c, i } = Astro.props as { c: Collection; i: number };
 const prev = collections[(i - 1 + collections.length) % collections.length];
 const next = collections[(i + 1) % collections.length];
 const tilt = [-1.2, 0.8, -0.4, 1.1, -0.9, 0.5];
-const night = c.slug === "wyld";
+const night = c.theme === "night";
 const imgCount = c.groups.reduce((s, g) => s + g.images.length, 0);
 const words = c.title.split(" ");
 ---

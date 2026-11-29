@@ -5,10 +5,11 @@
   "version": "0.1.0",
   "description": "Portfolio of Joshua Lindenblatt, artist and graphic designer (joshstudio.org).",
   "scripts": {
-    "prepare-art": "node scripts/prepare-art.mjs && node scripts/frame-ring.mjs",
+    "prepare-art": "node scripts/prepare-art.mjs",
     "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview"
+    "build": "node scripts/frame-ring.mjs && astro build",
+    "preview": "astro preview",
+    "import-to-sanity": "node scripts/import-to-sanity.mjs"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",

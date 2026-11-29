@@ -2,9 +2,8 @@
 import Base from "../../../layouts/Base.astro";
 import Pic from "../../../components/Pic.astro";
 import Icon from "../../../components/Icon.astro";
-import { collections, collectionUrl, groupUrl, vtName, countLabel, ogFor, site, srcset, abs, meta, type Collection, type Group } from "../../../lib/art";
+import { collections, collectionUrl, groupUrl, vtName, countLabel, ogFor, site, srcset, abs, sized, type Collection, type Group } from "../../../lib/art";
 import { artwork, breadcrumbs } from "../../../lib/seo";
-import { getImage } from "astro:assets";
 
 export function getStaticPaths() {
   return collections.flatMap((c) => c.groups.map((g, i) => ({ params: { collection: c.slug, group: g.slug }, props: { c, g, i } })));
@@ -13,9 +12,9 @@ const { c, g, i } = Astro.props as { c: Collection; g: Group; i: number };
 const prev = c.groups[(i - 1 + c.groups.length) % c.groups.length];
 const next = c.groups[(i + 1) % c.groups.length];
 const [main, ...rest] = g.images;
-const night = c.slug === "wyld";
+const night = c.theme === "night";
 const imageUrls = await Promise.all(g.images.map(async (img) => abs((await srcset(img.file, 1500)).src)));
-const posters = await Promise.all(g.videos.map(async (v) => (await getImage({ src: meta(v.poster), width: 1200, format: "webp" })).src));
+const posters = await Promise.all(g.videos.map((v) => sized(v.poster, 1200)));
 const desc = `${g.title} (${g.year}), ${g.medium.toLowerCase()} by ${site.name}. ${main.alt}.${g.images.length > 1 ? ` A set of ${g.images.length} images` : ""}${g.images.length > 1 ? ` from ${c.title}.` : ` From ${c.title}.`}`;
 ---
 <Base title={`${g.title}, ${g.year}`} page="Work" theme={night ? "night" : "paper"} type="article"

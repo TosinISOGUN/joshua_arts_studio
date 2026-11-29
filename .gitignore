@@ -5,3 +5,12 @@ dist/
 .env*
 .DS_Store
 Thumbs.db
+
+# Content now lives in Sanity (images, videos, share images are served from its CDN).
+# scripts/prepare-art.mjs still writes these locally as the source for scripts/import-to-sanity.mjs.
+src/assets/art/
+src/assets/media/
+public/media/
+public/og/*
+!public/og/home.jpg
+!public/og/about.jpg

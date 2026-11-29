@@ -3,7 +3,7 @@
 // and the studio name lettered on the far wall. Pure HTML and CSS 3D (no canvas), driven by ring.ts.
 // Shown at every width; ring.ts sizes it for phones, tablets and laptops.
 import Pic from "./Pic.astro";
-import { home, groupUrl, meta } from "../lib/art";
+import { home, groupUrl, meta, site } from "../lib/art";
 // Each picture already carries its frame (see scripts/frame-ring.mjs).
 const framed = (n: number) => `assets/ring/${String(n + 1).padStart(2, "0")}.webp`;
 ---
@@ -11,7 +11,7 @@ const framed = (n: number) => `assets/ring/${String(n + 1).padStart(2, "0")}.web
   <div class="room-ceiling" aria-hidden="true"></div>
   <div class="room-floor" aria-hidden="true"></div>
   <div class="ring-stage" data-stage>
-    <div class="ring-text" data-ring-text data-words="JOSH’S STUDIO ARTS" aria-hidden="true"></div>
+    <div class="ring-text" data-ring-text data-words={site.wallText} aria-hidden="true"></div>
     <ul class="ring" data-ring>
       {home.ring.map(({ c, g, img }, n) => { const fm = meta(framed(n)); return (
         <li class="ring-item" data-aspect={(fm.width / fm.height).toFixed(3)}>

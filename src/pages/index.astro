@@ -3,8 +3,7 @@ import Base from "../layouts/Base.astro";
 import Pic from "../components/Pic.astro";
 import Icon from "../components/Icon.astro";
 import HeroRing from "../components/HeroRing.astro";
-import { site, collections, home, groupUrl, collectionUrl, vtName, countLabel, abs, meta } from "../lib/art";
-import { getImage } from "astro:assets";
+import { site, collections, home, groupUrl, collectionUrl, vtName, countLabel, abs, sized } from "../lib/art";
 import art from "../data/art.json";
 import { allCollectionsList } from "../lib/seo";
 
@@ -12,7 +11,7 @@ const [first, last] = site.name.split(" ");
 const sigRatio = (art.signature.width / art.signature.height).toFixed(3);
 // Posters for bands that play a video (shown until it loads, and for reduced motion).
 const posters: Record<string, string> = {};
-for (const c of collections) if (c.coverVideo) posters[c.slug] = (await getImage({ src: meta(c.coverVideo.poster), width: 1600, format: "webp" })).src;
+for (const c of collections) if (c.coverVideo) posters[c.slug] = await sized(c.coverVideo.poster, 1600);
 const coverOf = (c: (typeof collections)[number]) => c.cover.file;
 const coverAlt = (c: (typeof collections)[number]) => c.groups.find((g) => g.slug === c.cover.group)!.images.find((i) => i.file === c.cover.file)!.alt;
 ---
