@@ -129,7 +129,15 @@ if (room && stage && ring && wallText) {
   document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
 
   let resizeTimer = 0;
-  addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = window.setTimeout(() => { if (wide.matches) layout(); }, 150); });
+  // Re-lay the ring whenever the room itself changes size (window resize, late layout, scrollbar).
+  let lastSize = "";
+  new ResizeObserver(() => {
+    const size = `${room.clientWidth}x${room.clientHeight}`;
+    if (size === lastSize) return;
+    lastSize = size;
+    clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => { if (wide.matches && built) layout(); }, 150);
+  }).observe(room);
   const activate = () => {
     if (wide.matches) { if (!built) layout(); room.classList.add("ready"); start(); }
     else stop();
@@ -138,7 +146,8 @@ if (room && stage && ring && wallText) {
   // On a first visit the welcome screen plays first; the works slide in as its doors open.
   if (document.documentElement.classList.contains("intro")) {
     if (wide.matches) layout();   // place the works now so their pictures load behind the welcome screen
-    document.addEventListener("welcome:open", activate, { once: true });
+    // Measure again as the doors open: the room can report a wrong size while the welcome screen covers it.
+    document.addEventListener("welcome:open", () => { built = false; activate(); }, { once: true });
   }
   else activate();
 }

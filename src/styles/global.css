@@ -486,15 +486,11 @@ a:hover > .print.stack::after { transform: rotate(3.5deg) translate(12px, 6px); 
 /* Hold the hero's own entrance until the doors open. */
 .intro .hero *, .intro .hero *::before, .intro .hero *::after { animation-play-state: paused !important; }
 .intro .welcome, .welcome.open { display: grid; place-items: center; position: fixed; inset: 0; z-index: 200; cursor: pointer; color: var(--ink); }
-.door { position: absolute; top: 0; bottom: 0; width: 50.5%; background:
-  radial-gradient(ellipse 120% 80% at var(--lx) 50%, #f8f8f5 0%, #eeefeb 55%, #e2e3de 100%);
-  transition: transform 1.35s cubic-bezier(.7, 0, .2, 1); }
-.door-l { left: 0; --lx: 100%; box-shadow: inset -1px 0 0 rgba(27, 28, 32, .08); }
-.door-r { right: 0; --lx: 0%; box-shadow: inset 1px 0 0 rgba(27, 28, 32, .08); }
-/* The two leaves meet in a fine seam with a sliver of light. */
-.door-l::after, .door-r::after { content: ""; position: absolute; top: 0; bottom: 0; width: 22px; }
-.door-l::after { right: 0; background: linear-gradient(90deg, transparent, rgba(27, 28, 32, .05)); }
-.door-r::after { left: 0; background: linear-gradient(270deg, transparent, rgba(27, 28, 32, .05)); }
+/* Two door leaves painted as one wall, so there is no seam until they part. */
+.door { position: absolute; top: 0; bottom: 0; width: 50%; background: radial-gradient(ellipse 60% 80% at 50% 50%, #f8f8f5 0%, #eeefeb 55%, #e2e3de 100%);
+  background-size: 200% 100%; transition: transform 1.35s cubic-bezier(.7, 0, .2, 1); }
+.door-l { left: 0; background-position: 0 0; }
+.door-r { right: 0; background-position: 100% 0; }
 .welcome-in { position: relative; z-index: 1; display: grid; justify-items: center; text-align: center; gap: clamp(14px, 2.4vh, 24px); padding: 24px;
   transition: opacity .5s var(--ease), transform .9s var(--ease); }
 .welcome-in > * { animation: welcome-up 1s var(--ease) both; }
