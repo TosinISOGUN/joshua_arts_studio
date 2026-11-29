@@ -12,11 +12,13 @@ export type Collection = {
   theme: "paper" | "night"; bandFocus?: string; hidden?: boolean; cover?: { _type: "pick"; artwork: Ref; imageKey: string };
 };
 export type Item = { _key: string; [k: string]: string };
+// A client's words. `artwork` optionally links the piece it was about; hidden reviews stay off the site.
+export type Review = { _key: string; _type: "review"; quote: string; name: string; context?: string; artwork?: Ref; hidden?: boolean };
 export type Site = {
   _id: "siteSettings"; name: string; studio: string; wallText: string; heroLine: string; homeIntro: string; bio: string[];
   skills: Item[]; education: Item[]; tools: Item[]; commissions: { lede: string; takes: string[]; pricing: string };
   email: string; instagram: { handle: string; url: string };
-  home: { collage: Pick[]; selected: Pick[]; ring: Pick[] };
+  home: { collage: Pick[]; selected: Pick[]; ring: Pick[] }; reviews?: Review[];
   lastEditedAt?: string; lastPublishedAt?: string; lastPublishedBy?: string;
 };
 export type Content = { site: Site; collections: Collection[]; artworks: Artwork[]; assets: { portrait?: string } };

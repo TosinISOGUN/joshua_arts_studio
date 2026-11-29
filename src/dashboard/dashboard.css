@@ -207,6 +207,17 @@ input[type=range] { accent-color: var(--accent); width: 100%; }
 .toast.bad { background: var(--accent-2); }
 @keyframes pop { from { opacity: 0; transform: translate(-50%, 10px); } }
 
+
+/* Reviews */
+.reviews { display: grid; gap: 16px; }
+.review-card { margin: 0; }
+.review-top { display: flex; align-items: center; gap: 8px; margin: -6px -6px 12px; }
+.review-who { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 16px; }
+.review-work { display: grid; gap: 8px; justify-items: start; }
+.review-linked { display: flex; align-items: center; gap: 12px; }
+.review-linked b { font-weight: 650; }
+.review-card .field textarea { font-size: 16px; }
+
 /* Tablets and phones: the sidebar becomes a top bar with tabs */
 @media (max-width: 900px) {
   .shell { grid-template-columns: 1fr; }
@@ -223,6 +234,7 @@ input[type=range] { accent-color: var(--accent); width: 100%; }
   .publish-text { flex-basis: calc(100% - 140px); }
 }
 @media (max-width: 560px) {
+  .review-who { grid-template-columns: 1fr; }
   .rec { grid-template-columns: 1fr; }
   .row { flex-wrap: wrap; }
   .row .handle { order: 3; }

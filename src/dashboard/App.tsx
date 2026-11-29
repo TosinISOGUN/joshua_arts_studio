@@ -5,12 +5,14 @@ import { Icon } from "./ui";
 import { Collections } from "./Collections";
 import { Home } from "./Home";
 import { About, Commissions, Contact } from "./Texts";
+import { Reviews } from "./Reviews";
 
 const SCREENS = [
   { id: "collections", label: "Collections", icon: "folder" },
   { id: "home", label: "Home page", icon: "house" },
   { id: "about", label: "About", icon: "user" },
   { id: "commissions", label: "Commissions", icon: "brush" },
+  { id: "reviews", label: "Reviews", icon: "quotes" },
   { id: "contact", label: "Contact and links", icon: "envelope" },
 ] as const;
 type ScreenId = (typeof SCREENS)[number]["id"];
@@ -92,6 +94,7 @@ export default function App() {
           {screen === "home" && <Home {...props} />}
           {screen === "about" && <About {...props} />}
           {screen === "commissions" && <Commissions {...props} />}
+          {screen === "reviews" && <Reviews {...props} />}
           {screen === "contact" && <Contact {...props} />}
         </main>
       </div>

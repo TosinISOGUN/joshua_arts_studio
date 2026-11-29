@@ -23,6 +23,24 @@ const tilt = [-1.5, 1, -0.6, 1.4, -1, 0.6, -1.3, 0.9, -0.5];
     </ul>
   </section>
 
+  {site.reviews.length > 0 && (
+    <section class="wrap words" aria-labelledby="words-h">
+      <h2 class="h2" id="words-h" data-reveal>In their words</h2>
+      <div class={`words-list${site.reviews.length === 1 ? " one" : ""}`}>
+        {site.reviews.map((r) => (
+          <figure class="word" data-reveal>
+            <blockquote>{r.quote.split(/\n+/).filter(Boolean).map((line) => <p>{line}</p>)}</blockquote>
+            <figcaption>
+              <b>{r.name}</b>
+              {r.context && <span>{r.context}</span>}
+              {r.work && <a class="tlink" href={groupUrl(r.work.collection, r.work.group)}>{r.work.title}</a>}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
+
   <section aria-labelledby="past-h">
     <div class="wrap reel-head">
       <h2 class="h2" id="past-h" data-reveal>Past commissions</h2>

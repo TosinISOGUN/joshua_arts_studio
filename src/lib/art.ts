@@ -18,19 +18,24 @@ export type Collection = {
   slug: string; title: string; description: string; theme: "paper" | "night"; bandFocus: string;
   cover: { group: string; file: string }; coverVideo?: { src: string; poster: string }; groups: Group[];
 };
+// A client review; `work` is the piece it was about, when it is still on the site.
+export type Review = { quote: string; name: string; context?: string; work?: { collection: string; group: string; title: string } };
 type Pick = { collection: string; group: string; imageKey: string };
 type Site = {
   name: string; shortName: string; studio: string; url: string; role: string; wallText: string; heroLine: string;
   homeIntro: string; bio: string[]; skills: { name: string; detail?: string }[]; education: { school: string; program: string }[];
   tools: { name: string; for: string }[]; commissions: { lede: string; takes: string[]; pricing: string };
-  email: string; instagram: { handle: string; url: string }; reviews: unknown[]; portrait?: string;
+  email: string; instagram: { handle: string; url: string }; reviews: Review[]; portrait?: string;
 };
 
 const pickQ = `{"collection": artwork->collection->slug.current, "group": artwork->slug.current, imageKey}`;
 const QUERY = `{
   "site": *[_id == "siteSettings"][0]{
     name, shortName, studio, role, wallText, heroLine, homeIntro, bio, skills[]{name, detail}, education[]{school, program},
-    tools[]{name, for}, commissions, email, instagram, reviews, "portrait": portrait.asset->url,
+    tools[]{name, for}, commissions, email, instagram,
+    "reviews": reviews[hidden != true && defined(quote) && defined(name)]{ quote, name, context,
+      "work": artwork->{ "collection": collection->slug.current, "group": slug.current, title } },
+    "portrait": portrait.asset->url,
     "home": home{ "collage": collage[]${pickQ}, "selected": selected[]${pickQ}, "ring": ring[]${pickQ} }
   },
   "collections": *[_type == "collection" && hidden != true] | order(order asc){
@@ -62,7 +67,7 @@ async function load() {
 const data = await load();
 if (!data?.site || !data.collections?.length) throw new Error("Sanity returned no content");
 
-export const site: Site = { ...data.site, url: SITE_URL, wallText: data.site.wallText || "JOSH’S STUDIO ARTS", reviews: data.site.reviews ?? [] };
+export const site: Site = { ...data.site, url: SITE_URL, wallText: data.site.wallText || "JOSH’S STUDIO ARTS", reviews: [] };
 
 // Hidden collections and works, and works without images, never reach the site; neither do empty collections.
 export const collections: Collection[] = data.collections.filter((c: any) => c.groups?.length).map((c: any) => {
@@ -75,6 +80,13 @@ export const collections: Collection[] = data.collections.filter((c: any) => c.g
     ...(c.coverVideo ? { coverVideo: { src: c.coverVideo, poster: c.coverPoster || coverImg.file } } : {}),
     groups,
   };
+});
+
+// Reviews: a link to the piece is kept only while that piece is on the site.
+site.reviews = (data.site.reviews ?? []).map((r: any): Review => {
+  const w = r.work;
+  const live = w && collections.find((c) => c.slug === w.collection)?.groups.some((g) => g.slug === w.group);
+  return { quote: r.quote, name: r.name, ...(r.context ? { context: r.context } : {}), ...(live ? { work: w } : {}) };
 });
 
 // Local images (framed ring pictures, portrait fallback) handled by astro:assets.
