@@ -1,0 +1,94 @@
+---
+import Base from "../layouts/Base.astro";
+import Pic from "../components/Pic.astro";
+import Icon from "../components/Icon.astro";
+import { site, collections, home, groupUrl, collectionUrl, vtName, countLabel, abs } from "../lib/art";
+import { allCollectionsList } from "../lib/seo";
+
+const [first, last] = site.name.split(" ");
+const coverOf = (c: (typeof collections)[number]) => c.cover.file;
+const coverAlt = (c: (typeof collections)[number]) => c.groups.find((g) => g.slug === c.cover.group)!.images.find((i) => i.file === c.cover.file)!.alt;
+---
+<Base
+  fullTitle
+  title={`${site.name} | Artist, creature and character designer`}
+  description="Joshua Lindenblatt is a Canadian artist and graphic designer. Explore his creature and character design, illustration, the WYLD speculative biology compendium, graphic design and commissions."
+  jsonld={[{ "@type": "WebPage", "@id": abs("/"), url: abs("/"), name: site.name, about: { "@id": abs("/#joshua") }, mainEntity: allCollectionsList() }]}
+>
+  <section class="hero" aria-labelledby="hero-name">
+    <div class="collage" data-collage>
+      {home.collage.map(({ c, g, img }, n) => (
+        <div class={`pc c${n + 1}`}>
+          <a class="pc-in" href={groupUrl(c.slug, g.slug)} aria-label={`${g.title}, ${g.year}`}>
+            <span class="print"><Pic file={img.file} alt={img.alt} sizes="(max-width: 767px) 46vw, (max-width: 1023px) 30vw, 19vw" max={1100} eager vt={vtName(c.slug, g.slug)} /></span>
+          </a>
+        </div>
+      ))}
+    </div>
+    <div class="wrap hero-foot">
+      <h1 class="giant" id="hero-name">
+        <span class="ln"><span style="--d:150ms">{first}</span></span>{" "}
+        <span class="ln"><span style="--d:300ms">{last}</span></span>
+      </h1>
+      <div class="hero-row">
+        <p class="lede">{site.heroLine}</p>
+        <div class="actions">
+          <a class="btn" href="/commissions#enquire">Enquire <Icon name="arrow-right" size={18} /></a>
+          <a class="tlink" href="/work">View the work</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bands" aria-labelledby="col-h">
+    <div class="wrap bands-head" data-reveal>
+      <h2 class="h2" id="col-h">Collections</h2>
+      <a class="tlink" href="/work">All work</a>
+    </div>
+    {collections.map((c, i) => (
+      <a class={`band band-${c.slug}`} href={collectionUrl(c.slug)}>
+        <Pic file={coverOf(c)} alt={coverAlt(c)} sizes="100vw" class="band-img" fit="cover" focus={c.bandFocus} max={2400} />
+        <span class="wrap band-txt">
+          <span>
+            <span class="band-n">{String(i + 1).padStart(2, "0")} / {countLabel(c.groups.length, "work", "works")}</span>
+            <span class="band-name">{c.title}</span>
+            <span class="band-line">{c.description.split(". ")[0].replace(/\.$/, "")}.</span>
+          </span>
+          <span class="band-go" aria-hidden="true"><Icon name="arrow-right" size={28} /></span>
+        </span>
+      </a>
+    ))}
+  </section>
+
+  <section class="wrap selected" aria-labelledby="sel-h">
+    <h2 class="h2" id="sel-h" data-reveal>Favourite pieces</h2>
+    <div class="sel-grid">
+      {home.selected.map(({ c, g, img }, n) => (
+        <a class={`sel-${"abc"[n]}`} href={groupUrl(c.slug, g.slug)} data-reveal>
+          <span class="print"><Pic file={img.file} alt={img.alt} sizes={n === 0 ? "(max-width: 1023px) 92vw, 56vw" : "(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 32vw"} vt={vtName(c.slug, g.slug)} /></span>
+          <span class="cap"><b>{g.title}</b><span>{g.year}</span></span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap intro" aria-labelledby="intro-h">
+    <a class="print intro-img" href="/about" data-reveal tabindex="-1" aria-hidden="true">
+      <Pic file="assets/site/joshua.webp" alt="" sizes="(max-width: 767px) 80vw, 34vw" max={1100} />
+    </a>
+    <div class="intro-txt" data-reveal>
+      <h2 class="sr" id="intro-h">About Joshua</h2>
+      <p class="say">{site.homeIntro}</p>
+      <span class="sig" aria-hidden="true"></span>
+      <a class="tlink" href="/about">More about me</a>
+    </div>
+  </section>
+
+  <section class="ask" aria-labelledby="ask-h">
+    <div class="wrap ask-in">
+      <h2 class="ask-line" id="ask-h" data-reveal>Have a <em>creature</em> or character in mind?</h2>
+      <p class="ask-sub" data-reveal>{site.commissions.lede}</p>
+      <a class="btn" href="/commissions#enquire" data-reveal>Enquire <Icon name="arrow-right" size={18} /></a>
+    </div>
+  </section>
+</Base>

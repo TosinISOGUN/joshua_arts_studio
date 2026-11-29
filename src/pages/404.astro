@@ -1,0 +1,12 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+---
+<Base title="Page not found" description="This page could not be found. Browse the work of Joshua Lindenblatt instead.">
+  <meta slot="head" name="robots" content="noindex" />
+  <section class="wrap lost">
+    <h1 class="h1"><span class="ln"><span>Lost in the wild</span></span></h1>
+    <p class="lede">This page does not exist, or it has moved.</p>
+    <p><a class="btn" href="/work">View the work <Icon name="arrow-right" size={18} /></a></p>
+  </section>
+</Base>

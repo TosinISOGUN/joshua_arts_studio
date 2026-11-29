@@ -1,0 +1,39 @@
+{
+  "_about": "Site-wide text in Joshua's own words (spelling fixed). The dashboard will edit these fields later.",
+  "name": "Joshua Lindenblatt",
+  "shortName": "Josh",
+  "studio": "Joshua's Studio of Arts",
+  "url": "https://joshstudio.org",
+  "role": "Artist and graphic designer",
+  "heroLine": "Canadian artist and graphic designer. Creature and character design, illustration and graphic design.",
+  "homeIntro": "Welcome to my gallery. My name is Joshua, or Josh for short. I am a Canadian born artist and graphic designer with several years of experience doing various commission work for private clients.",
+  "bio": [
+    "Welcome to my gallery. My name is Joshua, or Josh for short. I am a Canadian born artist and graphic designer with several years of experience doing various commission work for private clients.",
+    "Art is more than just a job for me, it's my passion, too, and there is nothing better than being able to watch a piece develop and unfold through every brush stroke or calculated choice.",
+    "Whether it be one of my own projects or a piece made for a client, my mission stays the same: create with passion, design with skill, and never stop pushing the boundaries on what is possible."
+  ],
+  "skills": [
+    { "name": "Graphic design", "detail": "Logo design, brand identity, typography and more" },
+    { "name": "Character and creature design" },
+    { "name": "Page layout" },
+    { "name": "Fine art and digital art" },
+    { "name": "Animation" }
+  ],
+  "education": [
+    { "school": "ODE2 School of Art", "program": "Bargue program" },
+    { "school": "Toronto Film School", "program": "Graphic Design and Interactive Media program" },
+    { "school": "Yorkville University", "program": "Bachelor of Creative Arts program" }
+  ],
+  "tools": [
+    { "name": "Clip Studio Paint", "for": "Digital artwork" },
+    { "name": "Adobe InDesign, Illustrator and more", "for": "Graphic design" }
+  ],
+  "commissions": {
+    "lede": "Customer commissions are currently limited to the realms of creature or character design concepts.",
+    "takes": ["Creature design concepts", "Character design concepts"],
+    "pricing": "For inquiries and specific pricing, please reach out through my email."
+  },
+  "email": "Joshua.m.lindenblatt@gmail.com",
+  "instagram": { "handle": "supercanada_eh", "url": "https://www.instagram.com/supercanada_eh" },
+  "reviews": []
+}

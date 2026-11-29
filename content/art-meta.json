@@ -1,0 +1,281 @@
+{
+  "_about": "Hand-kept details that the folder names do not carry. prepare-art.mjs merges this with Joshua's folders (title, year, medium) and writes src/data/art.json. Keys under alts are the original file names.",
+  "collections": [
+    {
+      "folder": "Personal Works",
+      "slug": "personal-works",
+      "title": "Personal works",
+      "description": "An assortment of various art that has been created on my own time over the years, using various techniques and featuring a plethora of different subjects.",
+      "cover": "Archie the Artsy Owl painted (1).jpg",
+      "bandFocus": "50% 30%"
+    },
+    {
+      "folder": "Graphic design",
+      "slug": "graphic-design",
+      "title": "Graphic design",
+      "description": "All works related to graphic design, page layout and typography, as well as mock-ups for branding and product labels.",
+      "cover": "Screenshot 2025-06-07 082525.png",
+      "bandFocus": "50% 60%"
+    },
+    {
+      "folder": "WYLD",
+      "slug": "wyld",
+      "title": "WYLD",
+      "description": "WYLD is an up and coming illustrated compendium set within the realms of science fiction and speculative biology. Set on the distant moon world of Kempos, WYLD tells the story of human efforts to preserve the planet's species from total annihilation.",
+      "cover": "Kempos reef 1 (backup).jpg",
+      "bandFocus": "50% 50%"
+    },
+    {
+      "folder": "Art Commissions",
+      "slug": "commissioned-works",
+      "title": "Commissioned works",
+      "description": "This collection includes a variety of my publicly viewable commissioned pieces from both recent and over the years.",
+      "cover": "the sandman (green) (1).jpg",
+      "bandFocus": "50% 25%"
+    }
+  ],
+  "titleFix": {
+    "Abomination (marvel)": "Abomination (Marvel)",
+    "Archie The Artsy Owl (FNAF)": "Archie the Artsy Owl (FNAF)",
+    "Benjamin (avatar)": "Benjamin (Avatar)",
+    "Pokemon Designs": "Pokémon Designs",
+    "Man in he Hat": "Man in the Hat",
+    "Art calandar": "Art Calendar",
+    "Corperate": "Corporate",
+    "Kempos Entemology study": "Kempos Entomology Study",
+    "ARK Invasive Species mod Concepts": "ARK Invasive Species Mod Concepts"
+  },
+  "mediumFix": {
+    "Bargue, traditional": "Traditional, Bargue method",
+    "Digital Illustratrion": "Digital illustration",
+    "digital illustration": "Digital illustration",
+    "Digital Illustration": "Digital illustration",
+    "Digital illustration": "Digital illustration",
+    "Vector Graphics": "Vector graphics",
+    "Vector Graphics & Typography": "Vector graphics and typography",
+    "Vector graphics & Photoshop": "Vector graphics and Photoshop",
+    "Page Layout & Typography": "Page layout and typography",
+    "Mid-Fidelity Prototype": "Mid-fidelity prototype"
+  },
+  "order": {
+    "Archie the Artsy Owl (FNAF)": [
+      "archie spooky.png",
+      "Archie the Artsy Owl painted (1).jpg"
+    ],
+    "Barricade & Frenzy (Transformers)": [
+      "barricade (2.5) G1 (1).jpg",
+      "barricade (2.5).jpg"
+    ],
+    "Benjamin (Avatar)": [
+      "Benjamin.jpg",
+      "Benjamin (no backpack).jpg"
+    ],
+    "Bargue Studies": [
+      "Screenshot_20261128_131035_Gallery.jpg",
+      "Screenshot_20240215_030559_Instagram.jpg"
+    ],
+    "Block-Mobs": [
+      "Plumeclaw family.jpg",
+      "Baby Plumeclaw.jpg",
+      "The Extinct Seafin.jpg",
+      "The Extinct therazino.jpg"
+    ],
+    "Dragons": [
+      "HTTYD ThicketThumper.jpg",
+      "HTTYD ThicketThumper pose.jpg",
+      "HTTYD Wrigglewrangler (1).jpg",
+      "HTTYD Wrigglewrangler pose (1).jpg",
+      "HTTYD Wrigglewrangler colors (1).jpg",
+      "Screenshot_20250727_191156_Drive.jpg",
+      "Screenshot_20250727_191142_Drive.jpg",
+      "Screenshot_20250727_191125_Drive.jpg"
+    ],
+    "Greek Monsters": [
+      "medusa (11).jpg",
+      "cyclops-2.jpg"
+    ],
+    "Materaton": [
+      "materaton outfit 1 (1).jpg",
+      "Materaton expressions (1).jpg"
+    ],
+    "Still Life": [
+      "fruit.jpg",
+      "Lemons.jpg"
+    ],
+    "Adira": [
+      "adira colors.jpg",
+      "Adira Profile.jpg"
+    ],
+    "Augur": [
+      "Augur.jpg",
+      "Augur Profile.jpg"
+    ],
+    "Dwarf Pucara": [
+      "Kempos Dwarf Pucara colored.jpg",
+      "Kempos Dwarf Pucara color ways.jpg",
+      "Kempos Dwarf Pucara additional.jpg"
+    ],
+    "Spinosaurus Collectable Concept": [
+      "spinosaurus collectable (1).jpg",
+      "Screenshot_20251128_195012_Drive.jpg",
+      "Screenshot_20251128_195027_Drive.jpg",
+      "Screenshot_20251128_195039_Drive.jpg"
+    ],
+    "The Sandman": [
+      "the sandman (green) (1).jpg",
+      "the sandman (grey) (1).jpg"
+    ],
+    "Carla": [
+      "carla-2.jpg",
+      "carla_jacketless-1.jpg"
+    ],
+    "Magis Brand Mockup": [
+      "Screenshot 2025-06-07 082525.png",
+      "Screenshot 2025-03-14 063216.png",
+      "Poster small.jpg"
+    ],
+    "Cohen's Original Steak Rub Mockup": [
+      "1000082284.png",
+      "1000082283.png"
+    ],
+    "Starbucks Cup Sleeve Proposals": [
+      "cup tests flag.png",
+      "cup tests tower.png",
+      "cup tests zoo.png",
+      "cup tests mural.png",
+      "cup tests cabbagetown.png",
+      "1000082278.png",
+      "1000082277.png",
+      "1000082276.png",
+      "Starbucks design zoo.png",
+      "Starbucks design mural.png"
+    ]
+  },
+  "home": {
+    "collage": [
+      "Geisha (3).jpg",
+      "IDM112-24U-Contrast motif-Joshua lindenblatt  (1).jpg",
+      "Zalzu (7).jpg",
+      "barricade (2.5) G1 (1).jpg",
+      "medusa (11).jpg"
+    ],
+    "selected": [
+      "archie spooky.png",
+      "Screenshot_20261128_131035_Gallery.jpg",
+      "PromotionalArtifact-WYLD poster.jpg"
+    ]
+  },
+  "alts": {
+    "Abomination 2 (1).jpg": "A hulking green, scaled Abomination crouched low with clawed hands spread",
+    "Archie the Artsy Owl painted (1).jpg": "Archie, a round brown owl animatronic in a paint-splattered apron, holding a paintbrush",
+    "archie spooky.png": "Archie the owl animatronic in a circular frame, reaching toward the viewer with a paint-stained hand",
+    "Screenshot_20240215_030559_Instagram.jpg": "Graphite Bargue study of a hand holding a slender stick",
+    "Screenshot_20261128_131035_Gallery.jpg": "Graphite Bargue study of a classical plaster bust of a young man",
+    "barricade (2.5) G1 (1).jpg": "Barricade the Decepticon in pink and blue G1 colours, with Frenzy at his feet, against a neon grid",
+    "barricade (2.5).jpg": "Barricade the Decepticon in black and purple with Frenzy at his feet",
+    "Benjamin.jpg": "Benjamin, a blue-skinned Na'vi warrior with a tail, loincloth and backpack, standing on a purple ground",
+    "Benjamin (no backpack).jpg": "Benjamin, the blue-skinned Na'vi warrior, shown without his backpack",
+    "Plumeclaw family.jpg": "Concept sheet of the Plumeclaw, a purple block-built feathered creature, with its young",
+    "Baby Plumeclaw.jpg": "Concept sheet of a baby Plumeclaw beside its block-built nest",
+    "The Extinct Seafin.jpg": "Concept sheet of the Seafin, a blue block-built fish creature, with design notes",
+    "The Extinct therazino.jpg": "Concept sheet of an adult Plumeclaw, a tall block-built creature with long claws, with design notes",
+    "HTTYD ThicketThumper.jpg": "A three-headed green and yellow dragon with bat-like wings beside a human silhouette, on parchment with runes",
+    "HTTYD ThicketThumper pose.jpg": "The three-headed green dragon rearing up with its wings spread",
+    "Screenshot_20250727_191142_Drive.jpg": "The blue spike-headed dragon sitting with a log balanced on its head",
+    "Screenshot_20250727_191156_Drive.jpg": "A blue spike-headed dragon standing beside a human silhouette for scale",
+    "HTTYD Wrigglewrangler colors (1).jpg": "Four colour variations of the winged dragon in brown, teal, blue and purple",
+    "HTTYD Wrigglewrangler (1).jpg": "A dark purple winged dragon standing beside a human silhouette for scale",
+    "HTTYD Wrigglewrangler pose (1).jpg": "The purple dragon coiling its long tail, marked with glowing rings",
+    "Screenshot_20250727_191125_Drive.jpg": "Four colour variations of the spike-headed dragon in green, purple, pink and charcoal",
+    "IDM112-24U-Contrast motif-Joshua lindenblatt  (1).jpg": "Frenzy, a traditional painting of a scarred blue shark biting into prey, set against swirling red water",
+    "IMG_20231022_145501_693.jpg": "Graphite drawing of a horned creature skull with curling tusks",
+    "Screenshot_20230611_221738_Instagram.jpg": "Graphite drawing of a dinosaur head in profile with a crest of spines",
+    "Screenshot_20230612_230651_Instagram.jpg": "Graphite drawing of a long-snouted crocodilian head with rows of teeth",
+    "Screenshot_20230612_230917_Instagram.jpg": "Graphite drawing of an alien creature head with a long ridged skull",
+    "medusa (11).jpg": "Medusa with a serpent tail coiled among stone statues in a ruined temple",
+    "cyclops-2.jpg": "A one-eyed cyclops gripping a club, standing among ruined columns",
+    "mandala (1).jpg": "A circular mandala of mirrored dragons and koi in orange, teal and black on red rings",
+    "materaton outfit 1 (1).jpg": "Front and back views of Materaton, a pale masked figure in a red wrap",
+    "Materaton expressions (1).jpg": "Expression sheet of Materaton's masked face with a small full-body view",
+    "Pokemon Gruffle (3).jpg": "Pokédex-style card for Gruffle, an original purple and yellow moth Pokémon",
+    "Pokemon Reroutoise (1).jpg": "Pokédex-style card for Reroutoise, an original road-barrier tortoise Pokémon",
+    "pokemon_alien_stage_1.jpg": "Pokédex-style card for Xenaut, an original crimson alien Pokémon",
+    "RETRO Deinonychus (1).jpg": "Deinonychus antirrhopus drawn in the style of a vintage natural history plate",
+    "RETRO Dimetrodon (2).jpg": "Dimetrodon limbatus with its tall orange sail, in the style of a vintage natural history plate",
+    "spinner (1).jpg": "Spinner, a hooded creature with four red eyes and a tattered grey cloak",
+    "spinner_2.jpg": "Spinner shown without its cloak, revealing a spindly dark body",
+    "fruit.jpg": "Digital still life of apples, grapes, oranges and kiwi on a dark ground",
+    "Lemons.jpg": "Digital still life of two yellow jugs, glasses of lemonade and lemons on blue",
+    "Stryx (1).jpg": "Stryx, a hunched dark bird-like creature with a pale beaked mask and a pink tail fin",
+    "Geisha (3).jpg": "The Woman in Red: a geisha in a red kimono holding a red parasol, with Japanese lettering",
+    "Screenshot 2026-05-09 052010.png": "Twintwist the Autobot in blue, orange and white with drill arms raised",
+    "Zalzu (7).jpg": "Zalzu, a green goblin with a long tail and scarf, leaning on a barrel and holding a gem",
+    "kempos abyssal lurkshark.jpg": "Field guide drawing of the Abyssal Lurkshark, a grey deep-sea shark, beside a human silhouette for scale",
+    "adira colors.jpg": "Adira, a ranger in orange camouflage armour, standing with her arms behind her back",
+    "Adira Profile.jpg": "Profile sheet for Adira the ranger, with a portrait and her written background",
+    "Augur.jpg": "Augur, a black spider-legged robot drone with a glowing blue face, shown from two angles",
+    "Augur Profile.jpg": "Profile sheet for Augur the drone, with its written background",
+    "Kempos Clamberclaw.jpg": "Field guide drawing of the Clamberclaw, a pale many-legged crab-like creature, with a top view",
+    "dog character pose.jpg": "Dave, a large purple creature with small horns, reclining and smoking",
+    "Kempos Dwarf Pucara colored.jpg": "The Dwarf Pucara, an orange crested creature, shown male and female beside a human silhouette",
+    "Kempos Dwarf Pucara color ways.jpg": "Colour studies of the Grooved Pucara in orange, purple and grey",
+    "Kempos Dwarf Pucara additional.jpg": "Grey studies of the Grooved Pucara: skull, body and resting poses",
+    "Kempos savanna insects 1-9.jpg": "Entomology study of nine Kempos savanna insects in line, with a hand for scale",
+    "Kempos savanna insects 10-18.jpg": "Entomology study of nine more Kempos savanna insects in line, with a hand for scale",
+    "Kempos savanna flora 1.jpg": "Kempos savanna plants: towering fungi and glowing orange bulbs beside a human silhouette",
+    "Kempos savanna flora 2.jpg": "Kempos savanna flora sheet of spiky red, purple and pale plants with human silhouettes for scale",
+    "Kempos savanna flora 3.jpg": "Kempos savanna flora sheet of trees, fronds and glowing flowers with human silhouettes for scale",
+    "Kempos savanna flora 4.jpg": "Kempos savanna flora: red bulb plants, pink coral trees and white puff trees",
+    "Kempos laycrin.jpg": "Field guide drawing of the Laycrin, a heavy orange-brown armoured creature, beside a human silhouette",
+    "Kempos nexus ray.jpg": "Field guide drawing of the Nexus Ray, a flat orange ray with stalked eyes, beside a human silhouette",
+    "Kempos reef 1 (backup).jpg": "The Reefs of Kempos: a wide underwater scene of colourful coral and alien sea creatures",
+    "PromotionalArtifact-WYLD poster.jpg": "WYLD poster: a giant creature skull above smaller skulls, with the line Nature just got bigger",
+    "mascot character png.png": "A teal octopus alien mascot at the controls of a round spaceship",
+    "Screenshot 2025-04-13 083009.png": "Art calendar cover mock-up with design notes",
+    "Screenshot 2025-04-13 083043.png": "Art calendar artist page spread with design notes",
+    "Screenshot 2025-01-27 095728.png": "Ask Me Another Canada title card in pink and blue type with a cartoon brain",
+    "1000082286.png": "Four Canada stamps of Canadian folklore creatures on fiery orange backgrounds",
+    "1000082284.png": "Three jars of Cohen's Original Steak Rub with a red flame label",
+    "1000082283.png": "Flat label design for Cohen's Original Steak Rub with a flaming bull skull",
+    "art assignment.jpg": "Corporate: a woman in yellow walks toward a towering purple corporate hall",
+    "Portfolio mockup 1 (wine).jpg": "Two Elk Creek wine bottles with custom labels on a dark surface",
+    "isometric png.png": "Isometric illustration of a phone with a beach scene spilling out of its screen",
+    "Screenshot 2025-06-07 082525.png": "Magis poster: a classic car on a neon city street at night",
+    "Screenshot 2025-03-14 063216.png": "Magis wordmark in bold black letters on blue and purple shapes",
+    "Poster small.jpg": "Magis poster in a wooden frame against a brick wall",
+    "Screenshot 2025-04-07 145324.png": "Nenio magazine cover with a model reclining in a bathtub",
+    "Screenshot 2025-04-07 145444.png": "Nenio magazine spread with a model and a black and white pattern",
+    "Screenshot 2025-01-13 114437.png": "Business card for Pratt Norman LLP with a monogram logo",
+    "cup tests flag.png": "Three coffee cup mock-ups with a sleeve based on the Toronto flag",
+    "cup tests tower.png": "Three coffee cup mock-ups with a sleeve showing the CN Tower at sunset",
+    "cup tests zoo.png": "Three coffee cup mock-ups with a Toronto Zoo peacock sleeve",
+    "cup tests mural.png": "Three coffee cup mock-ups with a mosaic mural sleeve",
+    "cup tests cabbagetown.png": "Three coffee cup mock-ups with a sleeve showing a creature in a tunnel",
+    "1000082278.png": "Flat cup sleeve design based on the Toronto flag",
+    "1000082277.png": "Flat cup sleeve design of the CN Tower at sunset",
+    "1000082276.png": "Flat cup sleeve design of a creature in a brick tunnel",
+    "Starbucks design zoo.png": "Flat cup sleeve design with a Welcome to the Toronto Zoo sign and a peacock",
+    "Starbucks design mural.png": "Flat cup sleeve design of round mosaic murals",
+    "design with 1 character.png": "Two typography pattern panels built from a single repeated letter in greys",
+    "1000082285.png": "Vector portrait of a woman with brown hair and red earrings on a red ground",
+    "Screenshot 2025-04-09 133119.png": "Vehicle dashboard HUD mock-up with radio, navigation map and app icons",
+    "Screenshot_20230618_222520_Instagram.jpg": "Concept drawing of a spiked, armoured stegosaur-like creature for the ARK Invasive Species mod",
+    "Screenshot_20230618_222526_Instagram.jpg": "Concept drawing of a crested, plant-eating dinosaur for the ARK Invasive Species mod",
+    "carla-2.jpg": "Carla, a character turnaround from front and back in a pink top, black skirt and fur-trimmed jacket",
+    "carla_jacketless-1.jpg": "Carla's character turnaround from front and back without her jacket",
+    "havic supersuit (1).jpg": "Havic, a red-masked hero in a blue suit and a long tan trench coat",
+    "italian.jpg": "A man in a wide-brimmed hat and long black coat against a red background",
+    "Tree guy (1).jpg": "Root the Tree Knight: a wooden knight with leafy hair, a sword and a mace",
+    "spinosaurus collectable (1).jpg": "Spinosaurus collectable concept in pink with a patterned sail",
+    "Screenshot_20251128_195012_Drive.jpg": "Spinosaurus collectable concept in green",
+    "Screenshot_20251128_195027_Drive.jpg": "Spinosaurus collectable concept in purple",
+    "Screenshot_20251128_195039_Drive.jpg": "Spinosaurus collectable concept in blue with a cyan sail",
+    "starscream (1).jpg": "Starscream the Decepticon jet, mid-transformation against a purple background",
+    "the sandman (green) (1).jpg": "The Sandman in a green jumpsuit and gas mask, with purple smoke curling behind him",
+    "the sandman (grey) (1).jpg": "The Sandman in a grey jumpsuit and gas mask, with purple smoke curling behind him",
+    "Screenshot_20230618_222607_Instagram.jpg": "Uruk-Hai Warrior: an armoured orc soldier with a cleaver and a shield"
+  },
+  "videos": {
+    "2 Extreme detailing FINAL .mp4": "Magis animated promo: the logo, a car on a neon city street under the words DIY Corner, and a closing card"
+  }
+}

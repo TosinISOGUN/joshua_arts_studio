@@ -1,0 +1,66 @@
+---
+import Base from "../layouts/Base.astro";
+import Pic from "../components/Pic.astro";
+import Icon from "../components/Icon.astro";
+import { site, collection, collectionUrl, groupUrl, abs } from "../lib/art";
+import { breadcrumbs } from "../lib/seo";
+const cw = collection("commissioned-works");
+const tilt = [-1.5, 1, -0.6, 1.4, -1, 0.6, -1.3, 0.9, -0.5];
+---
+<Base title="Commissions" page="Commissions"
+  description={`Commission ${site.name} for creature or character design concepts. Send your idea, deadline and references; pricing is given by email.`}
+  jsonld={[{ "@type": "ContactPage", "@id": abs("/commissions"), url: abs("/commissions"), name: `Commission ${site.name}`, about: { "@type": "Service", name: "Creature and character design concepts", provider: { "@id": abs("/#joshua") } } }, breadcrumbs([["Home", "/"], ["Commissions", "/commissions"]])]}>
+  <section class="wrap pagehead">
+    <h1 class="h1"><span class="ln"><span>Commissions</span></span></h1>
+  </section>
+  <section class="wrap takes" aria-label="What I take on">
+    <div class="takes-l" data-reveal>
+      <p class="say">{site.commissions.lede}</p>
+      <p>{site.commissions.pricing}</p>
+    </div>
+    <ul class="takes-r">
+      {site.commissions.takes.map((t, n) => <li class="take" data-reveal><span>{String(n + 1).padStart(2, "0")}</span><b>{t}</b></li>)}
+    </ul>
+  </section>
+
+  <section aria-labelledby="past-h">
+    <div class="wrap reel-head">
+      <h2 class="h2" id="past-h" data-reveal>Past commissions</h2>
+      <a class="tlink" href={collectionUrl(cw.slug)}>See all</a>
+    </div>
+    <div class="reel" tabindex="0" role="region" aria-label="Past commissions, scroll sideways">
+      {cw.groups.map((g, n) => (
+        <a href={groupUrl(cw.slug, g.slug)} style={`--r:${tilt[n % tilt.length]}deg`}>
+          <span class="print"><Pic file={g.images[0].file} alt={g.images[0].alt} sizes="(max-width: 767px) 220px, 24vw" max={800} /></span>
+          <span class="cap"><b>{g.title}</b><span>{g.year}</span></span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap enq" id="enquire" aria-labelledby="enq-h">
+    <div class="enq-l" data-reveal>
+      <h2 class="h2" id="enq-h">Enquire</h2>
+      <p>Tell me about the creature or character you have in mind. The form opens an email to me with your details filled in, or you can write to me directly.</p>
+      <a class="mail" href={`mailto:${site.email}`}><Icon name="envelope-simple" size={24} /> {site.email}</a>
+    </div>
+    <form class="form" data-enquiry data-to={site.email} novalidate>
+      <div class="f2">
+        <label class="field">Your name<input name="name" type="text" autocomplete="name" required /><span class="err" data-err="name" aria-live="polite"></span></label>
+        <label class="field">Your email<input name="email" type="email" autocomplete="email" required /><span class="err" data-err="email" aria-live="polite"></span></label>
+      </div>
+      <div class="f2">
+        <label class="field">Type of commission
+          <select name="type">{site.commissions.takes.map((t) => <option>{t.replace(/s$/, "")}</option>)}</select>
+        </label>
+        <label class="field">Deadline <small>(optional)</small><input name="deadline" type="text" placeholder="For example, March 2027" /></label>
+      </div>
+      <label class="field">About the project<textarea name="details" rows="6" required></textarea><span class="err" data-err="details" aria-live="polite"></span></label>
+      <label class="field">Reference links <small>(optional)</small><input name="refs" type="text" placeholder="Links to images or a mood board" /></label>
+      <div class="form-foot">
+        <button class="btn btn-accent" type="submit">Send enquiry <Icon name="arrow-right" size={18} /></button>
+        <p data-sent aria-live="polite">This opens your email app with everything filled in.</p>
+      </div>
+    </form>
+  </section>
+</Base>

@@ -1,0 +1,131 @@
+---
+import "@fontsource-variable/bricolage-grotesque/standard.css";
+import "@fontsource-variable/figtree";
+import "../styles/global.css";
+import Icon from "../components/Icon.astro";
+import { site, abs, collections, collectionUrl } from "../lib/art";
+import { person, website } from "../lib/seo";
+
+interface Props {
+  title: string;            // page part of the <title>; the home page passes the full title
+  description: string;
+  image?: string;           // absolute share image
+  imageAlt?: string;
+  type?: "website" | "article" | "profile";
+  jsonld?: object[];
+  theme?: "paper" | "night";
+  page?: string;            // nav highlight
+  fullTitle?: boolean;
+}
+const { title, description, image = abs("/og/home.jpg"), imageAlt = `Artwork by ${site.name}`, type = "website", jsonld = [], theme = "paper", page = "", fullTitle = false } = Astro.props;
+const canonical = abs(Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "") || "/");
+const docTitle = fullTitle ? title : `${title} | ${site.name}`;
+const graph = { "@context": "https://schema.org", "@graph": [website(), person(), ...jsonld] };
+const nav = [["Work", "/work"], ["About", "/about"], ["Commissions", "/commissions"]];
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en-CA" data-theme={theme}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{docTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta name="author" content={site.name} />
+  <meta name="theme-color" content={theme === "night" ? "#0d1716" : "#eeefeb"} />
+  <meta name="color-scheme" content="light" />
+
+  <meta property="og:site_name" content={site.studio} />
+  <meta property="og:locale" content="en_CA" />
+  <meta property="og:type" content={type} />
+  <meta property="og:title" content={docTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={image} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={imageAlt} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={docTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={image} />
+  <meta name="twitter:image:alt" content={imageAlt} />
+
+  <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="sitemap" href="/sitemap.xml" />
+  <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+  <script is:inline>document.documentElement.classList.add("js")</script>
+  <slot name="head" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="hd" data-hd>
+    <div class="wrap hd-in">
+      <a class="mark" href="/" aria-label={`${site.name}, home`}>
+        <span class="sig" aria-hidden="true"></span>
+        <span class="mark-name">{site.name}</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <ul>
+          {nav.map(([t, h]) => <li><a href={h} aria-current={page === t ? "page" : undefined}>{t}</a></li>)}
+        </ul>
+      </nav>
+      <a class="btn hd-btn" href="/commissions#enquire">Enquire</a>
+      <button class="m-btn" type="button" aria-expanded="false" aria-controls="sheet" data-menu>
+        <Icon name="list" size={22} /><span>Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <dialog class="sheet" id="sheet" aria-label="Menu" data-sheet>
+    <div class="wrap sheet-top">
+      <span class="mark"><span class="sig" aria-hidden="true"></span></span>
+      <button type="button" class="m-close" data-close><Icon name="x" size={22} /><span>Close</span></button>
+    </div>
+    <nav class="wrap" aria-label="Main">
+      <ul class="sheet-list">
+        {nav.map(([t, h], i) => <li style={`--i:${i}`}><a href={h} aria-current={page === t ? "page" : undefined}>{t}</a></li>)}
+      </ul>
+      <ul class="sheet-cols">
+        {collections.map((c) => <li><a href={collectionUrl(c.slug)}>{c.title}</a></li>)}
+      </ul>
+    </nav>
+    <div class="wrap sheet-foot">
+      <a class="btn" href="/commissions#enquire">Enquire</a>
+      <a class="tlink" href={site.instagram.url} rel="me noopener" target="_blank">Instagram<span class="sr"> (opens in a new tab)</span></a>
+    </div>
+  </dialog>
+
+  <main id="main">
+    <slot />
+  </main>
+
+  <footer class="ft">
+    <div class="wrap ft-in">
+      <a class="ft-sig" href="/" aria-label={`${site.name}, home`}><span class="sig" aria-hidden="true"></span></a>
+      <div class="ft-cols">
+        <div>
+          <p class="ft-h">Work</p>
+          <ul>{collections.map((c) => <li><a href={collectionUrl(c.slug)}>{c.title}</a></li>)}</ul>
+        </div>
+        <div>
+          <p class="ft-h">Studio</p>
+          <ul>{nav.slice(1).map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul>
+        </div>
+        <div>
+          <p class="ft-h">Contact</p>
+          <ul>
+            <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+            <li><a href={site.instagram.url} rel="me noopener" target="_blank"><Icon name="instagram-logo" size={18} /> @{site.instagram.handle}<span class="sr"> (opens in a new tab)</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="ft-small">&copy; {year} {site.name}, {site.studio}</p>
+    </div>
+  </footer>
+  <script src="../scripts/site.ts"></script>
+</body>
+</html>

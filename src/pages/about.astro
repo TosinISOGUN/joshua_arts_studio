@@ -1,0 +1,36 @@
+---
+import Base from "../layouts/Base.astro";
+import Pic from "../components/Pic.astro";
+import Icon from "../components/Icon.astro";
+import { site, abs } from "../lib/art";
+import { breadcrumbs } from "../lib/seo";
+const [lead, ...more] = site.bio;
+---
+<Base title="About" page="About" type="profile" image={abs("/og/about.jpg")} imageAlt={`Portrait of ${site.name}`}
+  description={`About ${site.name} (Josh), a Canadian artist and graphic designer trained at ODE2 School of Art, Toronto Film School and Yorkville University. Skills, education and the tools he uses.`}
+  jsonld={[{ "@type": "ProfilePage", "@id": abs("/about"), url: abs("/about"), name: `About ${site.name}`, mainEntity: { "@id": abs("/#joshua") } }, breadcrumbs([["Home", "/"], ["About", "/about"]])]}>
+  <section class="wrap about">
+    <div class="print about-img"><Pic file="assets/site/joshua.webp" alt={`Portrait of ${site.name} smiling, in a blue suit`} sizes="(max-width: 767px) 84vw, (max-width: 1023px) 50vw, 38vw" eager max={1100} /></div>
+    <div class="about-txt">
+      <h1 class="h1"><span class="ln"><span>About</span></span></h1>
+      <p class="say">{lead}</p>
+      {more.map((p) => <p>{p}</p>)}
+      <span class="sig" aria-hidden="true"></span>
+      <p style="margin-top:28px"><a class="btn" href="/work">View the work <Icon name="arrow-right" size={18} /></a></p>
+    </div>
+  </section>
+  <section class="wrap cv" aria-label="Skills, education and tools">
+    <div data-reveal>
+      <h2>Skills</h2>
+      <ul>{site.skills.map((s) => <li><b>{s.name}</b>{s.detail && <span>{s.detail}</span>}</li>)}</ul>
+    </div>
+    <div data-reveal>
+      <h2>Education</h2>
+      <ul>{site.education.map((e) => <li><b>{e.school}</b><span>{e.program}</span></li>)}</ul>
+    </div>
+    <div data-reveal>
+      <h2>Tools</h2>
+      <ul>{site.tools.map((t) => <li><b>{t.name}</b><span>{t.for}</span></li>)}</ul>
+    </div>
+  </section>
+</Base>

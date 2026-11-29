@@ -1,0 +1,12 @@
+{
+  "name": "Joshua Lindenblatt",
+  "short_name": "Josh Studio",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#eeefeb",
+  "theme_color": "#eeefeb",
+  "icons": [
+    { "src": "/icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

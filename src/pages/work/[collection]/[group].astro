@@ -1,0 +1,84 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Pic from "../../../components/Pic.astro";
+import Icon from "../../../components/Icon.astro";
+import { collections, collectionUrl, groupUrl, vtName, countLabel, ogFor, site, srcset, abs, meta, type Collection, type Group } from "../../../lib/art";
+import { artwork, breadcrumbs } from "../../../lib/seo";
+import { getImage } from "astro:assets";
+
+export function getStaticPaths() {
+  return collections.flatMap((c) => c.groups.map((g, i) => ({ params: { collection: c.slug, group: g.slug }, props: { c, g, i } })));
+}
+const { c, g, i } = Astro.props as { c: Collection; g: Group; i: number };
+const prev = c.groups[(i - 1 + c.groups.length) % c.groups.length];
+const next = c.groups[(i + 1) % c.groups.length];
+const [main, ...rest] = g.images;
+const night = c.slug === "wyld";
+const imageUrls = await Promise.all(g.images.map(async (img) => abs((await srcset(img.file, 1500)).src)));
+const posters = await Promise.all(g.videos.map(async (v) => (await getImage({ src: meta(v.poster), width: 1200, format: "webp" })).src));
+const desc = `${g.title} (${g.year}), ${g.medium.toLowerCase()} by ${site.name}. ${main.alt}.${g.images.length > 1 ? ` A set of ${g.images.length} images` : ""}${g.images.length > 1 ? ` from ${c.title}.` : ` From ${c.title}.`}`;
+---
+<Base title={`${g.title}, ${g.year}`} page="Work" theme={night ? "night" : "paper"} type="article"
+  description={desc} image={ogFor(c.slug, g.slug)} imageAlt={main.alt}
+  jsonld={[artwork(c, g, imageUrls), breadcrumbs([["Home", "/"], ["Work", "/work"], [c.title, collectionUrl(c.slug)], [g.title, groupUrl(c.slug, g.slug)]])]}>
+  <link slot="head" rel="prefetch" href={groupUrl(c.slug, next.slug)} />
+  <article class="piece">
+    <div class="wrap piece-top">
+      <a class="back" href={collectionUrl(c.slug)}><Icon name="arrow-left" size={18} /> {c.title}</a>
+      <span class="meta">{i + 1} of {c.groups.length}</span>
+    </div>
+    <div class="wrap piece-grid">
+        <div class="stage-main">
+          <button class="zoom" type="button" data-zoom aria-label={`View larger: ${main.alt}`}>
+            <span class="print"><Pic file={main.file} alt={main.alt} sizes="(max-width: 1023px) 92vw, 66vw" eager vt={vtName(c.slug, g.slug)} /></span>
+          </button>
+        </div>
+        {rest.length > 0 && (
+          <div class="more">
+            {rest.map((img) => (
+              <button class="zoom" type="button" data-zoom data-reveal aria-label={`View larger: ${img.alt}`}>
+                <span class="print"><Pic file={img.file} alt={img.alt} sizes="(max-width: 767px) 92vw, (max-width: 1023px) 45vw, 32vw" /></span>
+              </button>
+            ))}
+          </div>
+        )}
+        {g.videos.map((v, n) => (
+          <figure class="print vid" data-reveal>
+            <video src={v.src} poster={posters[n]} controls muted loop playsinline preload="none" autoplay data-inview aria-label={v.label}></video>
+          </figure>
+        ))}
+      <div class="info">
+        <h1>{g.title}</h1>
+        <dl class="facts">
+          <div><dt>Year</dt><dd>{g.year}</dd></div>
+          <div><dt>Medium</dt><dd>{g.medium}</dd></div>
+          <div><dt>Collection</dt><dd><a href={collectionUrl(c.slug)}>{c.title}</a></dd></div>
+          {g.images.length + g.videos.length > 1 && <div><dt>In this set</dt><dd>{countLabel(g.images.length, "image", "images")}{g.videos.length ? `, ${countLabel(g.videos.length, "video", "videos")}` : ""}</dd></div>}
+        </dl>
+        <a class="btn" href={`/commissions?piece=${encodeURIComponent(g.title)}#enquire`}>Enquire <Icon name="arrow-right" size={18} /></a>
+        <p class="info-note">Select an image to see it larger.</p>
+        <nav class="steps" aria-label="More in this collection">
+          <a href={groupUrl(c.slug, prev.slug)} rel="prev"><Icon name="arrow-left" size={18} /> Previous</a>
+          <a href={groupUrl(c.slug, next.slug)} rel="next">Next <Icon name="arrow-right" size={18} /></a>
+        </nav>
+      </div>
+    </div>
+    <div class="wrap">
+      <a class="next-up" href={groupUrl(c.slug, next.slug)}>
+        <span><span>Next in {c.title}</span><b>{next.title}</b></span>
+        <span class={`print${next.images.length > 1 ? " stack" : ""}`}><Pic file={next.images[0].file} alt="" sizes="(max-width: 767px) 34vw, 18vw" max={800} /></span>
+      </a>
+    </div>
+  </article>
+
+  <dialog class="lb" data-lb aria-label="Artwork viewer">
+    <div class="lb-bar">
+      <span class="lb-count" data-lb-count></span>
+      <button class="lb-btn" type="button" data-lb-close aria-label="Close viewer"><Icon name="x" size={22} /></button>
+    </div>
+    <figure class="lb-fig"><img alt="" /></figure>
+    <p class="lb-cap" data-lb-cap></p>
+    <button class="lb-btn lb-prev" type="button" data-lb-prev aria-label="Previous image"><Icon name="caret-left" size={22} /></button>
+    <button class="lb-btn lb-next" type="button" data-lb-next aria-label="Next image"><Icon name="caret-right" size={22} /></button>
+  </dialog>
+</Base>

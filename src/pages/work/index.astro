@@ -1,0 +1,33 @@
+---
+import Base from "../../layouts/Base.astro";
+import Pic from "../../components/Pic.astro";
+import Icon from "../../components/Icon.astro";
+import { collections, collectionUrl, countLabel, srcset, abs } from "../../lib/art";
+import { allCollectionsList, breadcrumbs } from "../../lib/seo";
+const covers = await Promise.all(collections.map((c) => srcset(c.cover.file, 800)));
+const total = collections.reduce((s, c) => s + c.groups.length, 0);
+---
+<Base title="Work" page="Work"
+  description={`All of Joshua Lindenblatt's work in one place: ${collections.map((c) => c.title).join(", ")}. ${total} works of illustration, creature design and graphic design.`}
+  jsonld={[{ "@type": "CollectionPage", "@id": abs("/work"), url: abs("/work"), name: "Work by Joshua Lindenblatt", mainEntity: allCollectionsList() }, breadcrumbs([["Home", "/"], ["Work", "/work"]])]}>
+  <section class="wrap pagehead">
+    <h1 class="h1"><span class="ln"><span>Work</span></span></h1>
+    <div class="ph-row"><p class="lede">{countLabel(collections.length, "collection", "collections")}, {total} works. Pick a collection to step inside.</p></div>
+  </section>
+  <section class="wrap idx" aria-label="Collections">
+    <ol class="idx-list">
+      {collections.map((c, i) => (
+        <li data-reveal>
+          <a href={collectionUrl(c.slug)} data-cover={covers[i].src} data-cover-set={covers[i].srcset}>
+            <span class="idx-num">{String(i + 1).padStart(2, "0")}</span>
+            <span class="idx-name">{c.title}</span>
+            <span class="print idx-thumb"><Pic file={c.cover.file} alt="" sizes="76px" max={360} fit="cover" style="aspect-ratio:1" /></span>
+            <span class="idx-n">{countLabel(c.groups.length, "work", "works")}</span>
+            <span class="idx-go" aria-hidden="true"><Icon name="arrow-right" size={20} /></span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <div class="print idx-float" data-float aria-hidden="true"><img alt="" src={covers[0].src} sizes="340px" width="400" height="500" /></div>
+</Base>

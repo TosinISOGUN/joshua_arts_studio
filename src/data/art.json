@@ -1,0 +1,1426 @@
+{
+ "generated": "2026-11-29",
+ "signature": {
+  "width": 900,
+  "height": 742
+ },
+ "collections": [
+  {
+   "slug": "personal-works",
+   "title": "Personal works",
+   "description": "An assortment of various art that has been created on my own time over the years, using various techniques and featuring a plethora of different subjects.",
+   "bandFocus": "50% 30%",
+   "cover": {
+    "group": "archie-the-artsy-owl-fnaf",
+    "file": "assets/art/personal-works/archie-the-artsy-owl-fnaf/02.webp"
+   },
+   "groups": [
+    {
+     "slug": "abomination-marvel",
+     "title": "Abomination (Marvel)",
+     "year": "2026",
+     "medium": "Digital illustration",
+     "folder": "Abomination (marvel) . 2026. Digital Illustration",
+     "images": [
+      {
+       "file": "assets/art/personal-works/abomination-marvel/01.webp",
+       "width": 2400,
+       "height": 2255,
+       "alt": "A hulking green, scaled Abomination crouched low with clawed hands spread",
+       "source": "Abomination 2 (1).jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "archie-the-artsy-owl-fnaf",
+     "title": "Archie the Artsy Owl (FNAF)",
+     "year": "2025-2026",
+     "medium": "Digital illustration",
+     "folder": "Archie The Artsy Owl (FNAF). 2025-2026. Digital Illustration",
+     "images": [
+      {
+       "file": "assets/art/personal-works/archie-the-artsy-owl-fnaf/01.webp",
+       "width": 2400,
+       "height": 2400,
+       "alt": "Archie the owl animatronic in a circular frame, reaching toward the viewer with a paint-stained hand",
+       "source": "archie spooky.png"
+      },
+      {
+       "file": "assets/art/personal-works/archie-the-artsy-owl-fnaf/02.webp",
+       "width": 2400,
+       "height": 2400,
+       "alt": "Archie, a round brown owl animatronic in a paint-splattered apron, holding a paintbrush",
+       "source": "Archie the Artsy Owl painted (1).jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "bargue-studies",
+     "title": "Bargue Studies",
+     "year": "2023-2025",
+     "medium": "Traditional, Bargue method",
+     "folder": "Bargue Studies. 2023-2025. Bargue, traditional",
+     "images": [
+      {
+       "file": "assets/art/personal-works/bargue-studies/01.webp",
+       "width": 1079,
+       "height": 1580,
+       "alt": "Graphite Bargue study of a classical plaster bust of a young man",
+       "source": "Screenshot_20261128_131035_Gallery.jpg"
+      },
+      {
+       "file": "assets/art/personal-works/bargue-studies/02.webp",
+       "width": 1079,
+       "height": 985,
+       "alt": "Graphite Bargue study of a hand holding a slender stick",
+       "source": "Screenshot_20240215_030559_Instagram.jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "barricade-and-frenzy-transformers",
+     "title": "Barricade & Frenzy (Transformers)",
+     "year": "2025",
+     "medium": "Digital illustration",
+     "folder": "Barricade & Frenzy (Transformers). 2025. Digital Illustration",
+     "images": [
+      {
+       "file": "assets/art/personal-works/barricade-and-frenzy-transformers/01.webp",
+       "width": 2400,
+       "height": 2400,
+       "alt": "Barricade the Decepticon in pink and blue G1 colours, with Frenzy at his feet, against a neon grid",
+       "source": "barricade (2.5) G1 (1).jpg"
+      },
+      {
+       "file": "assets/art/personal-works/barricade-and-frenzy-transformers/02.webp",
+       "width": 2400,
+       "height": 2400,
+       "alt": "Barricade the Decepticon in black and purple with Frenzy at his feet",
+       "source": "barricade (2.5).jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "benjamin-avatar",
+     "title": "Benjamin (Avatar)",
+     "year": "2026",
+     "medium": "Digital illustration",
+     "folder": "Benjamin (avatar). 2026. Digital Illustration",
+     "images": [
+      {
+       "file": "assets/art/personal-works/benjamin-avatar/01.webp",
+       "width": 1502,
+       "height": 2400,
+       "alt": "Benjamin, a blue-skinned Na'vi warrior with a tail, loincloth and backpack, standing on a purple ground",
+       "source": "Benjamin.jpg"
+      },
+      {
+       "file": "assets/art/personal-works/benjamin-avatar/02.webp",
+       "width": 1502,
+       "height": 2400,
+       "alt": "Benjamin, the blue-skinned Na'vi warrior, shown without his backpack",
+       "source": "Benjamin (no backpack).jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "block-mobs",
+     "title": "Block-Mobs",
+     "year": "2026",
+     "medium": "Digital illustration",
+     "folder": "Block-Mobs. 2026. Digital Illustration",
+     "images": [
+      {
+       "file": "assets/art/personal-works/block-mobs/01.webp",
+       "width": 2400,
+       "height": 2194,
+       "alt": "Concept sheet of the Plumeclaw, a purple block-built feathered creature, with its young",
+       "source": "Plumeclaw family.jpg"
+      },
+      {
+       "file": "assets/art/personal-works/block-mobs/02.webp",
+       "width": 2400,
+       "height": 2400,
+       "alt": "Concept sheet of a baby Plumeclaw beside its block-built nest",
+       "source": "Baby Plumeclaw.jpg"
+      },
+      {
+       "file": "assets/art/personal-works/block-mobs/03.webp",
+       "width": 2400,
+       "height": 2400,
+       "alt": "Concept sheet of the Seafin, a blue block-built fish creature, with design notes",
+       "source": "The Extinct Seafin.jpg"
+      },
+      {
+       "file": "assets/art/personal-works/block-mobs/04.webp",
+       "width": 2400,
+       "height": 2400,
+       "alt": "Concept sheet of an adult Plumeclaw, a tall block-built creature with long claws, with design notes",
+       "source": "The Extinct therazino.jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "dragons",
+     "title": "Dragons",
+     "year": "2025",
+     "medium": "Digital illustration",
+     "folder": "Dragons. 2025. Digital Illustration",
+     "images": [
+      {
+       "file": "assets/art/personal-works/dragons/01.webp",
+       "width": 2400,
+       "height": 1990,
+       "alt": "A three-headed green and yellow dragon with bat-like wings beside a human silhouette, on parchment with runes",
+       "source": "HTTYD ThicketThumper.jpg"
+      },
+      {
+       "file": "assets/art/personal-works/dragons/02.webp",
+       "width": 2400,
+       "height": 2104,
+       "alt": "The three-headed green dragon rearing up with its wings spread",
+       "source": "HTTYD ThicketThumper pose.jpg"
+      },
+      {
+       "file": "assets/art/personal-works/dragons/03.webp",
+       "width": 2400,
+       "height": 2118,
+       "alt": "A dark purple winged dragon standing beside a human silhouette for scale",
+       "source": "HTTYD Wrigglewrangler (1).jpg"
+      },
+      {
+       "file": "assets/art/personal-works/dragons/04.webp",
+       "width": 2367,
+       "height": 2400,
+       "alt": "The purple dragon coiling its long tail, marked with glowing rings",
+       "source": "HTTYD Wrigglewrangler pose (1).jpg"
+      },
+      {
+       "file": "assets/art/personal-works/dragons/05.webp",
+       "width": 2400,
+       "height": 2248,
+       "alt": "Four colour variations of the winged dragon in brown, teal, blue and purple",
+       "source": "HTTYD Wrigglewrangler colors (1).jpg"
+      },
+      {
+       "file": "assets/art/personal-works/dragons/06.webp",
+       "width": 1046,
+       "height": 1078,
+       "alt": "A blue spike-headed dragon standing beside a human silhouette for scale",
+       "source": "Screenshot_20250727_191156_Drive.jpg"
+      },
+      {
+       "file": "assets/art/personal-works/dragons/07.webp",
+       "width": 983,
+       "height": 1078,
+       "alt": "The blue spike-headed dragon sitting with a log balanced on its head",
+       "source": "Screenshot_20250727_191142_Drive.jpg"
+      },
+      {
+       "file": "assets/art/personal-works/dragons/08.webp",
+       "width": 1159,
+       "height": 1078,
+       "alt": "Four colour variations of the spike-headed dragon in green, purple, pink and charcoal",
+       "source": "Screenshot_20250727_191125_Drive.jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "frenzy",
+     "title": "Frenzy",
+     "year": "2024",
+     "medium": "Traditional",
+     "folder": "Frenzy. 2024. Traditional",
+     "images": [
+      {
+       "file": "assets/art/personal-works/frenzy/01.webp",
+       "width": 2400,
+       "height": 2338,
+       "alt": "Frenzy, a traditional painting of a scarred blue shark biting into prey, set against swirling red water",
+       "source": "IDM112-24U-Contrast motif-Joshua lindenblatt  (1).jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "graphite-busts",
+     "title": "Graphite Busts",
+     "year": "2023-2026",
+     "medium": "Traditional",
+     "folder": "Graphite Busts. 2023-2026. Traditional",
+     "images": [
+      {
+       "file": "assets/art/personal-works/graphite-busts/01.webp",
+       "width": 1920,
+       "height": 2400,
+       "alt": "Graphite drawing of a horned creature skull with curling tusks",
+       "source": "IMG_20231022_145501_693.jpg"
+      },
+      {
+       "file": "assets/art/personal-works/graphite-busts/02.webp",
+       "width": 1079,
+       "height": 823,
+       "alt": "Graphite drawing of a dinosaur head in profile with a crest of spines",
+       "source": "Screenshot_20230611_221738_Instagram.jpg"
+      },
+      {
+       "file": "assets/art/personal-works/graphite-busts/03.webp",
+       "width": 1079,
+       "height": 764,
+       "alt": "Graphite drawing of a long-snouted crocodilian head with rows of teeth",
+       "source": "Screenshot_20230612_230651_Instagram.jpg"
+      },
+      {
+       "file": "assets/art/personal-works/graphite-busts/04.webp",
+       "width": 1079,
+       "height": 963,
+       "alt": "Graphite drawing of an alien creature head with a long ridged skull",
+       "source": "Screenshot_20230612_230917_Instagram.jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "greek-monsters",
+     "title": "Greek Monsters",
+     "year": "2024",
+     "medium": "Digital illustration",
+     "folder": "Greek Monsters. 2024. Digital Illustration",
+     "images": [
+      {
+       "file": "assets/art/personal-works/greek-monsters/01.webp",
+       "width": 2400,
+       "height": 2400,
+       "alt": "Medusa with a serpent tail coiled among stone statues in a ruined temple",
+       "source": "medusa (11).jpg"
+      },
+      {
+       "file": "assets/art/personal-works/greek-monsters/02.webp",
+       "width": 2400,
+       "height": 2400,
+       "alt": "A one-eyed cyclops gripping a club, standing among ruined columns",
+       "source": "cyclops-2.jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "mandala",
+     "title": "Mandala",
+     "year": "2025",
+     "medium": "Digital illustration",
+     "folder": "Mandala. 2025. Digital Illustration",
+     "images": [
+      {
+       "file": "assets/art/personal-works/mandala/01.webp",
+       "width": 2203,
+       "height": 2131,
+       "alt": "A circular mandala of mirrored dragons and koi in orange, teal and black on red rings",
+       "source": "mandala (1).jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "materaton",
+     "title": "Materaton",
+     "year": "2025",
+     "medium": "Digital illustration",
+     "folder": "Materaton. 2025. Digital illustration",
+     "images": [
+      {
+       "file": "assets/art/personal-works/materaton/01.webp",
+       "width": 2400,
+       "height": 2400,
+       "alt": "Front and back views of Materaton, a pale masked figure in a red wrap",
+       "source": "materaton outfit 1 (1).jpg"
+      },
+      {
+       "file": "assets/art/personal-works/materaton/02.webp",
+       "width": 2400,
+       "height": 2400,
+       "alt": "Expression sheet of Materaton's masked face with a small full-body view",
+       "source": "Materaton expressions (1).jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "pokemon-designs",
+     "title": "Pokémon Designs",
+     "year": "2026",
+     "medium": "Digital illustration",
+     "folder": "Pokemon Designs. 2026. digital illustration",
+     "images": [
+      {
+       "file": "assets/art/personal-works/pokemon-designs/01.webp",
+       "width": 2400,
+       "height": 2400,
+       "alt": "Pokédex-style card for Gruffle, an original purple and yellow moth Pokémon",
+       "source": "Pokemon Gruffle (3).jpg"
+      },
+      {
+       "file": "assets/art/personal-works/pokemon-designs/02.webp",
+       "width": 2400,
+       "height": 2400,
+       "alt": "Pokédex-style card for Reroutoise, an original road-barrier tortoise Pokémon",
+       "source": "Pokemon Reroutoise (1).jpg"
+      },
+      {
+       "file": "assets/art/personal-works/pokemon-designs/03.webp",
+       "width": 2400,
+       "height": 2400,
+       "alt": "Pokédex-style card for Xenaut, an original crimson alien Pokémon",
+       "source": "pokemon_alien_stage_1.jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "retrosaurs",
+     "title": "Retrosaurs",
+     "year": "2025",
+     "medium": "Digital illustration",
+     "folder": "Retrosaurs. 2025. Digital Illustration",
+     "images": [
+      {
+       "file": "assets/art/personal-works/retrosaurs/01.webp",
+       "width": 2400,
+       "height": 1917,
+       "alt": "Deinonychus antirrhopus drawn in the style of a vintage natural history plate",
+       "source": "RETRO Deinonychus (1).jpg"
+      },
+      {
+       "file": "assets/art/personal-works/retrosaurs/02.webp",
+       "width": 2400,
+       "height": 2000,
+       "alt": "Dimetrodon limbatus with its tall orange sail, in the style of a vintage natural history plate",
+       "source": "RETRO Dimetrodon (2).jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "spinner",
+     "title": "Spinner",
+     "year": "2025",
+     "medium": "Digital illustration",
+     "folder": "Spinner. 2025. Digital Illustration",
+     "images": [
+      {
+       "file": "assets/art/personal-works/spinner/01.webp",
+       "width": 2400,
+       "height": 2400,
+       "alt": "Spinner, a hooded creature with four red eyes and a tattered grey cloak",
+       "source": "spinner (1).jpg"
+      },
+      {
+       "file": "assets/art/personal-works/spinner/02.webp",
+       "width": 2400,
+       "height": 2400,
+       "alt": "Spinner shown without its cloak, revealing a spindly dark body",
+       "source": "spinner_2.jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "still-life",
+     "title": "Still Life",
+     "year": "2024",
+     "medium": "Digital illustration",
+     "folder": "Still Life. 2024. Digital Illustration",
+     "images": [
+      {
+       "file": "assets/art/personal-works/still-life/01.webp",
+       "width": 1739,
+       "height": 2400,
+       "alt": "Digital still life of apples, grapes, oranges and kiwi on a dark ground",
+       "source": "fruit.jpg"
+      },
+      {
+       "file": "assets/art/personal-works/still-life/02.webp",
+       "width": 2400,
+       "height": 1875,
+       "alt": "Digital still life of two yellow jugs, glasses of lemonade and lemons on blue",
+       "source": "Lemons.jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "stryx",
+     "title": "Stryx",
+     "year": "2025",
+     "medium": "Digital illustration",
+     "folder": "Stryx. 2025. Digital Illustration",
+     "images": [
+      {
+       "file": "assets/art/personal-works/stryx/01.webp",
+       "width": 2400,
+       "height": 2400,
+       "alt": "Stryx, a hunched dark bird-like creature with a pale beaked mask and a pink tail fin",
+       "source": "Stryx (1).jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "the-woman-in-red",
+     "title": "The Woman in Red",
+     "year": "2026",
+     "medium": "Digital illustration",
+     "folder": "The Woman in Red. 2026. Digital Illustration",
+     "images": [
+      {
+       "file": "assets/art/personal-works/the-woman-in-red/01.webp",
+       "width": 2400,
+       "height": 2400,
+       "alt": "The Woman in Red: a geisha in a red kimono holding a red parasol, with Japanese lettering",
+       "source": "Geisha (3).jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "twintwist-transformers",
+     "title": "Twintwist (Transformers)",
+     "year": "2025",
+     "medium": "Digital illustration",
+     "folder": "Twintwist (Transformers). 2025. Digital Illustration",
+     "images": [
+      {
+       "file": "assets/art/personal-works/twintwist-transformers/01.webp",
+       "width": 882,
+       "height": 800,
+       "alt": "Twintwist the Autobot in blue, orange and white with drill arms raised",
+       "source": "Screenshot 2026-05-09 052010.png"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "zalzu",
+     "title": "Zalzu",
+     "year": "2026",
+     "medium": "Digital illustration",
+     "folder": "Zalzu. 2026. Digital Illustration",
+     "images": [
+      {
+       "file": "assets/art/personal-works/zalzu/01.webp",
+       "width": 2400,
+       "height": 2400,
+       "alt": "Zalzu, a green goblin with a long tail and scarf, leaning on a barrel and holding a gem",
+       "source": "Zalzu (7).jpg"
+      }
+     ],
+     "videos": []
+    }
+   ]
+  },
+  {
+   "slug": "graphic-design",
+   "title": "Graphic design",
+   "description": "All works related to graphic design, page layout and typography, as well as mock-ups for branding and product labels.",
+   "bandFocus": "50% 60%",
+   "cover": {
+    "group": "magis-brand-mockup",
+    "file": "assets/art/graphic-design/magis-brand-mockup/01.webp"
+   },
+   "groups": [
+    {
+     "slug": "animated-mascot-design",
+     "title": "Animated Mascot Design",
+     "year": "2025",
+     "medium": "Vector graphics",
+     "folder": "Animated Mascot Design. 2025. Vector Graphics",
+     "images": [
+      {
+       "file": "assets/art/graphic-design/animated-mascot-design/01.webp",
+       "width": 1736,
+       "height": 1500,
+       "alt": "A teal octopus alien mascot at the controls of a round spaceship",
+       "source": "mascot character png.png"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "art-calendar",
+     "title": "Art Calendar",
+     "year": "2025",
+     "medium": "Page layout and typography",
+     "folder": "Art calandar. 2025. Page Layout & Typography",
+     "images": [
+      {
+       "file": "assets/art/graphic-design/art-calendar/01.webp",
+       "width": 1646,
+       "height": 1064,
+       "alt": "Art calendar cover mock-up with design notes",
+       "source": "Screenshot 2025-04-13 083009.png"
+      },
+      {
+       "file": "assets/art/graphic-design/art-calendar/02.webp",
+       "width": 1618,
+       "height": 1050,
+       "alt": "Art calendar artist page spread with design notes",
+       "source": "Screenshot 2025-04-13 083043.png"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "ask-me-another-canada-mockup",
+     "title": "Ask Me Another Canada Mockup",
+     "year": "2025",
+     "medium": "Vector graphics",
+     "folder": "Ask Me Another Canada Mockup. 2025. Vector Graphics",
+     "images": [
+      {
+       "file": "assets/art/graphic-design/ask-me-another-canada-mockup/01.webp",
+       "width": 564,
+       "height": 561,
+       "alt": "Ask Me Another Canada title card in pink and blue type with a cartoon brain",
+       "source": "Screenshot 2025-01-27 095728.png"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "canada-stamps",
+     "title": "Canada Stamps",
+     "year": "2025",
+     "medium": "Vector graphics",
+     "folder": "Canada Stamps. 2025. Vector Graphics",
+     "images": [
+      {
+       "file": "assets/art/graphic-design/canada-stamps/01.webp",
+       "width": 933,
+       "height": 696,
+       "alt": "Four Canada stamps of Canadian folklore creatures on fiery orange backgrounds",
+       "source": "1000082286.png"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "cohens-original-steak-rub-mockup",
+     "title": "Cohen's Original Steak Rub Mockup",
+     "year": "2025",
+     "medium": "Vector graphics",
+     "folder": "Cohen's Original Steak Rub Mockup. 2025. Vector Graphics",
+     "images": [
+      {
+       "file": "assets/art/graphic-design/cohens-original-steak-rub-mockup/01.webp",
+       "width": 1692,
+       "height": 585,
+       "alt": "Three jars of Cohen's Original Steak Rub with a red flame label",
+       "source": "1000082284.png"
+      },
+      {
+       "file": "assets/art/graphic-design/cohens-original-steak-rub-mockup/02.webp",
+       "width": 1692,
+       "height": 585,
+       "alt": "Flat label design for Cohen's Original Steak Rub with a flaming bull skull",
+       "source": "1000082283.png"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "corporate",
+     "title": "Corporate",
+     "year": "2025",
+     "medium": "Digital illustration",
+     "folder": "Corperate. 2025. Digital Illustratrion",
+     "images": [
+      {
+       "file": "assets/art/graphic-design/corporate/01.webp",
+       "width": 2400,
+       "height": 2400,
+       "alt": "Corporate: a woman in yellow walks toward a towering purple corporate hall",
+       "source": "art assignment.jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "elk-creek-wine-mockup",
+     "title": "Elk Creek Wine Mockup",
+     "year": "2025",
+     "medium": "Vector graphics and typography",
+     "folder": "Elk Creek Wine Mockup. 2025. Vector Graphics & Typography",
+     "images": [
+      {
+       "file": "assets/art/graphic-design/elk-creek-wine-mockup/01.webp",
+       "width": 2400,
+       "height": 1800,
+       "alt": "Two Elk Creek wine bottles with custom labels on a dark surface",
+       "source": "Portfolio mockup 1 (wine).jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "isometric-influencer",
+     "title": "Isometric Influencer",
+     "year": "2025",
+     "medium": "Vector graphics",
+     "folder": "Isometric Influencer. 2025. Vector Graphics",
+     "images": [
+      {
+       "file": "assets/art/graphic-design/isometric-influencer/01.webp",
+       "width": 1649,
+       "height": 1068,
+       "alt": "Isometric illustration of a phone with a beach scene spilling out of its screen",
+       "source": "isometric png.png"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "magis-brand-mockup",
+     "title": "Magis Brand Mockup",
+     "year": "2025",
+     "medium": "Vector graphics and Photoshop",
+     "folder": "Magis Brand Mockup. 2025. Vector graphics & Photoshop",
+     "images": [
+      {
+       "file": "assets/art/graphic-design/magis-brand-mockup/01.webp",
+       "width": 940,
+       "height": 724,
+       "alt": "Magis poster: a classic car on a neon city street at night",
+       "source": "Screenshot 2025-06-07 082525.png"
+      },
+      {
+       "file": "assets/art/graphic-design/magis-brand-mockup/02.webp",
+       "width": 730,
+       "height": 388,
+       "alt": "Magis wordmark in bold black letters on blue and purple shapes",
+       "source": "Screenshot 2025-03-14 063216.png"
+      },
+      {
+       "file": "assets/art/graphic-design/magis-brand-mockup/03.webp",
+       "width": 1917,
+       "height": 896,
+       "alt": "Magis poster in a wooden frame against a brick wall",
+       "source": "Poster small.jpg"
+      }
+     ],
+     "videos": [
+      {
+       "src": "/media/graphic-design-magis-brand-mockup.mp4",
+       "poster": "assets/media/graphic-design-magis-brand-mockup-poster.webp",
+       "label": "Magis animated promo: the logo, a car on a neon city street under the words DIY Corner, and a closing card",
+       "source": "2 Extreme detailing FINAL .mp4"
+      }
+     ]
+    },
+    {
+     "slug": "nenio-magazine",
+     "title": "Nenio Magazine",
+     "year": "2025",
+     "medium": "Page layout and typography",
+     "folder": "Nenio Magazine. 2025. Page Layout & Typography",
+     "images": [
+      {
+       "file": "assets/art/graphic-design/nenio-magazine/01.webp",
+       "width": 1050,
+       "height": 1063,
+       "alt": "Nenio magazine cover with a model reclining in a bathtub",
+       "source": "Screenshot 2025-04-07 145324.png"
+      },
+      {
+       "file": "assets/art/graphic-design/nenio-magazine/02.webp",
+       "width": 1500,
+       "height": 757,
+       "alt": "Nenio magazine spread with a model and a black and white pattern",
+       "source": "Screenshot 2025-04-07 145444.png"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "pratt-norman-card",
+     "title": "Pratt Norman Card",
+     "year": "2025",
+     "medium": "Page layout and typography",
+     "folder": "Pratt Norman Card. 2025. Page Layout & Typography",
+     "images": [
+      {
+       "file": "assets/art/graphic-design/pratt-norman-card/01.webp",
+       "width": 986,
+       "height": 558,
+       "alt": "Business card for Pratt Norman LLP with a monogram logo",
+       "source": "Screenshot 2025-01-13 114437.png"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "starbucks-cup-sleeve-proposals",
+     "title": "Starbucks Cup Sleeve Proposals",
+     "year": "2025",
+     "medium": "Vector graphics",
+     "folder": "Starbucks Cup Sleeve Proposals. 2025. Vector Graphics",
+     "images": [
+      {
+       "file": "assets/art/graphic-design/starbucks-cup-sleeve-proposals/01.webp",
+       "width": 1117,
+       "height": 405,
+       "alt": "Three coffee cup mock-ups with a sleeve based on the Toronto flag",
+       "source": "cup tests flag.png"
+      },
+      {
+       "file": "assets/art/graphic-design/starbucks-cup-sleeve-proposals/02.webp",
+       "width": 1042,
+       "height": 404,
+       "alt": "Three coffee cup mock-ups with a sleeve showing the CN Tower at sunset",
+       "source": "cup tests tower.png"
+      },
+      {
+       "file": "assets/art/graphic-design/starbucks-cup-sleeve-proposals/03.webp",
+       "width": 1066,
+       "height": 416,
+       "alt": "Three coffee cup mock-ups with a Toronto Zoo peacock sleeve",
+       "source": "cup tests zoo.png"
+      },
+      {
+       "file": "assets/art/graphic-design/starbucks-cup-sleeve-proposals/04.webp",
+       "width": 1007,
+       "height": 432,
+       "alt": "Three coffee cup mock-ups with a mosaic mural sleeve",
+       "source": "cup tests mural.png"
+      },
+      {
+       "file": "assets/art/graphic-design/starbucks-cup-sleeve-proposals/05.webp",
+       "width": 1104,
+       "height": 398,
+       "alt": "Three coffee cup mock-ups with a sleeve showing a creature in a tunnel",
+       "source": "cup tests cabbagetown.png"
+      },
+      {
+       "file": "assets/art/graphic-design/starbucks-cup-sleeve-proposals/06.webp",
+       "width": 963,
+       "height": 463,
+       "alt": "Flat cup sleeve design based on the Toronto flag",
+       "source": "1000082278.png"
+      },
+      {
+       "file": "assets/art/graphic-design/starbucks-cup-sleeve-proposals/07.webp",
+       "width": 958,
+       "height": 454,
+       "alt": "Flat cup sleeve design of the CN Tower at sunset",
+       "source": "1000082277.png"
+      },
+      {
+       "file": "assets/art/graphic-design/starbucks-cup-sleeve-proposals/08.webp",
+       "width": 960,
+       "height": 462,
+       "alt": "Flat cup sleeve design of a creature in a brick tunnel",
+       "source": "1000082276.png"
+      },
+      {
+       "file": "assets/art/graphic-design/starbucks-cup-sleeve-proposals/09.webp",
+       "width": 676,
+       "height": 320,
+       "alt": "Flat cup sleeve design with a Welcome to the Toronto Zoo sign and a peacock",
+       "source": "Starbucks design zoo.png"
+      },
+      {
+       "file": "assets/art/graphic-design/starbucks-cup-sleeve-proposals/10.webp",
+       "width": 680,
+       "height": 320,
+       "alt": "Flat cup sleeve design of round mosaic murals",
+       "source": "Starbucks design mural.png"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "typography-patterns",
+     "title": "Typography Patterns",
+     "year": "2025",
+     "medium": "Typography",
+     "folder": "Typography Patterns. 2025. Typography",
+     "images": [
+      {
+       "file": "assets/art/graphic-design/typography-patterns/01.webp",
+       "width": 2400,
+       "height": 1805,
+       "alt": "Two typography pattern panels built from a single repeated letter in greys",
+       "source": "design with 1 character.png"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "vector-portrait",
+     "title": "Vector Portrait",
+     "year": "2025",
+     "medium": "Vector graphics",
+     "folder": "Vector Portrait. 2025. Vector Graphics",
+     "images": [
+      {
+       "file": "assets/art/graphic-design/vector-portrait/01.webp",
+       "width": 1293,
+       "height": 849,
+       "alt": "Vector portrait of a woman with brown hair and red earrings on a red ground",
+       "source": "1000082285.png"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "vehicle-hud-mockup",
+     "title": "Vehicle Hud Mockup",
+     "year": "2025",
+     "medium": "Mid-fidelity prototype",
+     "folder": "Vehicle Hud Mockup. 2025. Mid-Fidelity Prototype",
+     "images": [
+      {
+       "file": "assets/art/graphic-design/vehicle-hud-mockup/01.webp",
+       "width": 1664,
+       "height": 828,
+       "alt": "Vehicle dashboard HUD mock-up with radio, navigation map and app icons",
+       "source": "Screenshot 2025-04-09 133119.png"
+      }
+     ],
+     "videos": []
+    }
+   ]
+  },
+  {
+   "slug": "wyld",
+   "title": "WYLD",
+   "description": "WYLD is an up and coming illustrated compendium set within the realms of science fiction and speculative biology. Set on the distant moon world of Kempos, WYLD tells the story of human efforts to preserve the planet's species from total annihilation.",
+   "bandFocus": "50% 50%",
+   "cover": {
+    "group": "the-reefs-of-kempos",
+    "file": "assets/art/wyld/the-reefs-of-kempos/01.webp"
+   },
+   "groups": [
+    {
+     "slug": "abyssal-lurkshark",
+     "title": "Abyssal Lurkshark",
+     "year": "2025",
+     "medium": "Digital illustration",
+     "folder": "Abyssal Lurkshark. 2025. Digital Illustration",
+     "images": [
+      {
+       "file": "assets/art/wyld/abyssal-lurkshark/01.webp",
+       "width": 2400,
+       "height": 1934,
+       "alt": "Field guide drawing of the Abyssal Lurkshark, a grey deep-sea shark, beside a human silhouette for scale",
+       "source": "kempos abyssal lurkshark.jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "adira",
+     "title": "Adira",
+     "year": "2026",
+     "medium": "Digital illustration",
+     "folder": "Adira. 2026. Digital Illustration",
+     "images": [
+      {
+       "file": "assets/art/wyld/adira/01.webp",
+       "width": 2391,
+       "height": 2400,
+       "alt": "Adira, a ranger in orange camouflage armour, standing with her arms behind her back",
+       "source": "adira colors.jpg"
+      },
+      {
+       "file": "assets/art/wyld/adira/02.webp",
+       "width": 2400,
+       "height": 2400,
+       "alt": "Profile sheet for Adira the ranger, with a portrait and her written background",
+       "source": "Adira Profile.jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "augur",
+     "title": "Augur",
+     "year": "2026",
+     "medium": "Digital illustration",
+     "folder": "Augur. 2026. Digital Illustration",
+     "images": [
+      {
+       "file": "assets/art/wyld/augur/01.webp",
+       "width": 2400,
+       "height": 2400,
+       "alt": "Augur, a black spider-legged robot drone with a glowing blue face, shown from two angles",
+       "source": "Augur.jpg"
+      },
+      {
+       "file": "assets/art/wyld/augur/02.webp",
+       "width": 2400,
+       "height": 2400,
+       "alt": "Profile sheet for Augur the drone, with its written background",
+       "source": "Augur Profile.jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "clamberclaw",
+     "title": "Clamberclaw",
+     "year": "2025",
+     "medium": "Digital illustration",
+     "folder": "Clamberclaw. 2025. Digital Illustration",
+     "images": [
+      {
+       "file": "assets/art/wyld/clamberclaw/01.webp",
+       "width": 2400,
+       "height": 1970,
+       "alt": "Field guide drawing of the Clamberclaw, a pale many-legged crab-like creature, with a top view",
+       "source": "Kempos Clamberclaw.jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "dave",
+     "title": "Dave",
+     "year": "2026",
+     "medium": "Digital illustration",
+     "folder": "Dave. 2026. Digital Illustration",
+     "images": [
+      {
+       "file": "assets/art/wyld/dave/01.webp",
+       "width": 2400,
+       "height": 2400,
+       "alt": "Dave, a large purple creature with small horns, reclining and smoking",
+       "source": "dog character pose.jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "dwarf-pucara",
+     "title": "Dwarf Pucara",
+     "year": "2026",
+     "medium": "Digital illustration",
+     "folder": "Dwarf Pucara. 2026. Digital Illustration",
+     "images": [
+      {
+       "file": "assets/art/wyld/dwarf-pucara/01.webp",
+       "width": 2400,
+       "height": 1452,
+       "alt": "The Dwarf Pucara, an orange crested creature, shown male and female beside a human silhouette",
+       "source": "Kempos Dwarf Pucara colored.jpg"
+      },
+      {
+       "file": "assets/art/wyld/dwarf-pucara/02.webp",
+       "width": 2400,
+       "height": 1812,
+       "alt": "Colour studies of the Grooved Pucara in orange, purple and grey",
+       "source": "Kempos Dwarf Pucara color ways.jpg"
+      },
+      {
+       "file": "assets/art/wyld/dwarf-pucara/03.webp",
+       "width": 2400,
+       "height": 1812,
+       "alt": "Grey studies of the Grooved Pucara: skull, body and resting poses",
+       "source": "Kempos Dwarf Pucara additional.jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "kempos-entomology-study",
+     "title": "Kempos Entomology Study",
+     "year": "2026",
+     "medium": "Digital illustration",
+     "folder": "Kempos Entemology study. 2026. Digital Illustration",
+     "images": [
+      {
+       "file": "assets/art/wyld/kempos-entomology-study/01.webp",
+       "width": 2400,
+       "height": 1586,
+       "alt": "Entomology study of nine Kempos savanna insects in line, with a hand for scale",
+       "source": "Kempos savanna insects 1-9.jpg"
+      },
+      {
+       "file": "assets/art/wyld/kempos-entomology-study/02.webp",
+       "width": 2400,
+       "height": 1586,
+       "alt": "Entomology study of nine more Kempos savanna insects in line, with a hand for scale",
+       "source": "Kempos savanna insects 10-18.jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "kempos-flora",
+     "title": "Kempos Flora",
+     "year": "2025-2026",
+     "medium": "Digital illustration",
+     "folder": "Kempos Flora. 2025-2026. Digital Illustration",
+     "images": [
+      {
+       "file": "assets/art/wyld/kempos-flora/01.webp",
+       "width": 2400,
+       "height": 1953,
+       "alt": "Kempos savanna plants: towering fungi and glowing orange bulbs beside a human silhouette",
+       "source": "Kempos savanna flora 1.jpg"
+      },
+      {
+       "file": "assets/art/wyld/kempos-flora/02.webp",
+       "width": 2400,
+       "height": 2304,
+       "alt": "Kempos savanna flora sheet of spiky red, purple and pale plants with human silhouettes for scale",
+       "source": "Kempos savanna flora 2.jpg"
+      },
+      {
+       "file": "assets/art/wyld/kempos-flora/03.webp",
+       "width": 2334,
+       "height": 2400,
+       "alt": "Kempos savanna flora sheet of trees, fronds and glowing flowers with human silhouettes for scale",
+       "source": "Kempos savanna flora 3.jpg"
+      },
+      {
+       "file": "assets/art/wyld/kempos-flora/04.webp",
+       "width": 2334,
+       "height": 2400,
+       "alt": "Kempos savanna flora: red bulb plants, pink coral trees and white puff trees",
+       "source": "Kempos savanna flora 4.jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "laycrin",
+     "title": "Laycrin",
+     "year": "2026",
+     "medium": "Digital illustration",
+     "folder": "Laycrin. 2026. Digital Illustration",
+     "images": [
+      {
+       "file": "assets/art/wyld/laycrin/01.webp",
+       "width": 2124,
+       "height": 2400,
+       "alt": "Field guide drawing of the Laycrin, a heavy orange-brown armoured creature, beside a human silhouette",
+       "source": "Kempos laycrin.jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "nexus-ray",
+     "title": "Nexus Ray",
+     "year": "2025",
+     "medium": "Digital illustration",
+     "folder": "Nexus Ray. 2025. Digital Illustration",
+     "images": [
+      {
+       "file": "assets/art/wyld/nexus-ray/01.webp",
+       "width": 2400,
+       "height": 2171,
+       "alt": "Field guide drawing of the Nexus Ray, a flat orange ray with stalked eyes, beside a human silhouette",
+       "source": "Kempos nexus ray.jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "the-reefs-of-kempos",
+     "title": "The Reefs of Kempos",
+     "year": "2025",
+     "medium": "Digital illustration",
+     "folder": "The Reefs of Kempos. 2025. Digital Illustration",
+     "images": [
+      {
+       "file": "assets/art/wyld/the-reefs-of-kempos/01.webp",
+       "width": 2400,
+       "height": 1500,
+       "alt": "The Reefs of Kempos: a wide underwater scene of colourful coral and alien sea creatures",
+       "source": "Kempos reef 1 (backup).jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "wyld-poster",
+     "title": "WYLD Poster",
+     "year": "2026",
+     "medium": "Digital illustration",
+     "folder": "WYLD Poster. 2026. Digital Illustration",
+     "images": [
+      {
+       "file": "assets/art/wyld/wyld-poster/01.webp",
+       "width": 1600,
+       "height": 2400,
+       "alt": "WYLD poster: a giant creature skull above smaller skulls, with the line Nature just got bigger",
+       "source": "PromotionalArtifact-WYLD poster.jpg"
+      }
+     ],
+     "videos": []
+    }
+   ]
+  },
+  {
+   "slug": "commissioned-works",
+   "title": "Commissioned works",
+   "description": "This collection includes a variety of my publicly viewable commissioned pieces from both recent and over the years.",
+   "bandFocus": "50% 25%",
+   "cover": {
+    "group": "the-sandman",
+    "file": "assets/art/commissioned-works/the-sandman/01.webp"
+   },
+   "groups": [
+    {
+     "slug": "ark-invasive-species-mod-concepts",
+     "title": "ARK Invasive Species Mod Concepts",
+     "year": "2023",
+     "medium": "Traditional",
+     "folder": "ARK Invasive Species mod Concepts. 2023. Traditional",
+     "images": [
+      {
+       "file": "assets/art/commissioned-works/ark-invasive-species-mod-concepts/01.webp",
+       "width": 1079,
+       "height": 770,
+       "alt": "Concept drawing of a spiked, armoured stegosaur-like creature for the ARK Invasive Species mod",
+       "source": "Screenshot_20230618_222520_Instagram.jpg"
+      },
+      {
+       "file": "assets/art/commissioned-works/ark-invasive-species-mod-concepts/02.webp",
+       "width": 1079,
+       "height": 805,
+       "alt": "Concept drawing of a crested, plant-eating dinosaur for the ARK Invasive Species mod",
+       "source": "Screenshot_20230618_222526_Instagram.jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "carla",
+     "title": "Carla",
+     "year": "2025",
+     "medium": "Digital illustration",
+     "folder": "Carla. 2025. Digital Illustration",
+     "images": [
+      {
+       "file": "assets/art/commissioned-works/carla/01.webp",
+       "width": 2400,
+       "height": 2400,
+       "alt": "Carla, a character turnaround from front and back in a pink top, black skirt and fur-trimmed jacket",
+       "source": "carla-2.jpg"
+      },
+      {
+       "file": "assets/art/commissioned-works/carla/02.webp",
+       "width": 2400,
+       "height": 2400,
+       "alt": "Carla's character turnaround from front and back without her jacket",
+       "source": "carla_jacketless-1.jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "havic",
+     "title": "Havic",
+     "year": "2025",
+     "medium": "Digital illustration",
+     "folder": "Havic. 2025. Digital Illustration",
+     "images": [
+      {
+       "file": "assets/art/commissioned-works/havic/01.webp",
+       "width": 1443,
+       "height": 2400,
+       "alt": "Havic, a red-masked hero in a blue suit and a long tan trench coat",
+       "source": "havic supersuit (1).jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "man-in-the-hat",
+     "title": "Man in the Hat",
+     "year": "2024",
+     "medium": "Digital illustration",
+     "folder": "Man in he Hat. 2024. Digital Illustration",
+     "images": [
+      {
+       "file": "assets/art/commissioned-works/man-in-the-hat/01.webp",
+       "width": 1782,
+       "height": 2400,
+       "alt": "A man in a wide-brimmed hat and long black coat against a red background",
+       "source": "italian.jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "root-the-tree-knight",
+     "title": "Root the Tree Knight",
+     "year": "2026",
+     "medium": "Digital illustration",
+     "folder": "Root the Tree Knight. 2026. Digital Illustration",
+     "images": [
+      {
+       "file": "assets/art/commissioned-works/root-the-tree-knight/01.webp",
+       "width": 2400,
+       "height": 2400,
+       "alt": "Root the Tree Knight: a wooden knight with leafy hair, a sword and a mace",
+       "source": "Tree guy (1).jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "spinosaurus-collectable-concept",
+     "title": "Spinosaurus Collectable Concept",
+     "year": "2025",
+     "medium": "Digital illustration",
+     "folder": "Spinosaurus Collectable Concept. 2025. Digital Illustration",
+     "images": [
+      {
+       "file": "assets/art/commissioned-works/spinosaurus-collectable-concept/01.webp",
+       "width": 2400,
+       "height": 1527,
+       "alt": "Spinosaurus collectable concept in pink with a patterned sail",
+       "source": "spinosaurus collectable (1).jpg"
+      },
+      {
+       "file": "assets/art/commissioned-works/spinosaurus-collectable-concept/02.webp",
+       "width": 1697,
+       "height": 1080,
+       "alt": "Spinosaurus collectable concept in green",
+       "source": "Screenshot_20251128_195012_Drive.jpg"
+      },
+      {
+       "file": "assets/art/commissioned-works/spinosaurus-collectable-concept/03.webp",
+       "width": 1697,
+       "height": 1080,
+       "alt": "Spinosaurus collectable concept in purple",
+       "source": "Screenshot_20251128_195027_Drive.jpg"
+      },
+      {
+       "file": "assets/art/commissioned-works/spinosaurus-collectable-concept/04.webp",
+       "width": 1697,
+       "height": 1080,
+       "alt": "Spinosaurus collectable concept in blue with a cyan sail",
+       "source": "Screenshot_20251128_195039_Drive.jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "starscream",
+     "title": "Starscream",
+     "year": "2026",
+     "medium": "Digital illustration",
+     "folder": "Starscream. 2026. Digital Illustration",
+     "images": [
+      {
+       "file": "assets/art/commissioned-works/starscream/01.webp",
+       "width": 2400,
+       "height": 2400,
+       "alt": "Starscream the Decepticon jet, mid-transformation against a purple background",
+       "source": "starscream (1).jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "the-sandman",
+     "title": "The Sandman",
+     "year": "2025",
+     "medium": "Digital illustration",
+     "folder": "The Sandman. 2025. Digital Illustration",
+     "images": [
+      {
+       "file": "assets/art/commissioned-works/the-sandman/01.webp",
+       "width": 2057,
+       "height": 2400,
+       "alt": "The Sandman in a green jumpsuit and gas mask, with purple smoke curling behind him",
+       "source": "the sandman (green) (1).jpg"
+      },
+      {
+       "file": "assets/art/commissioned-works/the-sandman/02.webp",
+       "width": 2057,
+       "height": 2400,
+       "alt": "The Sandman in a grey jumpsuit and gas mask, with purple smoke curling behind him",
+       "source": "the sandman (grey) (1).jpg"
+      }
+     ],
+     "videos": []
+    },
+    {
+     "slug": "uruk-hai-warrior",
+     "title": "Uruk-Hai Warrior",
+     "year": "2023",
+     "medium": "Traditional",
+     "folder": "Uruk-Hai Warrior. 2023. Traditional",
+     "images": [
+      {
+       "file": "assets/art/commissioned-works/uruk-hai-warrior/01.webp",
+       "width": 1063,
+       "height": 1062,
+       "alt": "Uruk-Hai Warrior: an armoured orc soldier with a cleaver and a shield",
+       "source": "Screenshot_20230618_222607_Instagram.jpg"
+      }
+     ],
+     "videos": []
+    }
+   ]
+  }
+ ],
+ "home": {
+  "collage": [
+   {
+    "collection": "personal-works",
+    "group": "the-woman-in-red",
+    "index": 0
+   },
+   {
+    "collection": "personal-works",
+    "group": "frenzy",
+    "index": 0
+   },
+   {
+    "collection": "personal-works",
+    "group": "zalzu",
+    "index": 0
+   },
+   {
+    "collection": "personal-works",
+    "group": "barricade-and-frenzy-transformers",
+    "index": 0
+   },
+   {
+    "collection": "personal-works",
+    "group": "greek-monsters",
+    "index": 0
+   }
+  ],
+  "selected": [
+   {
+    "collection": "personal-works",
+    "group": "archie-the-artsy-owl-fnaf",
+    "index": 0
+   },
+   {
+    "collection": "personal-works",
+    "group": "bargue-studies",
+    "index": 0
+   },
+   {
+    "collection": "wyld",
+    "group": "wyld-poster",
+    "index": 0
+   }
+  ]
+ }
+}

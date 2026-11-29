@@ -1,0 +1,14 @@
+---
+// One artwork image with a responsive WebP srcset. Never cropped unless `fit="cover"`.
+import { srcset } from "../lib/art";
+interface Props {
+  file: string; alt: string; sizes: string; class?: string; eager?: boolean; max?: number;
+  fit?: "contain" | "cover"; focus?: string; vt?: string; style?: string;
+}
+const { file, alt, sizes, class: cls = "", eager = false, max = 2400, fit, focus, vt, style = "" } = Astro.props;
+const s = await srcset(file, max);
+const st = [style, fit === "cover" ? `object-fit:cover;object-position:${focus ?? "50% 50%"}` : "", vt ? `view-transition-name:${vt}` : ""].filter(Boolean).join(";");
+---
+<img src={s.src} srcset={s.srcset} sizes={sizes} width={s.width} height={s.height} alt={alt}
+  loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : undefined} decoding={eager ? "sync" : "async"}
+  class={cls} style={st || undefined} />

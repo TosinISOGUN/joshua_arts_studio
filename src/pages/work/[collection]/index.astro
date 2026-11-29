@@ -1,0 +1,48 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Pic from "../../../components/Pic.astro";
+import Icon from "../../../components/Icon.astro";
+import { collections, collectionUrl, groupUrl, vtName, countLabel, ogFor, site, type Collection } from "../../../lib/art";
+import { collectionPage, breadcrumbs } from "../../../lib/seo";
+
+export function getStaticPaths() {
+  return collections.map((c, i) => ({ params: { collection: c.slug }, props: { c, i } }));
+}
+const { c, i } = Astro.props as { c: Collection; i: number };
+const prev = collections[(i - 1 + collections.length) % collections.length];
+const next = collections[(i + 1) % collections.length];
+const tilt = [-1.2, 0.8, -0.4, 1.1, -0.9, 0.5];
+const night = c.slug === "wyld";
+const imgCount = c.groups.reduce((s, g) => s + g.images.length, 0);
+const words = c.title.split(" ");
+---
+<Base title={c.title === "WYLD" ? "WYLD, a speculative biology compendium" : c.title} page="Work" theme={night ? "night" : "paper"}
+  description={`${c.description} ${countLabel(c.groups.length, "work", "works")} by ${site.name}.`}
+  image={ogFor(c.slug)} imageAlt={`${c.title} by ${site.name}`}
+  jsonld={[collectionPage(c), breadcrumbs([["Home", "/"], ["Work", "/work"], [c.title, collectionUrl(c.slug)]])]}>
+  <section class="wrap pagehead">
+    <a class="back" href="/work"><Icon name="arrow-left" size={18} /> All work</a>
+    <h1 class="h1">{words.map((w, n) => <><span class="ln"><span style={`animation-delay:${n * 120}ms`}>{w}</span></span>{" "}</>)}</h1>
+    <div class="ph-row">
+      <p class="lede">{c.description}</p>
+      <p class="meta">{countLabel(c.groups.length, "work", "works")}, {imgCount} images</p>
+    </div>
+  </section>
+  <section class="wrap wall" aria-label={`${c.title}: works`}>
+    {c.groups.map((g, n) => {
+      const img = g.images[0];
+      const many = g.images.length + g.videos.length;
+      return (
+        <a class="tile" href={groupUrl(c.slug, g.slug)} data-reveal style={`--r:${tilt[n % tilt.length]}deg`}>
+          <span class={`print${many > 1 ? " stack" : ""}`}><Pic file={img.file} alt={img.alt} sizes="(max-width: 767px) 46vw, (max-width: 1100px) 45vw, 30vw" max={1500} vt={vtName(c.slug, g.slug)} /></span>
+          <span class="cap"><b>{g.title}</b><span>{g.year}</span></span>
+          <span class="cap-n">{g.medium}{many > 1 ? `, ${countLabel(g.images.length, "image", "images")}${g.videos.length ? ` and ${countLabel(g.videos.length, "video", "videos")}` : ""}` : ""}</span>
+        </a>
+      );
+    })}
+  </section>
+  <nav class="wrap pn" aria-label="Other collections">
+    <a href={collectionUrl(prev.slug)}><span>Previous collection</span><b>{prev.title}</b></a>
+    <a href={collectionUrl(next.slug)}><span>Next collection</span><b>{next.title}</b></a>
+  </nav>
+</Base>

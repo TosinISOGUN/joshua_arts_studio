@@ -1,0 +1,10 @@
+---
+// Phosphor (regular) icons, inlined. One family for the whole site.
+import fs from "node:fs";
+import path from "node:path";
+interface Props { name: string; size?: number; class?: string; label?: string }
+const { name, size = 20, class: cls = "", label } = Astro.props;
+const raw = fs.readFileSync(path.resolve("node_modules/@phosphor-icons/core/assets/regular", `${name}.svg`), "utf8");
+const inner = raw.replace(/^[\s\S]*?<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
+---
+<svg class={`ic ${cls}`} width={size} height={size} viewBox="0 0 256 256" fill="currentColor" aria-hidden={label ? undefined : "true"} role={label ? "img" : undefined} aria-label={label} set:html={inner} />
