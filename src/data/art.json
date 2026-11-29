@@ -1421,6 +1421,128 @@
     "group": "wyld-poster",
     "index": 0
    }
+  ],
+  "ring": [
+   {
+    "collection": "personal-works",
+    "group": "the-woman-in-red",
+    "index": 0
+   },
+   {
+    "collection": "personal-works",
+    "group": "zalzu",
+    "index": 0
+   },
+   {
+    "collection": "personal-works",
+    "group": "frenzy",
+    "index": 0
+   },
+   {
+    "collection": "wyld",
+    "group": "wyld-poster",
+    "index": 0
+   },
+   {
+    "collection": "personal-works",
+    "group": "barricade-and-frenzy-transformers",
+    "index": 0
+   },
+   {
+    "collection": "commissioned-works",
+    "group": "the-sandman",
+    "index": 0
+   },
+   {
+    "collection": "personal-works",
+    "group": "greek-monsters",
+    "index": 0
+   },
+   {
+    "collection": "graphic-design",
+    "group": "magis-brand-mockup",
+    "index": 0
+   },
+   {
+    "collection": "personal-works",
+    "group": "archie-the-artsy-owl-fnaf",
+    "index": 0
+   },
+   {
+    "collection": "wyld",
+    "group": "adira",
+    "index": 0
+   },
+   {
+    "collection": "personal-works",
+    "group": "dragons",
+    "index": 0
+   },
+   {
+    "collection": "personal-works",
+    "group": "bargue-studies",
+    "index": 0
+   },
+   {
+    "collection": "wyld",
+    "group": "laycrin",
+    "index": 0
+   },
+   {
+    "collection": "commissioned-works",
+    "group": "root-the-tree-knight",
+    "index": 0
+   },
+   {
+    "collection": "graphic-design",
+    "group": "canada-stamps",
+    "index": 0
+   },
+   {
+    "collection": "personal-works",
+    "group": "retrosaurs",
+    "index": 1
+   },
+   {
+    "collection": "commissioned-works",
+    "group": "starscream",
+    "index": 0
+   },
+   {
+    "collection": "personal-works",
+    "group": "stryx",
+    "index": 0
+   },
+   {
+    "collection": "personal-works",
+    "group": "pokemon-designs",
+    "index": 0
+   },
+   {
+    "collection": "wyld",
+    "group": "nexus-ray",
+    "index": 0
+   },
+   {
+    "collection": "commissioned-works",
+    "group": "havic",
+    "index": 0
+   },
+   {
+    "collection": "personal-works",
+    "group": "mandala",
+    "index": 0
+   },
+   {
+    "collection": "personal-works",
+    "group": "twintwist-transformers",
+    "index": 0
+   },
+   {
+    "collection": "wyld",
+    "group": "the-reefs-of-kempos",
+    "index": 0
+   }
   ]
  }
 }

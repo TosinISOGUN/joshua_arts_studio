@@ -120,7 +120,7 @@ const find = (source) => {
   for (const c of collections) for (const g of c.groups) { const i = g.images.findIndex((x) => x.source === source); if (i !== -1) return { collection: c.slug, group: g.slug, index: i }; }
   throw new Error(`Home pick not found: ${source}`);
 };
-const home = { collage: meta.home.collage.map(find), selected: meta.home.selected.map(find) };
+const home = { collage: meta.home.collage.map(find), selected: meta.home.selected.map(find), ring: (meta.home.ring ?? []).map(find) };
 
 // Portrait, signature (as a recolourable mask) and icons.
 const SITE_IN = path.join(ASSETS, "Signiture and profile picture");

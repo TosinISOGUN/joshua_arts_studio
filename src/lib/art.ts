@@ -35,6 +35,7 @@ export function resolvePick(p: Pick) {
 export const home = {
   collage: art.home.collage.map(resolvePick),
   selected: art.home.selected.map(resolvePick),
+  ring: ((art.home as { ring?: Pick[] }).ring ?? []).map(resolvePick),
 };
 
 // Responsive WebP set for one master image.

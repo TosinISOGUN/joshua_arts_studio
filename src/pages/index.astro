@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Pic from "../components/Pic.astro";
 import Icon from "../components/Icon.astro";
+import HeroRing from "../components/HeroRing.astro";
 import { site, collections, home, groupUrl, collectionUrl, vtName, countLabel, abs } from "../lib/art";
 import { allCollectionsList } from "../lib/seo";
 
@@ -16,6 +17,7 @@ const coverAlt = (c: (typeof collections)[number]) => c.groups.find((g) => g.slu
   jsonld={[{ "@type": "WebPage", "@id": abs("/"), url: abs("/"), name: site.name, about: { "@id": abs("/#joshua") }, mainEntity: allCollectionsList() }]}
 >
   <section class="hero" aria-labelledby="hero-name">
+    <HeroRing />
     <div class="collage" data-collage>
       {home.collage.map(({ c, g, img }, n) => (
         <div class={`pc c${n + 1}`}>
@@ -92,3 +94,4 @@ const coverAlt = (c: (typeof collections)[number]) => c.groups.find((g) => g.slu
     </div>
   </section>
 </Base>
+<script src="../scripts/ring.ts"></script>
