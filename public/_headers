@@ -1,7 +1,9 @@
-# Cloudflare Pages (production on joshstudio.org). The Vercel preview uses vercel.json instead.
+# Cloudflare (Workers static assets). The Vercel preview uses vercel.json instead.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+  # PREVIEW ONLY: keeps the workers.dev address out of search results. Remove this line at launch on joshstudio.org.
+  X-Robots-Tag: noindex, nofollow
