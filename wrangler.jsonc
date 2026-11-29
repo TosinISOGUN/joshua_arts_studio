@@ -13,8 +13,8 @@
   "vars": {
     "SANITY_PROJECT_ID": "6r5xr1xl",
     "SANITY_DATASET": "production",
-    "ACCESS_TEAM_DOMAIN": "",
-    "ACCESS_AUD": ""
+    "ACCESS_TEAM_DOMAIN": "https://isogunlabs.cloudflareaccess.com",
+    "ACCESS_AUD": "6b41c974bcffde9fd61b762a51e2ae02450b7c45c654e3d5f1890c679481ff0d"
   },
   "assets": {
     "directory": "./dist",
