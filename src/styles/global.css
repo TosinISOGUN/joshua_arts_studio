@@ -307,6 +307,12 @@ a:hover > .print.stack::after { transform: rotate(3.5deg) translate(12px, 6px); 
 .words { padding-bottom: clamp(56px, 10vh, 120px); }
 .words .reel-head { flex-wrap: wrap; align-items: baseline; gap: 8px 24px; }
 .words .reel-head .tlink { white-space: nowrap; }
+.words-more { display: flex; justify-content: center; margin-top: clamp(28px, 5vh, 48px); }
+.btn-line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.btn-line:hover { background: var(--ink); color: var(--paper); }
+.word[hidden] { display: none; }
+.word:focus { outline: none; }
+.word:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 .words-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: clamp(20px, 3vw, 40px); margin-top: clamp(24px, 4vh, 40px); align-items: start; }
 .words-list.one { grid-template-columns: minmax(0, 860px); }
 .word { margin: 0; display: grid; gap: 24px; padding: clamp(26px, 3.4vw, 48px); background: var(--mat); box-shadow: var(--shadow); }

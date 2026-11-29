@@ -1,11 +1,13 @@
 ---
 // Client reviews as white cards. Renders nothing until Joshua has at least one shown review.
-// Commissions page: all of them. Home page: the first `limit`, with a link to the rest.
+// Home page: the first `limit`, with a link to the rest on the Commissions page.
+// Commissions page: the first `fold` (6), the others behind a "Show more reviews" button.
 import { site, groupUrl } from "../lib/art";
-interface Props { limit?: number; id?: string }
-const { limit, id = "words-h" } = Astro.props;
+interface Props { limit?: number; fold?: number; id?: string }
+const { limit, fold = 6, id = "words-h" } = Astro.props;
 const list = limit ? site.reviews.slice(0, limit) : site.reviews;
 const more = limit ? site.reviews.length - list.length : 0;
+const extra = limit ? 0 : Math.max(0, list.length - fold);
 ---
 {list.length > 0 && (
   <section class="wrap words" aria-labelledby={id}>
@@ -14,8 +16,8 @@ const more = limit ? site.reviews.length - list.length : 0;
       {more > 0 && <a class="tlink" href="/commissions#words-h">More from clients</a>}
     </div>
     <div class={`words-list${list.length === 1 ? " one" : ""}`}>
-      {list.map((r) => (
-        <figure class="word" data-reveal>
+      {list.map((r, n) => (
+        <figure class="word" data-reveal hidden={!limit && n >= fold} tabindex={!limit && n === fold ? -1 : undefined}>
           <blockquote>{r.quote.split(/\n+/).filter(Boolean).map((line) => <p>{line}</p>)}</blockquote>
           <figcaption>
             <b>{r.name}</b>
@@ -25,5 +27,23 @@ const more = limit ? site.reviews.length - list.length : 0;
         </figure>
       ))}
     </div>
+    {extra > 0 && (
+      <div class="words-more">
+        <button type="button" class="btn btn-line" data-more-reviews>Show {extra} more {extra === 1 ? "review" : "reviews"}</button>
+      </div>
+    )}
   </section>
 )}
+
+<script>
+  // Reveal the folded reviews, then move focus to the first new one so keyboard users land on it.
+  document.querySelectorAll<HTMLButtonElement>("[data-more-reviews]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const section = btn.closest(".words")!;
+      const hidden = [...section.querySelectorAll<HTMLElement>(".word[hidden]")];
+      hidden.forEach((el) => el.removeAttribute("hidden"));
+      btn.parentElement!.remove();
+      hidden[0]?.focus({ preventScroll: true });
+    });
+  });
+</script>
