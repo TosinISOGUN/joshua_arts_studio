@@ -36,15 +36,6 @@ const coverAlt = (c: (typeof collections)[number]) => c.groups.find((g) => g.slu
 
   <section class="hero" aria-labelledby="hero-name">
     <HeroRing />
-    <div class="collage" data-collage>
-      {home.collage.map(({ c, g, img }, n) => (
-        <div class={`pc c${n + 1}`}>
-          <a class="pc-in" href={groupUrl(c.slug, g.slug)} aria-label={`${g.title}, ${g.year}`}>
-            <span class="print"><Pic file={img.file} alt={img.alt} sizes="(max-width: 767px) 46vw, (max-width: 1023px) 30vw, 19vw" max={1100} eager vt={vtName(c.slug, g.slug)} /></span>
-          </a>
-        </div>
-      ))}
-    </div>
     <div class="wrap hero-foot">
       <h1 class="giant" id="hero-name">
         <span class="ln"><span style="--d:150ms">{first}</span></span>{" "}

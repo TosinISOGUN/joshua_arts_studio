@@ -1,4 +1,4 @@
-// Home hero ring (1024 px and wider). The works sit on the inside of a cylinder around the viewer;
+// Home hero ring (every screen size). The works sit on the inside of a cylinder around the viewer;
 // the ring turns slowly on its own, can be dragged (with a glide afterwards), slows on hover and
 // brings a focused work to the front. The studio name is lettered on the far wall and stays put.
 const room = document.querySelector<HTMLElement>("[data-room]");
@@ -7,7 +7,6 @@ const ring = document.querySelector<HTMLElement>("[data-ring]");
 const wallText = document.querySelector<HTMLElement>("[data-ring-text]");
 
 if (room && stage && ring && wallText) {
-  const wide = matchMedia("(min-width: 1024px)");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const items = [...ring.querySelectorAll<HTMLElement>(".ring-item")];
   const WORDS = wallText.dataset.words || "";
@@ -21,18 +20,21 @@ if (room && stage && ring && wallText) {
   // Intro: the works slide in from the side, slow down and settle into the cruising turn.
   let rot = reduce ? 0 : 70, vel = reduce ? 0 : -60, cruise = CRUISE;
   let dragging = false, moved = 0, lastX = 0, lastT = 0, focusTarget: number | null = null;
-  let running = false, raf = 0, prev = 0, onScreen = true, built = false;
+  let running = false, raf = 0, prev = 0, onScreen = true, built = false, narrow = false;
 
   const norm = (a: number) => ((a % 360) + 540) % 360 - 180;
 
   function layout() {
-    const W = room!.clientWidth;
-    const h = Math.max(300, Math.min(860, W * 0.44, room!.clientHeight * 0.66)); // height of a work, in world pixels (fits short laptop screens too)
+    const W = room!.clientWidth, H = room!.clientHeight;
+    narrow = W < 1024;
+    // Height of a work, in world pixels. Laptops: fits short screens too. Phones and tablets: sized from the
+    // width, so the work in front reads well and the ones turning past the edges still loom large.
+    const h = narrow ? Math.max(320, Math.min(W * 1.85, H * 0.9, 1100)) : Math.max(300, Math.min(860, W * 0.44, H * 0.66));
     const gap = h * 0.2;
     const widths = items.map((el) => h * Math.min(1.7, Math.max(0.6, parseFloat(el.dataset.aspect || "1"))));
     const total = widths.reduce((s, w) => s + w + gap, 0);
     const R = total / (2 * Math.PI);
-    stage!.style.perspective = `${R * DEPTH}px`;
+    stage!.style.perspective = `${R * (narrow ? 0.32 : DEPTH)}px`;   // closer on narrow screens: a wider view of the wall
     let acc = 0;
     angles = widths.map((w) => { const a = ((acc + w / 2) / total) * 360; acc += w + gap; return a; });
     items.forEach((el, i) => {
@@ -43,7 +45,7 @@ if (room && stage && ring && wallText) {
     ring!.style.setProperty("--lift", `${h * 0.04}px`);
 
     // Studio name on the far wall: centred in front, letters spaced evenly along the curve.
-    const fs = h * 0.24;
+    const fs = h * (narrow ? 0.125 : 0.24);
     const pitch = fs * 0.84;
     const chars = [...WORDS];
     // Narrow characters take less room along the wall.
@@ -93,7 +95,7 @@ if (room && stage && ring && wallText) {
   }
 
   function start() {
-    if (running || !wide.matches || !onScreen || document.hidden) return;
+    if (running || !onScreen || document.hidden) return;
     running = true; prev = performance.now(); raf = requestAnimationFrame(frame);
   }
   function stop() { running = false; cancelAnimationFrame(raf); }
@@ -108,7 +110,7 @@ if (room && stage && ring && wallText) {
   stage.addEventListener("pointermove", (e) => {
     if (!dragging) return;
     const now = performance.now(), dx = e.clientX - lastX;
-    const deg = dx * 0.07;
+    const deg = dx * (narrow ? 0.16 : 0.07);   // a thumb covers less ground than a mouse
     rot += deg; moved += Math.abs(dx);
     vel = (deg / Math.max(8, now - lastT)) * 1000;
     lastX = e.clientX; lastT = now;
@@ -136,13 +138,9 @@ if (room && stage && ring && wallText) {
     if (size === lastSize) return;
     lastSize = size;
     clearTimeout(resizeTimer);
-    resizeTimer = window.setTimeout(() => { if (wide.matches && built) layout(); }, 150);
+    resizeTimer = window.setTimeout(() => { if (built) layout(); }, 150);
   }).observe(room);
-  const activate = () => {
-    if (wide.matches) { if (!built) layout(); room.classList.add("ready"); start(); }
-    else stop();
-  };
-  wide.addEventListener("change", activate);
+  const activate = () => { if (!built) layout(); room.classList.add("ready"); start(); };
   // Behind the welcome screen the room is set up and already turning, so the doors open onto a gallery in motion.
   if (document.documentElement.classList.contains("welcoming")) { rot = 0; vel = cruise; }
   activate();

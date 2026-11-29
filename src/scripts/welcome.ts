@@ -6,31 +6,36 @@ const el = document.querySelector<HTMLElement>("[data-welcome]");
 
 if (el && root.classList.contains("welcoming")) {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const wide = matchMedia("(min-width: 1024px)").matches;
   const ink = el.querySelector<HTMLElement>("[data-welcome-ink]")!;
   const num = el.querySelector<HTMLElement>("[data-welcome-num]")!;
   const MIN = reduce ? 600 : 2600;   // long enough to read the welcome, even on a fast connection
   const MAX = 8000;                  // never hold a visitor longer than this
 
   // What the reveal needs: the pictures in the hero shown at this width, and the fonts.
-  const imgs = [...document.querySelectorAll<HTMLImageElement>(wide ? ".ring-item img" : ".collage img")];
+  const imgs = [...document.querySelectorAll<HTMLImageElement>(".ring-item img")];
   imgs.forEach((img) => { img.loading = "eager"; });
   let ready = 0;
   const total = imgs.length + 1;
   const tick = () => { ready++; };
-  // A picture counts once it is downloaded and decoded, so it paints the moment the doors open.
-  imgs.forEach((img) => { img.decode().then(tick, tick); });
+  // A picture counts once it has downloaded. Decoding is started straight away too (not waited on): the ring is
+  // already turning behind this screen, so the pictures are painted there before the doors open.
+  imgs.forEach((img) => {
+    if (img.complete) tick(); else { img.addEventListener("load", tick, { once: true }); img.addEventListener("error", tick, { once: true }); }
+    img.decode().catch(() => {});
+  });
   document.fonts.ready.then(tick);
 
   const t0 = performance.now();
-  let shown = 0, done = false;
+  let shown = 0, done = false, last = t0;
   const step = (t: number) => {
     if (done) return;
-    const elapsed = t - t0;
+    const elapsed = t - t0, dt = Math.min(0.25, (t - last) / 1000);
+    last = t;
     const real = elapsed > MAX ? 1 : ready / total;
     const pace = Math.min(1, elapsed / MIN);
     const target = Math.min(real, pace) * 100;
-    shown += (target - shown) * 0.12;                  // ease, so the number counts rather than jumps
+    // Ease by time, not by frame, so a busy phone (fewer frames) counts at the same speed.
+    shown += (target - shown) * Math.min(1, dt * 7);
     if (target === 100 && shown > 99.5) shown = 100;
     num.textContent = String(Math.floor(shown));
     ink.style.clipPath = `inset(0 ${100 - shown}% 0 0)`;

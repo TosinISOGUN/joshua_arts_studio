@@ -51,20 +51,6 @@ if ("IntersectionObserver" in window && !reduce) {
   revealables.forEach((el) => io.observe(el));
 } else revealables.forEach((el) => el.classList.add("in"));
 
-// Home collage drifts with the pointer (depth per piece is set in CSS).
-const collage = document.querySelector<HTMLElement>("[data-collage]");
-if (collage && finePointer && !reduce) {
-  let raf = 0;
-  addEventListener("pointermove", (e) => {
-    cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(() => {
-      const x = (e.clientX / innerWidth - 0.5) * 2, y = (e.clientY / innerHeight - 0.5) * 2;
-      collage.style.setProperty("--px", x.toFixed(3));
-      collage.style.setProperty("--py", y.toFixed(3));
-    });
-  }, { passive: true });
-}
-
 // Work index: the hovered collection's cover follows the pointer.
 const float = document.querySelector<HTMLElement>("[data-float]");
 if (float && finePointer) {

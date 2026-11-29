@@ -134,26 +134,10 @@ a:hover > .print.stack::after { transform: rotate(3.5deg) translate(12px, 6px); 
 
 @keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes settle {
-  from { opacity: 0; transform: translate(var(--fx, 0), var(--fy, 120px)) rotate(calc(var(--r) * 3)) scale(.86); }
-  to { opacity: 1; transform: rotate(var(--r)); }
-}
 @keyframes write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 
 /* ---------- Home: hero ---------- */
 .hero { position: relative; min-height: 100svh; display: grid; grid-template-rows: 1fr auto; padding-top: var(--hd-h); overflow: clip; }
-.collage { position: relative; min-height: 40svh; margin-top: 2svh; }
-.pc { position: absolute; left: var(--x); top: var(--y); width: var(--w); z-index: var(--z, 1);
-  transform: translate3d(calc(var(--px, 0) * var(--depth) * 1px), calc(var(--py, 0) * var(--depth) * 1px), 0); transition: transform 1.2s var(--ease); }
-.pc-in { display: block; transform: rotate(var(--r)); animation: settle 1.3s var(--ease) both; animation-delay: var(--d); text-decoration: none; }
-.pc-in .print { transition: transform .8s var(--ease), box-shadow .8s var(--ease); }
-.pc-in:hover .print { transform: rotate(calc(var(--r) * -1)) scale(1.04); box-shadow: var(--shadow-lift); }
-.pc:hover { z-index: 6; }
-.c1 { --x: 3%;  --y: 14%; --w: 20vw; --r: -6deg; --depth: 14; --d: 120ms; --fx: -60px; }
-.c2 { --x: 22%; --y: 2%;  --w: 17vw; --r: 3.5deg; --depth: 8;  --d: 220ms; --z: 2; }
-.c3 { --x: 41%; --y: 20%; --w: 19vw; --r: -2deg; --depth: 18; --d: 320ms; --z: 3; }
-.c4 { --x: 60%; --y: 0%;  --w: 17vw; --r: 5deg;  --depth: 10; --d: 420ms; --z: 2; }
-.c5 { --x: 78%; --y: 18%; --w: 19vw; --r: -4deg; --depth: 16; --d: 520ms; --fx: 60px; }
 .hero-foot { position: relative; z-index: 5; padding-bottom: clamp(20px, 4vh, 44px); }
 .giant { font-size: clamp(64px, 13.4vw, 270px); font-weight: 760; font-stretch: 82%; letter-spacing: -0.022em; line-height: .84; margin-left: -0.04em; }
 .giant .ln { display: inline-block; overflow: hidden; padding: .04em .04em .06em 0; vertical-align: top; }
@@ -368,9 +352,8 @@ a:hover > .print.stack::after { transform: rotate(3.5deg) translate(12px, 6px); 
 ::view-transition-group(*) { animation-duration: .7s; animation-timing-function: var(--ease); }
 
 
-/* ---------- Home hero, laptop and desktop: the turning gallery room ---------- */
-.room { display: none; }
-@media (min-width: 1024px) {
+/* ---------- Home hero: the turning gallery room (every screen size; ring.ts sizes it) ---------- */
+@media all {
   .hero { background: #f4f4f1; }
   /* Room light: brighter on the far wall, falling off toward the near corners */
   .room::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
@@ -382,15 +365,14 @@ a:hover > .print.stack::after { transform: rotate(3.5deg) translate(12px, 6px); 
     background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(70, 74, 66, .22), rgba(70, 74, 66, 0) 70%); filter: blur(10px); }
   .ring-stage { z-index: 1; }
   .ring-item .print { -webkit-box-reflect: below 10px linear-gradient(transparent 62%, rgba(255, 255, 255, .22)); }
-  .collage { display: none; }
   .room { display: block; position: absolute; inset: 0; overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; opacity: 0; transition: opacity 1.4s var(--ease); }
   .room.ready { opacity: 1; }
   .room.grabbing { cursor: grabbing; }
   .room-ceiling, .room-floor { position: absolute; left: -22%; right: -22%; height: 100%; border-radius: 50%; pointer-events: none; }
   .room-ceiling { bottom: 80%; background: radial-gradient(ellipse 60% 70% at 50% 100%, #e3e4df 0%, #d3d4cf 55%, #c9cac5 100%); box-shadow: 0 18px 40px -10px rgba(60, 64, 56, .18); }
   .room-floor { top: 78%; background: radial-gradient(ellipse 60% 70% at 50% 0%, #ebece7 0%, #dfe0db 55%, #d4d5d0 100%); box-shadow: 0 -10px 30px -12px rgba(60, 64, 56, .12); }
-  .ring-stage { position: absolute; inset: 0; perspective-origin: 50% 44%; }
-  .ring, .ring-text { position: absolute; left: 50%; top: 44%; width: 0; height: 0; margin: 0; padding: 0; list-style: none; transform-style: preserve-3d; will-change: transform; }
+  .ring-stage { position: absolute; inset: 0; perspective-origin: 50% var(--ring-y, 44%); }
+  .ring, .ring-text { position: absolute; left: 50%; top: var(--ring-y, 44%); width: 0; height: 0; margin: 0; padding: 0; list-style: none; transform-style: preserve-3d; will-change: transform; }
   .ring-item { position: absolute; left: 0; top: 0; transform-style: preserve-3d; backface-visibility: hidden; }
   .ring-item a { display: block; width: 100%; height: 100%; transform-style: preserve-3d; text-decoration: none; -webkit-user-drag: none; }
   /* The frame and its wall shadow are baked into each picture (scripts/frame-ring.mjs), so every edge stays smooth as it turns. */
@@ -412,11 +394,12 @@ a:hover > .print.stack::after { transform: rotate(3.5deg) translate(12px, 6px); 
 @media (max-width: 1023px) {
   .nav a { padding: 0 10px; }
   .mark-name { display: none; }
-  .c1 { --x: 0%; --y: 10%; --w: 30vw; }
-  .c2 { --x: 34%; --y: 0%; --w: 30vw; }
-  .c4 { --x: 68%; --y: 8%; --w: 30vw; }
-  .c3, .c5 { display: none; }
-  .collage { min-height: 42svh; }
+  /* Taller screens: the ring rides higher so the name and buttons have the lower part of the room. */
+  .hero { --ring-y: 38%; }
+  .giant { font-size: clamp(64px, 10.5vw, 110px); }
+  .room-ceiling { bottom: 84%; }
+  .room-floor { top: 64%; }
+  .room::after { top: 61%; }
   .sel-a { grid-column: 1 / -1; }
   .sel-b { grid-column: 1 / span 6; margin-top: 0; }
   .sel-c { grid-column: 7 / span 6; margin-top: 10vh; }
@@ -436,10 +419,10 @@ a:hover > .print.stack::after { transform: rotate(3.5deg) translate(12px, 6px); 
   .hd-in { grid-template-columns: 1fr auto; }
   .mark-name { display: inline; font-size: 17px; }
   .mark .sig { width: 34px; }
-  .collage { min-height: 50svh; }
-  .c1 { --x: -4%; --y: 16%; --w: 46vw; }
-  .c2 { --x: 30%; --y: 2%;  --w: 42vw; }
-  .c4 { --x: 58%; --y: 22%; --w: 44vw; }
+  .hero { --ring-y: 34%; }
+  .room-ceiling { bottom: 86%; }
+  .room-floor { top: 56%; }
+  .room::after { top: 53%; }
   .giant { font-size: clamp(56px, 19.5vw, 120px); line-height: .86; }
   .giant .ln { display: block; }
   .hero-row { grid-template-columns: 1fr; }
@@ -484,7 +467,7 @@ a:hover > .print.stack::after { transform: rotate(3.5deg) translate(12px, 6px); 
 .welcome { display: none; }
 .welcoming body { overflow: hidden; }
 /* Hold the hero's own entrance until the doors open. */
-.welcoming .hero-foot *, .welcoming .collage * { animation-play-state: paused !important; }
+.welcoming .hero-foot * { animation-play-state: paused !important; }
 .welcoming .welcome, .welcome.open { display: grid; place-items: center; position: fixed; inset: 0; z-index: 200; cursor: pointer; color: var(--ink); }
 /* Two door leaves painted as one wall, so there is no seam until they part. */
 .door { position: absolute; top: 0; bottom: 0; width: 50%; background: radial-gradient(ellipse 60% 80% at 50% 50%, #f8f8f5 0%, #eeefeb 55%, #e2e3de 100%);
