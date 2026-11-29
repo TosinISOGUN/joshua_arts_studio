@@ -51,7 +51,7 @@ The aim is to move the existing project, so the project ID, every image link and
 - [ ] Make a fresh token for the dashboard: project > API > Tokens > **Add API token**, name `Dashboard`, permission **Editor**. Copy it straight into Part 4, do not save it anywhere else.
 - [ ] Delete the old tokens (the import token and the old dashboard token), so only the new one works.
 
-If Transfer project is not offered: export the content (`npx sanity dataset export production`), create a new project in Joshua's organization, import it there (`npx sanity dataset import`), then replace `6r5xr1xl` with the new ID in `wrangler.jsonc`, `src/lib/art.ts`, `scripts/frame-ring.mjs` and `scripts/import-to-sanity.mjs`. Check every image still loads before going on.
+If Transfer project is not offered: export the content (`npx sanity dataset export production`), create a new project in Joshua's organization, import it there (`npx sanity dataset import`), then replace `6r5xr1xl` with the new ID in `wrangler.jsonc`, `src/lib/art.ts` and `scripts/frame-ring.mjs`. Check every image still loads before going on.
 
 ## Part 4. Set up the site on Joshua's Cloudflare
 
