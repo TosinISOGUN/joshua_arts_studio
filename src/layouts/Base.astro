@@ -1,7 +1,9 @@
 ---
-import "@fontsource-variable/bricolage-grotesque/standard.css";
-import "@fontsource-variable/figtree";
+import "../styles/fonts.css";
 import "../styles/global.css";
+// The two fonts every page shows first, fetched straight away so text does not flash in a stand-in font.
+import displayFont from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2?url";
+import textFont from "@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url";
 import Icon from "../components/Icon.astro";
 import { site, abs, collections, collectionUrl } from "../lib/art";
 import { person, website } from "../lib/seo";
@@ -29,6 +31,8 @@ const year = new Date().getFullYear();
 <html lang="en-CA" data-theme={theme}>
 <head>
   <meta charset="utf-8" />
+  <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>{docTitle}</title>
   <meta name="description" content={description} />

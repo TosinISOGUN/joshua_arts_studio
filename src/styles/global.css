@@ -477,6 +477,8 @@ a:hover > .print.stack::after { transform: rotate(3.5deg) translate(12px, 6px); 
 .welcome-in { position: relative; z-index: 1; display: grid; justify-items: center; text-align: center; gap: clamp(14px, 2.4vh, 24px); padding: 24px;
   transition: opacity .5s var(--ease), transform .9s var(--ease); }
 .welcome-in > * { animation: welcome-up 1s var(--ease) both; }
+/* Held until the fonts are in (welcome.ts adds .typeset). */
+.welcome:not(.typeset) .welcome-in > *, .welcome:not(.typeset) .welcome-sig { animation-play-state: paused; }
 .welcome-kicker { margin: 0; font: 600 12px/1 var(--text); letter-spacing: .32em; text-transform: uppercase; color: var(--muted, #6b6c66); animation-delay: .1s; }
 .welcome-sig { position: relative; display: block; width: clamp(200px, 30vw, 440px); aspect-ratio: var(--sig-ratio); animation: welcome-up 1s .2s var(--ease) both, welcome-breathe 2.6s 1.2s ease-in-out infinite; }
 .sig-ghost, .sig-ink { position: absolute; inset: 0;

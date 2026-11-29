@@ -25,6 +25,13 @@ if (el && root.classList.contains("welcoming")) {
   });
   document.fonts.ready.then(tick);
 
+  // Show the welcome text only once its fonts are in (or after 2.5 s at most), never in a stand-in font.
+  const fontsIn = Promise.all([
+    document.fonts.load('700 1em "Bricolage Grotesque Variable"'),
+    document.fonts.load('500 1em "Figtree Variable"'),
+  ]).catch(() => {});
+  Promise.race([fontsIn, new Promise((r) => setTimeout(r, 2500))]).then(() => el.classList.add("typeset"));
+
   const t0 = performance.now();
   let shown = 0, done = false, last = t0;
   const step = (t: number) => {
