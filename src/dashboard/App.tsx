@@ -74,7 +74,9 @@ export default function App() {
           ))}
         </nav>
         <div className="side-foot">
-          <a className="nav-item" href="/" target="_blank" rel="noopener"><Icon name="external" size={20} /> View the website</a>
+          <a className="nav-item" href="/" target="_blank" rel="noopener" aria-label="View the website"><Icon name="external" size={20} /> View the website</a>
+          {/* Cloudflare Access ends the session at this address on the site itself. */}
+          <a className="nav-item" href="/cdn-cgi/access/logout" aria-label="Sign out" onClick={(e) => { if (document.querySelector(".savebar") && !confirm("You have unsaved changes. Sign out anyway?")) e.preventDefault(); }}><Icon name="signOut" size={20} /> Sign out</a>
           {me && <p className="who">Signed in as {me}</p>}
         </div>
       </aside>
