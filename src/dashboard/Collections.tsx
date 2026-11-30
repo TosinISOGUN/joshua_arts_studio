@@ -100,10 +100,16 @@ function CollectionView({ c, content, save, back }: { c: Collection; content: Co
         </div>
         <div className="card">
           <h2 className="card-title">Cover</h2>
-          <p className="note">Shown on the home page band and the Work page. Choose it from the works below with “Use as cover”.</p>
-          <div className="cover-box" style={{ ["--focus" as string]: form.bandFocus }}>
-            {cover?.image?.url ? <img src={thumb(cover.image.url, 900)} alt="" style={{ objectPosition: form.bandFocus }} /> : <span className="ph" />}
+          {c.coverVideoUrl
+            ? <p className="note">This collection has a <b>video cover</b>. It plays on the home page band. The picture chosen with “Use as cover” shows on the Work page, and while the video loads.</p>
+            : <p className="note">Shown on the home page band and the Work page. Choose it from the works below with “Use as cover”, or add a video to make it move.</p>}
+          <div className="cover-box">
+            {c.coverVideoUrl
+              ? <video key={c.coverVideoUrl} src={c.coverVideoUrl} poster={c.coverPosterUrl ? thumb(c.coverPosterUrl, 900) : cover?.image?.url ? thumb(cover.image.url, 900) : undefined}
+                  muted loop autoPlay playsInline style={{ objectPosition: form.bandFocus }} />
+              : cover?.image?.url ? <img src={thumb(cover.image.url, 900)} alt="" style={{ objectPosition: form.bandFocus }} /> : <span className="ph" />}
           </div>
+          <CoverVideo c={c} save={save} />
           <Field label="Which part of the cover to show on the home page band" hint="Slide to move the crop up or down.">
             <input type="range" min={0} max={100} value={parseInt(form.bandFocus.split(" ")[1]) || 50} onChange={(e) => setForm({ ...form, bandFocus: `50% ${e.target.value}%` })} />
           </Field>
@@ -130,6 +136,35 @@ function CollectionView({ c, content, save, back }: { c: Collection; content: Co
 
       <ArtworkEditor key={editing ?? "none"} open={!!editing} work={editingWork} collection={c} content={content} save={save} close={() => setEditing(null)} />
     </section>
+  );
+}
+
+// Add, replace or remove a collection's video cover. A new video uses the cover picture as its still (the old
+// still belonged to the old video), so the poster is cleared. Cloudflare accepts uploads up to 100 MB.
+const MAX_VIDEO_MB = 95;
+function CoverVideo({ c, save }: { c: Collection; save: Save }) {
+  const [busy, setBusy] = useState("");
+  const upload = async (files: File[]) => {
+    const f = files.find((x) => /^video\/(mp4|webm|quicktime)$/.test(x.type));
+    if (!f) return alert("Choose a video file (MP4, WebM or MOV).");
+    if (f.size > MAX_VIDEO_MB * 1024 * 1024) return alert(`That video is ${Math.round(f.size / 1048576)} MB. Videos must be under ${MAX_VIDEO_MB} MB; a short clip of 10 to 20 seconds is usually under 20 MB and loads faster for visitors.`);
+    setBusy(`Uploading the video (${Math.round(f.size / 1048576)} MB)…`);
+    try {
+      const up = await api.upload(f, "file");
+      await save([{ patch: { id: c._id, set: { coverVideo: { _type: "file", asset: ref(up.id) } }, unset: ["coverPoster"] } }], c.coverVideoUrl ? "Video replaced" : "Video cover added");
+    } catch (e) { alert((e as Error).message); }
+    setBusy("");
+  };
+  const remove = () => {
+    if (confirm("Remove the video? The cover picture will show on the home page instead.")) save([{ patch: { id: c._id, unset: ["coverVideo", "coverPoster"] } }], "Video removed");
+  };
+  return (
+    <div className="cover-video">
+      <Drop onFiles={upload} accept="video/mp4,video/webm,video/quicktime" multiple={false} busy={busy}
+        label={c.coverVideoUrl ? "Replace the video: drop a new one here, or click to choose" : "Add a video cover: drop a video here, or click to choose"} />
+      <p className="field-hint">MP4 works best. Keep it short (10 to 20 seconds) and without sound; it plays muted and on repeat.</p>
+      {c.coverVideoUrl && !busy && <button type="button" className="btn-ghost sm danger" onClick={remove}><Icon name="trash" size={14} /> Remove video</button>}
+    </div>
   );
 }
 

@@ -10,6 +10,8 @@ export type Artwork = {
 export type Collection = {
   _id: string; _type: "collection"; title: string; slug: { current: string }; order: number; description: string;
   theme: "paper" | "night"; bandFocus?: string; hidden?: boolean; cover?: { _type: "pick"; artwork: Ref; imageKey: string };
+  // Optional moving cover: plays on the home page band. The poster (or the cover image) shows while it loads.
+  coverVideo?: { _type: "file"; asset: Ref }; coverPoster?: { _type: "image"; asset: Ref }; coverVideoUrl?: string; coverPosterUrl?: string;
 };
 export type Item = { _key: string; [k: string]: string };
 // A client's words. `artwork` optionally links the piece it was about; hidden reviews stay off the site.
