@@ -383,7 +383,10 @@ a:hover > .print.stack::after { transform: rotate(3.5deg) translate(12px, 6px); 
 .ft-cols li { margin-bottom: 8px; }
 .ft-cols a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; overflow-wrap: anywhere; }
 .ft-cols a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.ft-small { grid-column: 1 / -1; margin: 0; padding-top: 24px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.ft-small { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; margin: 0; padding-top: 24px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.ft-small p { margin: 0; }
+.ft-credit a { color: var(--ink); font-weight: 600; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 1px; transition: color .2s; }
+.ft-credit a:hover { color: var(--accent); }
 /* The secret door to the dashboard: indistinguishable from the text around it */
 .egg, .egg:hover, .egg:visited { color: inherit; text-decoration: none; cursor: default; }
 

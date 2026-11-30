@@ -132,7 +132,11 @@ const year = new Date().getFullYear();
       </div>
       {/* Easter egg: the © opens Joshua's dashboard. Looks like plain text; kept out of tab order and screen readers
           (it is his private shortcut, and the dashboard still asks for a sign-in). */}
-      <p class="ft-small"><a class="egg" href="/dashboard" rel="nofollow" tabindex="-1" aria-hidden="true">&copy;</a> {year} {site.name}, {site.studio}</p>
+      <div class="ft-small">
+        <p><a class="egg" href="/dashboard" rel="nofollow" tabindex="-1" aria-hidden="true">&copy;</a> {year} {site.name}, {site.studio}</p>
+        {/* Credit for the studio that designed and built the site, at Joshua's invitation. */}
+        <p class="ft-credit">Website by <a href="https://isogunlabs.com/" target="_blank" rel="noopener">Isogun Labs<span class="sr"> (opens in a new tab)</span></a></p>
+      </div>
     </div>
   </footer>
   <script src="../scripts/site.ts"></script>
