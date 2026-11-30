@@ -87,7 +87,7 @@ const coverAlt = (c: (typeof collections)[number]) => c.groups.find((g) => g.slu
 
   <section class="wrap intro" aria-labelledby="intro-h">
     <a class="print intro-img" href="/about" data-reveal tabindex="-1" aria-hidden="true">
-      <Pic file="assets/site/joshua.webp" alt="" sizes="(max-width: 767px) 80vw, 34vw" max={1100} />
+      <Pic file={site.portrait ?? "assets/site/joshua.webp"} alt="" sizes="(max-width: 767px) 80vw, 34vw" max={1100} />
     </a>
     <div class="intro-txt" data-reveal>
       <h2 class="sr" id="intro-h">About Joshua</h2>

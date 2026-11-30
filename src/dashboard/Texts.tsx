@@ -1,7 +1,7 @@
 // About, Commissions, and Contact and links: the site's own words.
 import { useState, type ReactNode } from "react";
 import { api, key, ref, thumb, type Content, type Item, type Mutation } from "./api";
-import { Drop, Field, Icon, Sortable, TextList, moved } from "./ui";
+import { Drop, Field, Icon, Sortable, TextList, ask, moved, tell } from "./ui";
 
 type Save = (m: Mutation[], done: string) => Promise<boolean>;
 
@@ -46,9 +46,10 @@ export function About({ content, save }: { content: Content; save: Save }) {
   const portrait = async (files: File[]) => {
     const f = files.find((x) => x.type.startsWith("image/"));
     if (!f) return;
+    if (content.assets.portrait && !(await ask({ title: "Replace your portrait?", body: `“${f.name}” will replace the photo on your About page and home page.`, confirm: "Replace portrait", icon: "upload" }))) return;
     setBusy("Uploading…");
     try { const up = await api.upload(f); await save([{ patch: { id: "siteSettings", set: { portrait: { _type: "image", asset: ref(up.id) } } } }], "Portrait changed"); }
-    catch (e) { alert((e as Error).message); }
+    catch (e) { tell("The portrait could not be uploaded", (e as Error).message); }
     setBusy("");
   };
   return (

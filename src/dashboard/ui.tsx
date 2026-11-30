@@ -81,6 +81,40 @@ export function Drawer({ open, title, onClose, children, footer }: { open: boole
   );
 }
 
+// Confirmation modal. Any screen calls `ask({...})` and awaits true (confirmed) or false (cancelled).
+// One <ConfirmHost /> in App renders it: a native modal dialog, so focus stays inside, Escape and a click outside
+// cancel, and it stacks above an open drawer. Cancel has focus first, so Enter never deletes by accident.
+export type Ask = { title: string; body?: ReactNode; confirm: string; cancel?: string | false; danger?: boolean; icon?: string };
+let opener: ((a: Ask) => Promise<boolean>) | null = null;
+export const ask = (a: Ask): Promise<boolean> => (opener ? opener(a) : Promise.resolve(window.confirm(a.title)));
+
+// A message with only an OK button (problems with an upload, for example).
+export const tell = (title: string, body?: ReactNode) => ask({ title, body, confirm: "OK", cancel: false }).then(() => undefined);
+
+export function ConfirmHost() {
+  const [req, setReq] = useState<(Ask & { resolve: (ok: boolean) => void }) | null>(null);
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => { opener = (a) => new Promise((resolve) => setReq({ ...a, resolve })); return () => { opener = null; }; }, []);
+  useEffect(() => { const d = ref.current; if (!d) return; if (req && !d.open) d.showModal(); if (!req && d.open) d.close(); }, [req]);
+  const done = (ok: boolean) => { req?.resolve(ok); setReq(null); };
+  return (
+    <dialog ref={ref} className="confirm" aria-labelledby="confirm-title" aria-describedby={req?.body ? "confirm-body" : undefined}
+      onCancel={(e) => { e.preventDefault(); done(false); }} onClick={(e) => { if (e.target === ref.current) done(false); }}>
+      {req && (
+        <div className="confirm-in">
+          <span className={`confirm-icon${req.danger ? " danger" : ""}`}><Icon name={req.icon ?? (req.danger ? "trash" : "warning")} size={22} /></span>
+          <h2 id="confirm-title">{req.title}</h2>
+          {req.body && <p id="confirm-body">{req.body}</p>}
+          <div className="confirm-actions">
+            {req.cancel !== false && <button type="button" className="btn-ghost" autoFocus onClick={() => done(false)}>{req.cancel ?? "Cancel"}</button>}
+            <button type="button" className={`btn${req.danger ? " btn-danger" : ""}`} autoFocus={req.cancel === false} onClick={() => done(true)}>{req.confirm}</button>
+          </div>
+        </div>
+      )}
+    </dialog>
+  );
+}
+
 // Upload area: click or drop files.
 export function Drop({ onFiles, label, accept = "image/*", multiple = true, busy }: { onFiles: (f: File[]) => void; label: string; accept?: string; multiple?: boolean; busy?: string }) {
   const [hot, setHot] = useState(false);

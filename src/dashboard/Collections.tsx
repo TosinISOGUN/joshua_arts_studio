@@ -1,7 +1,7 @@
 // Collections: reorder and hide them, edit their text, and manage the works inside each one.
 import { useMemo, useState } from "react";
 import { api, key, ref, slugify, thumb, uniqueId, pickImage, type Artwork, type Collection, type Content, type Mutation, type ArtImage } from "./api";
-import { Drawer, Drop, Field, Icon, Sortable, moved } from "./ui";
+import { Drawer, Drop, Field, Icon, Sortable, ask, moved, tell } from "./ui";
 
 type Save = (m: Mutation[], done: string) => Promise<boolean>;
 const reorder = (ids: string[]): Mutation[] => ids.map((id, n) => ({ patch: { id, set: { order: n + 1 } } }));
@@ -71,8 +71,12 @@ function CollectionView({ c, content, save, back }: { c: Collection; content: Co
   const editingWork = works.find((w) => w._id === editing);
 
   const remove = async () => {
-    if (works.length) return alert("Move or delete the works in this collection first.");
-    if (confirm(`Delete the collection "${c.title}"? This cannot be undone.`) && (await save([{ delete: { id: c._id } }], `${c.title} deleted`))) back();
+    if (works.length) {
+      await ask({ title: "This collection still has works", body: `Move its ${works.length} ${works.length === 1 ? "work" : "works"} to another collection, or delete them, before deleting "${c.title}".`, confirm: "OK", cancel: false });
+      return;
+    }
+    if (await ask({ title: `Delete "${c.title}"?`, body: "The collection will be removed from your dashboard and, after you publish, from the website. This cannot be undone.", confirm: "Delete collection", danger: true })
+      && (await save([{ delete: { id: c._id } }], `${c.title} deleted`))) back();
   };
 
   return (
@@ -146,17 +150,19 @@ function CoverVideo({ c, save }: { c: Collection; save: Save }) {
   const [busy, setBusy] = useState("");
   const upload = async (files: File[]) => {
     const f = files.find((x) => /^video\/(mp4|webm|quicktime)$/.test(x.type));
-    if (!f) return alert("Choose a video file (MP4, WebM or MOV).");
-    if (f.size > MAX_VIDEO_MB * 1024 * 1024) return alert(`That video is ${Math.round(f.size / 1048576)} MB. Videos must be under ${MAX_VIDEO_MB} MB; a short clip of 10 to 20 seconds is usually under 20 MB and loads faster for visitors.`);
+    if (!f) return tell("That is not a video", "Choose a video file: MP4, WebM or MOV.");
+    if (f.size > MAX_VIDEO_MB * 1024 * 1024) return tell("That video is too large", `It is ${Math.round(f.size / 1048576)} MB; videos must be under ${MAX_VIDEO_MB} MB. A short clip of 10 to 20 seconds is usually under 20 MB, and loads faster for visitors too.`);
+    if (c.coverVideoUrl && !(await ask({ title: "Replace the cover video?", body: `“${f.name}” will play on the home page band instead of the current video.`, confirm: "Replace video", icon: "upload" }))) return;
     setBusy(`Uploading the video (${Math.round(f.size / 1048576)} MB)…`);
     try {
       const up = await api.upload(f, "file");
       await save([{ patch: { id: c._id, set: { coverVideo: { _type: "file", asset: ref(up.id) } }, unset: ["coverPoster"] } }], c.coverVideoUrl ? "Video replaced" : "Video cover added");
-    } catch (e) { alert((e as Error).message); }
+    } catch (e) { tell("The video could not be uploaded", (e as Error).message); }
     setBusy("");
   };
-  const remove = () => {
-    if (confirm("Remove the video? The cover picture will show on the home page instead.")) save([{ patch: { id: c._id, unset: ["coverVideo", "coverPoster"] } }], "Video removed");
+  const remove = async () => {
+    if (await ask({ title: "Remove the cover video?", body: "The cover picture will show on the home page band instead. You can add a video again at any time.", confirm: "Remove video", danger: true }))
+      save([{ patch: { id: c._id, unset: ["coverVideo", "coverPoster"] } }], "Video removed");
   };
   return (
     <div className="cover-video">
@@ -189,7 +195,7 @@ function ArtworkEditor({ open, work, collection, content, save, close }: {
       try {
         const up = await api.upload(f);
         setImages((xs) => [...xs, { _type: "artImage", _key: key(), image: { _type: "image", asset: ref(up.id) }, alt: "", source: f.name, url: up.url }]);
-      } catch (e) { alert(`${f.name}: ${(e as Error).message}`); }
+      } catch (e) { await tell(`“${f.name}” could not be uploaded`, (e as Error).message); }
     }
     setBusy("");
   };
@@ -210,7 +216,7 @@ function ArtworkEditor({ open, work, collection, content, save, close }: {
 
   // Deleting a work also takes it off the home page and out of any collection cover that uses it.
   const remove = async () => {
-    if (!work || !confirm(`Delete "${work.title}" and its images from the site? This cannot be undone.`)) return;
+    if (!work || !(await ask({ title: `Delete "${work.title}"?`, body: "The work and its images will be removed, including from the home page if it is shown there. This cannot be undone. To take it off the site for now, set it to Hidden instead.", confirm: "Delete work", danger: true }))) return;
     const s = content.site;
     const keep = (list: typeof s.home.ring) => list.filter((p) => p.artwork._ref !== work._id);
     const m: Mutation[] = [{ patch: { id: "siteSettings", set: { "home.ring": keep(s.home.ring), "home.selected": keep(s.home.selected), "home.collage": keep(s.home.collage) } } }];

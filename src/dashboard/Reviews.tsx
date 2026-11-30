@@ -1,7 +1,7 @@
 // Reviews: what clients say. They appear on the Commissions page as soon as one is shown.
 import { useState } from "react";
 import { key, ref, thumb, type Content, type Mutation, type Review } from "./api";
-import { Field, Icon, Sortable, moved } from "./ui";
+import { Field, Icon, Sortable, ask, moved } from "./ui";
 import { Picker } from "./Home";
 
 type Save = (m: Mutation[], done: string) => Promise<boolean>;
@@ -50,7 +50,7 @@ export function Reviews({ content, save }: { content: Content; save: Save }) {
               <button type="button" className={`pill${r.hidden ? " off" : ""}`} onClick={() => edit(i, { hidden: !r.hidden })}>
                 <Icon name={r.hidden ? "eyeOff" : "eye"} size={16} /> {r.hidden ? "Hidden" : "Shown"}
               </button>
-              <button type="button" className="icon-btn" aria-label="Delete this review" onClick={() => { if (confirm("Delete this review?")) setList(list.filter((_, j) => j !== i)); }}><Icon name="trash" /></button>
+              <button type="button" className="icon-btn" aria-label="Delete this review" onClick={async () => { if (await ask({ title: "Delete this review?", body: `${r.name.trim() ? `${r.name.trim()}'s review` : "It"} will be removed when you save. Until then, Undo brings it back. To keep it but take it off the site, set it to Hidden instead.`, confirm: "Delete review", danger: true })) setList((cur) => cur.filter((x) => x._key !== r._key)); }}><Icon name="trash" /></button>
             </div>
             <Field label="What they said" wide>
               <textarea rows={Math.max(3, Math.ceil(r.quote.length / 70) + 1)} value={r.quote} placeholder="Paste their words exactly as they wrote them" onChange={(e) => edit(i, { quote: e.target.value })} />
