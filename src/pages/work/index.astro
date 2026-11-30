@@ -1,10 +1,9 @@
 ---
 import Base from "../../layouts/Base.astro";
-import Pic from "../../components/Pic.astro";
 import Icon from "../../components/Icon.astro";
-import { collections, collectionUrl, countLabel, srcset, abs } from "../../lib/art";
+import Pic from "../../components/Pic.astro";
+import { collections, collectionUrl, countLabel, abs } from "../../lib/art";
 import { allCollectionsList, breadcrumbs } from "../../lib/seo";
-const covers = await Promise.all(collections.map((c) => srcset(c.cover.file, 800)));
 const total = collections.reduce((s, c) => s + c.groups.length, 0);
 ---
 <Base title="Work" page="Work"
@@ -17,11 +16,12 @@ const total = collections.reduce((s, c) => s + c.groups.length, 0);
   <section class="wrap idx" aria-label="Collections">
     <ol class="idx-list">
       {collections.map((c, i) => (
-        <li data-reveal>
-          <a href={collectionUrl(c.slug)} data-cover={covers[i].src} data-cover-set={covers[i].srcset}>
+        <li data-reveal data-door>
+          {/* The cover, shown only while this row opens on click (see site.ts, "doors"). */}
+          <span class="idx-bg" aria-hidden="true"><Pic file={c.cover.file} alt="" sizes="100vw" max={1800} fit="cover" focus={c.bandFocus} /></span>
+          <a href={collectionUrl(c.slug)}>
             <span class="idx-num">{String(i + 1).padStart(2, "0")}</span>
             <span class="idx-name">{c.title}</span>
-            <span class="print idx-thumb"><Pic file={c.cover.file} alt="" sizes="76px" max={360} fit="cover" style="aspect-ratio:1" /></span>
             <span class="idx-n">{countLabel(c.groups.length, "work", "works")}</span>
             <span class="idx-go" aria-hidden="true"><Icon name="arrow-right" size={20} /></span>
           </a>
@@ -29,5 +29,4 @@ const total = collections.reduce((s, c) => s + c.groups.length, 0);
       ))}
     </ol>
   </section>
-  <div class="print idx-float" data-float aria-hidden="true"><img alt="" src={covers[0].src} sizes="340px" width="400" height="500" /></div>
 </Base>

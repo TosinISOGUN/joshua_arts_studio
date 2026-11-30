@@ -157,7 +157,9 @@ a:hover > .print.stack::after { transform: rotate(3.5deg) translate(12px, 6px); 
 .band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 11, 13, .82) 0%, rgba(10, 11, 13, .38) 34%, rgba(10, 11, 13, 0) 62%); }
 .band-txt { position: absolute; inset: auto 0 0; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 12px 40px; padding-bottom: clamp(24px, 6vh, 64px); }
 .band-n { font: 600 14px/1 var(--text); letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
-.band-name { display: block; font: 760 clamp(64px, 13vw, 220px)/.86 var(--display); font-stretch: 82%; letter-spacing: -0.022em; margin-top: 10px; }
+/* --fit is the name's longest word in letters (set in index.astro): the size is capped so that word always fits
+   between the page margins (a letter of this face is about 0.44 of the font size wide; 0.47 leaves room). */
+.band-name { display: block; font: 760 min(clamp(64px, 13vw, 220px), calc((100vw - 2 * var(--gutter)) / (var(--fit, 8) * 0.47)))/.86 var(--display); font-stretch: 82%; letter-spacing: -0.022em; margin-top: 10px; }
 .band-line { max-width: 46ch; margin: 18px 0 0; font-size: 17px; line-height: 1.5; color: rgba(255, 255, 255, .88); }
 .band-go { display: inline-grid; place-items: center; width: clamp(56px, 6vw, 84px); aspect-ratio: 1; border: 1.5px solid rgba(255, 255, 255, .7); border-radius: 50%; transition: background-color .4s, color .4s, transform .6s var(--ease); }
 .band:hover .band-go { background: #fff; color: #111; transform: rotate(-45deg); }
@@ -203,18 +205,27 @@ a:hover > .print.stack::after { transform: rotate(3.5deg) translate(12px, 6px); 
 /* ---------- Work index: big type list ---------- */
 .idx { padding-bottom: clamp(60px, 12vh, 140px); }
 .idx-list { border-top: 1px solid var(--line); }
-.idx-list li { border-bottom: 1px solid var(--line); }
+.idx-list li { position: relative; display: grid; overflow: hidden; border-bottom: 1px solid var(--line); }
+.idx-list a { position: relative; z-index: 1; }
+/* A clicked collection opens like a door: the row grows, its cover fades in behind a shade, the text turns white */
+.idx-bg { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity .55s var(--ease); }
+.idx-bg img { width: 100%; height: 100%; transform: scale(1.08); transition: transform 1.2s var(--ease); }
+.idx-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14, 14, 12, .66), rgba(14, 14, 12, .28) 62%, rgba(14, 14, 12, .5)); }
+.idx-list li.open .idx-bg { opacity: 1; }
+.idx-list li.open .idx-bg img { transform: none; }
+/* "a" in the selectors so these outrank the hover colours (the pointer is still over the row while it opens) */
+.idx-list a { transition: padding .65s var(--ease); }
+.idx-list li.open a { padding-inline: clamp(18px, 3vw, 44px); }
+.idx-list li.open a .idx-name, .idx-list li.open a .idx-num, .idx-list li.open a .idx-n { color: #fff; }
+.idx-list li.open a .idx-go { color: #fff; background: transparent; border-color: rgba(255, 255, 255, .6); transform: rotate(-45deg); }
+.idx-list.opening li:not(.open) { opacity: .3; transition: opacity .45s var(--ease); }
 .idx-list a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 12px clamp(16px, 3vw, 40px); padding-block: clamp(14px, 2.4vh, 26px); text-decoration: none; }
 .idx-num { font: 600 15px/1 var(--text); color: var(--muted); width: 2.2ch; }
 .idx-name { font: 760 clamp(48px, 9vw, 150px)/.9 var(--display); font-stretch: 82%; letter-spacing: -0.02em; transition: transform .7s var(--ease), color .3s; }
 .idx-list a:hover .idx-name { transform: translateX(clamp(10px, 2vw, 32px)); color: var(--accent); }
 .idx-n { color: var(--muted); font-weight: 600; white-space: nowrap; }
-.idx-thumb { display: none; width: 76px; }
 .idx-go { display: inline-grid; place-items: center; width: 48px; height: 48px; border: 1.5px solid var(--line); border-radius: 50%; transition: background-color .3s, color .3s, transform .6s var(--ease); }
 .idx-list a:hover .idx-go { background: var(--ink); color: var(--paper); transform: rotate(-45deg); }
-.idx-float { position: fixed; left: 0; top: 0; z-index: 30; width: clamp(200px, 22vw, 340px); pointer-events: none; opacity: 0; transform: translate(-50%, -50%) rotate(-4deg) scale(.85); transition: opacity .35s, transform .6s var(--ease); }
-.idx-float.on { opacity: 1; transform: translate(-50%, -50%) rotate(-4deg) scale(1); }
-.idx-float img { aspect-ratio: 4 / 5; object-fit: cover; }
 
 /* ---------- Collection page ---------- */
 .wall { columns: 3 300px; column-gap: clamp(20px, 3vw, 44px); padding-bottom: clamp(60px, 10vh, 120px); }
@@ -452,14 +463,13 @@ a:hover > .print.stack::after { transform: rotate(3.5deg) translate(12px, 6px); 
   .band { height: 78svh; min-height: 440px; }
   .band-txt { grid-template-columns: 1fr; }
   .band-go { display: none; }
-  .band-name { font-size: clamp(56px, 18vw, 110px); }
+  .band-name { font-size: min(clamp(56px, 18vw, 110px), calc((100vw - 2 * var(--gutter)) / (var(--fit, 8) * 0.47))); }
   .sel-b, .sel-c { grid-column: 1 / -1; margin-top: 0; }
   .intro-img { grid-column: 2 / span 10; }
   .intro-txt { grid-column: 1 / -1; }
   .ph-row { grid-template-columns: 1fr; }
-  .idx-list a { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .idx-list a { grid-template-columns: minmax(0, 1fr) auto; }
   .idx-num, .idx-go { display: none; }
-  .idx-thumb { display: block; }
   .idx-name { font-size: clamp(40px, 12vw, 64px); }
   .idx-n { font-size: 14px; }
   .wall { columns: 2 150px; column-gap: 14px; }

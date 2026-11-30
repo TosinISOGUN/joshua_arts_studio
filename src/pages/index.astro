@@ -65,7 +65,7 @@ const coverAlt = (c: (typeof collections)[number]) => c.groups.find((g) => g.slu
         <span class="wrap band-txt">
           <span>
             <span class="band-n">{String(i + 1).padStart(2, "0")} / {countLabel(c.groups.length, "work", "works")}</span>
-            <span class="band-name">{c.title}</span>
+            <span class="band-name" style={`--fit:${Math.max(...c.title.split(/\s+/).map((w) => w.length))}`}>{c.title}</span>
             <span class="band-line">{c.description.split(". ")[0].replace(/\.$/, "")}.</span>
           </span>
           <span class="band-go" aria-hidden="true"><Icon name="arrow-right" size={28} /></span>

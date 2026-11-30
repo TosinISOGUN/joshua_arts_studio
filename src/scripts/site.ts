@@ -2,7 +2,6 @@
 const root = document.documentElement;
 root.classList.add("js");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 // Header: solid once scrolled, tucks away on the way down, returns on the way up
 // and as soon as scrolling stops.
@@ -51,20 +50,39 @@ if ("IntersectionObserver" in window && !reduce) {
   revealables.forEach((el) => io.observe(el));
 } else revealables.forEach((el) => el.classList.add("in"));
 
-// Work index: the hovered collection's cover follows the pointer.
-const float = document.querySelector<HTMLElement>("[data-float]");
-if (float && finePointer) {
-  const img = float.querySelector("img")!;
-  let fx = 0, fy = 0, tx = 0, ty = 0, on = false, raf = 0;
-  const loop = () => { fx += (tx - fx) * 0.16; fy += (ty - fy) * 0.16; float.style.left = fx + "px"; float.style.top = fy + "px"; if (on) raf = requestAnimationFrame(loop); };
-  document.querySelectorAll<HTMLAnchorElement>("[data-cover]").forEach((a) => {
-    a.addEventListener("pointerenter", (e) => {
-      img.src = a.dataset.cover!; img.srcset = a.dataset.coverSet ?? ""; img.alt = "";
-      tx = fx = e.clientX; ty = fy = e.clientY; on = true; float.classList.add("on"); cancelAnimationFrame(raf); loop();
-    });
-    a.addEventListener("pointermove", (e) => { tx = e.clientX; ty = e.clientY; });
-    a.addEventListener("pointerleave", () => { on = false; float.classList.remove("on"); });
-  });
+// Work index ("doors"): a clicked collection's row grows and its cover fades in behind it, then its page opens.
+// Plain links underneath: new-tab clicks (Ctrl, Cmd, Shift, middle button) and reduced motion skip the effect.
+const doors = [...document.querySelectorAll<HTMLAnchorElement>("[data-door] > a")];
+if (doors.length) {
+  const list = doors[0].closest("ol")!;
+  const reset = () => {
+    list.classList.remove("opening");
+    list.querySelectorAll<HTMLElement>("li.open").forEach((li) => { li.classList.remove("open"); li.getAnimations().forEach((a) => a.cancel()); });
+  };
+  // Coming back with the Back button shows the list as it was, not mid-opening.
+  addEventListener("pageshow", (e) => { if (e.persisted) reset(); });
+  doors.forEach((a) => a.addEventListener("click", async (e) => {
+    if (reduce || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || list.classList.contains("opening")) return;
+    e.preventDefault();
+    const li = a.parentElement!;
+    const img = li.querySelector<HTMLImageElement>(".idx-bg img");
+    if (img) img.loading = "eager";
+    const from = li.offsetHeight;
+    const to = Math.max(from, Math.round(Math.min(innerHeight * 0.62, 620)));
+    list.classList.add("opening");
+    li.classList.add("open");
+    li.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: 650, easing: "cubic-bezier(.16, 1, .3, 1)", fill: "forwards" });
+    // Keep the opening row on screen.
+    const top = li.getBoundingClientRect().top, below = top + to - innerHeight + 24;
+    if (top < 90) scrollBy({ top: top - 90, behavior: "smooth" });
+    else if (below > 0) scrollBy({ top: below, behavior: "smooth" });
+    // Give the row time to open (and the cover to load, at most a little longer), then go.
+    await Promise.all([
+      new Promise((r) => setTimeout(r, 720)),
+      Promise.race([img?.decode().catch(() => {}), new Promise((r) => setTimeout(r, 1400))]),
+    ]);
+    location.href = a.href;
+  }));
 }
 
 // Lightbox for artwork pages.
