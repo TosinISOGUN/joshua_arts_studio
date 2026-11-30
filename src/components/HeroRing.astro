@@ -4,8 +4,9 @@
 // Shown at every width; ring.ts sizes it for phones, tablets and laptops.
 import Pic from "./Pic.astro";
 import { home, groupUrl, meta, site } from "../lib/art";
-// Each picture already carries its frame (see scripts/frame-ring.mjs).
-const framed = (n: number) => `assets/ring/${String(n + 1).padStart(2, "0")}.webp`;
+// Each picture already carries its frame (see scripts/frame-ring.mjs), in a file named after the work and image,
+// so a hidden or deleted work drops out without shifting the others.
+const framed = (slug: string, key: string) => `assets/ring/${slug}--${key}.webp`;
 ---
 <div class="room" data-room aria-label="Featured work, turning gallery. Drag to turn it." role="region">
   <div class="room-ceiling" aria-hidden="true"></div>
@@ -13,10 +14,10 @@ const framed = (n: number) => `assets/ring/${String(n + 1).padStart(2, "0")}.web
   <div class="ring-stage" data-stage>
     <div class="ring-text" data-ring-text data-words={site.wallText} aria-hidden="true"></div>
     <ul class="ring" data-ring>
-      {home.ring.map(({ c, g, img }, n) => { const fm = meta(framed(n)); return (
+      {home.ring.map(({ c, g, img }) => { const file = framed(g.slug, img.key); const fm = meta(file); return (
         <li class="ring-item" data-aspect={(fm.width / fm.height).toFixed(3)}>
           <a href={groupUrl(c.slug, g.slug)} draggable="false" aria-label={`${g.title}, ${g.year}, from ${c.title}`}>
-            <span class="print"><Pic file={framed(n)} alt={img.alt} sizes="(min-width: 1600px) 640px, 480px" max={1100} /></span>
+            <span class="print"><Pic file={file} alt={img.alt} sizes="(min-width: 1600px) 640px, 480px" max={1100} /></span>
           </a>
         </li>
       ); })}

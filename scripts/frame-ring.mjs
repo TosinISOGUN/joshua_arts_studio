@@ -1,4 +1,4 @@
-// Bakes a gallery frame into each hero ring picture: src/assets/ring/<nn>.webp (transparent margin, alpha WebP).
+// Bakes a gallery frame into each hero ring picture: src/assets/ring/<artwork>--<image>.webp (transparent margin, alpha WebP).
 //
 // Why baked and not CSS: the ring turns in 3D, and browsers do not antialias the outer edge of a 3D-turned box,
 // so CSS frames looked jagged as they swung past the edges of the screen. A frame drawn inside an image with a
@@ -82,19 +82,28 @@ async function get(url) {
   }
 }
 
-// The ring picks, in order: the image each one names (or the artwork's first image).
-const Q = '*[_id == "siteSettings"][0].home.ring[]{"url": coalesce(artwork->images[_key == ^.imageKey][0].image.asset->url, artwork->images[0].image.asset->url)}';
+// The ring picks, in order: the image each one names (or the artwork's first image, the same fallback the site
+// uses). Each framed file is named after its work and image (<artwork slug>--<image key>.webp), not its position,
+// so hiding or deleting one work never shifts the other pictures onto the wrong links. HeroRing.astro builds the
+// same name with ringFile().
+const Q = `*[_id == "siteSettings"][0].home.ring[]{
+  "slug": artwork->slug.current,
+  "key": coalesce(artwork->images[_key == ^.imageKey][0]._key, artwork->images[0]._key),
+  "url": coalesce(artwork->images[_key == ^.imageKey][0].image.asset->url, artwork->images[0].image.asset->url)
+}`;
 const res = await get(`https://${PROJECT}.api.sanity.io/v2025-02-19/data/query/${DATASET}?query=${encodeURIComponent(Q)}&perspective=published`);
-const picks = ((await res.json()).result ?? []).map((p) => p.url).filter(Boolean);
+const picks = ((await res.json()).result ?? []).filter((p) => p?.slug && p.key && p.url);
+const name = (p) => `${p.slug}--${p.key}.webp`;
 
-// Ring files beyond the current number of picks are removed.
+// Files no pick uses any more are removed.
+const keep = new Set(picks.map(name));
 for (const f of fs.readdirSync(OUT)) {
-  const n = parseInt(f, 10);
-  if (/^d+.webp$/.test(f) && n > picks.length) { fs.unlinkSync(path.join(OUT, f)); delete done[f]; }
+  if (f.endsWith(".webp") && !keep.has(f)) { fs.unlinkSync(path.join(OUT, f)); delete done[f]; }
 }
 
-for (const [n, file] of picks.entries()) {
-  const out = path.join(OUT, `${String(n + 1).padStart(2, "0")}.webp`);
+for (const [n, p] of picks.entries()) {
+  const file = p.url;
+  const out = path.join(OUT, name(p));
   const style = ORDER[n % ORDER.length];
   const key = `${file} ${style} v2`;
   if (!FORCE && fs.existsSync(out) && done[path.basename(out)] === key) continue;
