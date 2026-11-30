@@ -11,7 +11,7 @@ Work through the parts in order. Tick each box as you go.
 | Content (works, text, images) | Sanity project `6r5xr1xl`, dataset `production` | Same project, moved to Joshua's Sanity organization |
 | Website and dashboard | Cloudflare Worker `joshua-arts-studio` on Isogun's account, https://joshua-arts-studio.oluwatomisinisogun.workers.dev | New Worker on Joshua's Cloudflare account, https://joshstudio.org |
 | Dashboard sign-in | Cloudflare Access, team `isogunlabs`, whole preview locked | Cloudflare Access on Joshua's account, only `/dashboard` and `/api` locked |
-| Preview for sharing | Vercel `joshua-arts-studio.vercel.app` (out of date, not used) | Removed |
+| Preview for sharing | None. The Vercel preview was deleted on 2026-11-30. | |
 
 Settings the Worker needs (all in Cloudflare, Worker > Settings > Variables and Secrets):
 
@@ -103,7 +103,6 @@ A Worker cannot be moved between Cloudflare accounts, so we create it again from
 
 - [ ] Isogun's Cloudflare: delete the Worker `joshua-arts-studio` and its Access application `joshua-arts-studio - Cloudflare Workers`.
 - [ ] Isogun's Zero Trust: remove the policy `Joshua` (it allowed his email on our preview).
-- [ ] Vercel: delete the project `joshua-arts-studio`.
 - [ ] Sanity and Cloudflare: remove Isogun Labs as a member if we agreed not to keep access (Part 1).
 - [ ] Delete local copies of old tokens: `.env` and `.dev.vars` in this folder.
 

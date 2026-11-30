@@ -2,8 +2,8 @@
 import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
 
-// Static site. Pages build to /path.html so URLs have no trailing slash on
-// both Vercel (cleanUrls) and Cloudflare Pages (strips .html by default).
+// Static site. Pages build to /path.html so URLs have no trailing slash; Cloudflare serves /about from about.html
+// (wrangler.jsonc, html_handling "drop-trailing-slash").
 export default defineConfig({
   site: "https://joshstudio.org",
   trailingSlash: "never",
