@@ -9,6 +9,11 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
+/* While a panel, a confirmation or the phone menu is open, the page behind it stays still. The scrollbar keeps its
+   space, so the page does not shift sideways when it locks. */
+html { scrollbar-gutter: stable; }
+html:has(dialog[open]), html:has(.menu-open) { overflow: hidden; }
+html:has(dialog[open]) body, html:has(.menu-open) body { overflow: hidden; }
 body { background: var(--paper); color: var(--ink); font: 400 15px/1.5 var(--text); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
 button, input, select, textarea { font: inherit; color: inherit; }
 img { display: block; max-width: 100%; }
@@ -187,7 +192,7 @@ input[type=range] { accent-color: var(--accent); width: 100%; }
 @keyframes fade { from { opacity: 0; } }
 .drawer-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 24px; border-bottom: 1px solid var(--line); }
 .drawer-head h2 { font-size: 24px; font-weight: 740; font-stretch: 84%; }
-.drawer-body { flex: 1; overflow: auto; padding: 22px 24px 28px; }
+.drawer-body { flex: 1; overflow: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 22px 24px 28px; }
 .drawer-foot { display: flex; align-items: center; gap: 10px; padding: 14px 24px; border-top: 1px solid var(--line); background: var(--wall); }
 .foot-hint { font-size: 13px; color: var(--muted); }
 
