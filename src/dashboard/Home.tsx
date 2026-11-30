@@ -5,6 +5,8 @@ import { Drawer, Field, Icon, Sortable, moved } from "./ui";
 
 type Save = (m: Mutation[], done: string) => Promise<boolean>;
 const asPick = (artworkId: string, imageKey: string): Pick => ({ _type: "pick", _key: key(), artwork: ref(artworkId), imageKey });
+// Which image a pick shows, as "artworkId|imageKey" (the same form the Picker uses).
+const pickId = (p: { artwork: { _ref: string }; imageKey: string }) => `${p.artwork._ref}|${p.imageKey}`;
 
 export function Home({ content, save }: { content: Content; save: Save }) {
   const s = content.site;
@@ -15,6 +17,12 @@ export function Home({ content, save }: { content: Content; save: Save }) {
   const [picker, setPicker] = useState<null | { mode: "ring" } | { mode: "slot"; slot: number }>(null);
   const textChanged = wallText !== (s.wallText || "") || heroLine !== (s.heroLine || "");
   const picksChanged = JSON.stringify(ring) !== JSON.stringify(s.home.ring) || JSON.stringify(selected) !== JSON.stringify(s.home.selected);
+  // The same image twice on the ring would show twice to visitors.
+  const counts = new Map<string, number>();
+  ring.forEach((p) => counts.set(pickId(p), (counts.get(pickId(p)) ?? 0) + 1));
+  const dupes = new Set([...counts].filter(([, n]) => n > 1).map(([id]) => id));
+  const onRing = new Set(ring.map(pickId));
+  const ringAdvice = ring.length < 12 ? "add a few more to fill the room." : ring.length > 24 ? "more works make the welcome screen take longer to load, especially on phones." : "";
 
   return (
     <section>
@@ -54,7 +62,13 @@ export function Home({ content, save }: { content: Content; save: Save }) {
         <h2 className="section-title">On the turning ring <span>{ring.length}</span></h2>
         <button type="button" className="btn-ghost" onClick={() => setPicker({ mode: "ring" })}><Icon name="plus" size={16} /> Add works</button>
       </div>
-      <p className="note">These travel around the room in this order. Between 12 and 20 fills the wall nicely. Frames are added automatically.</p>
+      <p className="note">These travel around the room in this order, and frames are added automatically. <b>Works best with 12 to 24 works.</b> You have {ring.length}{ringAdvice ? `: ${ringAdvice}` : "."}</p>
+      {dupes.size > 0 && (
+        <p className="note warn ring-dupes">
+          <Icon name="warning" size={16} /> The same image is on the ring more than once, so visitors would see it twice.
+          <button type="button" className="btn-ghost sm" onClick={() => setRing(ring.filter((p, i) => ring.findIndex((q) => pickId(q) === pickId(p)) === i))}>Remove the extra copies</button>
+        </p>
+      )}
       <Sortable items={ring} className="tiles tiles-sm" itemClass="tile" onMove={(a, b) => setRing(moved(ring, a, b))} render={(p, i, handle) => {
         const it = pickImage(content, p);
         return (
@@ -62,6 +76,7 @@ export function Home({ content, save }: { content: Content; save: Save }) {
             <span className="tile-main static">
               <span className={`print frame-${i % 4}`}>{it?.image?.url ? <img src={thumb(it.image.url, 300, 300)} alt="" loading="lazy" /> : <span className="ph" />}</span>
               <span className="tile-cap"><b>{it?.artwork.title ?? "Removed work"}</b></span>
+              {dupes.has(pickId(p)) && <span className="badge warn">Twice</span>}
             </span>
             <div className="tile-tools">{handle}<button type="button" className="icon-btn" aria-label="Take off the ring" onClick={() => setRing(ring.filter((_, j) => j !== i))}><Icon name="x" size={16} /></button></div>
           </>
@@ -76,10 +91,10 @@ export function Home({ content, save }: { content: Content; save: Save }) {
         </div>
       )}
 
-      <Picker content={content} open={!!picker} multi={picker?.mode === "ring"} close={() => setPicker(null)}
+      <Picker content={content} open={!!picker} multi={picker?.mode === "ring"} close={() => setPicker(null)} taken={picker?.mode === "ring" ? onRing : undefined}
         title={picker?.mode === "ring" ? "Add works to the ring" : "Choose a favourite piece"}
         onPick={(chosen) => {
-          if (picker?.mode === "ring") setRing([...ring, ...chosen.map((c) => asPick(c.artworkId, c.imageKey))]);
+          if (picker?.mode === "ring") setRing([...ring, ...chosen.filter((c) => !onRing.has(`${c.artworkId}|${c.imageKey}`)).map((c) => asPick(c.artworkId, c.imageKey))]);
           else if (picker?.mode === "slot" && chosen[0]) { const next = [...selected]; next[picker.slot] = asPick(chosen[0].artworkId, chosen[0].imageKey); setSelected(next.filter(Boolean)); }
           setPicker(null);
         }} />
@@ -88,8 +103,9 @@ export function Home({ content, save }: { content: Content; save: Save }) {
 }
 
 // Choose works (and which of their images) from every collection.
-export function Picker({ content, open, multi, title, close, onPick }: {
-  content: Content; open: boolean; multi?: boolean; title: string; close: () => void; onPick: (c: { artworkId: string; imageKey: string }[]) => void;
+// `taken`: images that are already used ("artworkId|imageKey"); shown dimmed, labelled, and not selectable.
+export function Picker({ content, open, multi, title, close, onPick, taken }: {
+  content: Content; open: boolean; multi?: boolean; title: string; close: () => void; onPick: (c: { artworkId: string; imageKey: string }[]) => void; taken?: Set<string>;
 }) {
   const [chosen, setChosen] = useState<string[]>([]);   // "artworkId|imageKey"
   const toggle = (v: string) => setChosen(multi ? (chosen.includes(v) ? chosen.filter((x) => x !== v) : [...chosen, v]) : [v]);
@@ -106,10 +122,13 @@ export function Picker({ content, open, multi, title, close, onPick }: {
             <div className="pick-grid">
               {works.flatMap((w) => w.images.map((img, n) => {
                 const v = `${w._id}|${img._key}`;
+                const used = taken?.has(v);
                 return (
-                  <button key={v} type="button" className={`pick${chosen.includes(v) ? " on" : ""}`} aria-pressed={chosen.includes(v)} onClick={() => toggle(v)} title={w.title}>
-                    <img src={thumb(img.url, 200, 200)} alt={`${w.title}${w.images.length > 1 ? `, image ${n + 1}` : ""}`} loading="lazy" />
+                  <button key={v} type="button" className={`pick${chosen.includes(v) ? " on" : ""}${used ? " taken" : ""}`} aria-pressed={chosen.includes(v)} disabled={used}
+                    onClick={() => toggle(v)} title={used ? `${w.title} (already on the ring)` : w.title}>
+                    <img src={thumb(img.url, 200, 200)} alt={`${w.title}${w.images.length > 1 ? `, image ${n + 1}` : ""}${used ? ", already on the ring" : ""}`} loading="lazy" />
                     {chosen.includes(v) && <span className="tick"><Icon name="check" size={14} /></span>}
+                    {used && <span className="taken-label">On the ring</span>}
                   </button>
                 );
               }))}

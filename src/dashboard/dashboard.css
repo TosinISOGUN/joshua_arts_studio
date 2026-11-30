@@ -226,6 +226,11 @@ input[type=range] { accent-color: var(--accent); width: 100%; }
 .pick img { aspect-ratio: 1; object-fit: cover; width: 100%; }
 .pick:hover { transform: scale(1.03); }
 .pick.on { box-shadow: 0 0 0 3px var(--accent); }
+.pick.taken { cursor: not-allowed; transform: none; }
+.pick.taken img { opacity: .35; filter: grayscale(.6); }
+.taken-label { position: absolute; inset: auto 6px 6px; padding: 3px 6px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 11px; font-weight: 600; text-align: center; }
+.badge.warn { background: var(--accent-2); color: #fff; }
+.ring-dupes { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; padding: 10px 14px; border-radius: 10px; background: rgba(194, 54, 29, .07); }
 .tick { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #fff; }
 
 /* Save bar and messages */
