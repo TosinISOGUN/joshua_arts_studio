@@ -74,9 +74,13 @@ export default function App() {
     catch (e) { setToast({ text: (e as Error).message, bad: true }); return false; }
   }, [load]);
 
+  // `starting`: the click is being sent; `publishing`: the website is rebuilding. The button spins through both.
+  const [starting, setStarting] = useState(false);
   const publish = async () => {
+    setStarting(true);
     try { await api.publish(); setPublishing(Date.now()); await load(); setToast({ text: "Updating the website. It takes about 3 minutes." }); }
     catch (e) { setToast({ text: (e as Error).message, bad: true }); }
+    setStarting(false);
   };
 
   if (error && !content) return <div className="boot"><Icon name="warning" size={28} /><p>{error}</p><button type="button" className="btn" onClick={() => location.reload()}>Try again</button></div>;
@@ -124,7 +128,9 @@ export default function App() {
               : pending ? <><b>You have changes that are not on the website yet.</b> Publish when you are ready.</>
                 : <><b>The website is up to date.</b> Last published {since(s.lastPublishedAt)}.</>}
           </span>
-          <button type="button" className="btn btn-accent" disabled={!!publishing || !pending} onClick={publish}><Icon name="rocket" /> Publish</button>
+          <button type="button" className={`btn btn-accent${starting || publishing ? " working" : ""}`} disabled={starting || !!publishing || !pending} onClick={publish} aria-busy={starting || !!publishing}>
+            {starting || publishing ? <><span className="spinner" aria-hidden="true" /> {starting ? "Publishing…" : "Updating…"}</> : <><Icon name="rocket" /> Publish</>}
+          </button>
         </div>
         <main className="screen" key={screen}>
           {screen === "collections" && <Collections {...props} />}
