@@ -171,6 +171,17 @@ input[type=range] { accent-color: var(--accent); width: 100%; }
 .slot .print { transition: transform .3s var(--ease); }
 .slot-cap { font-size: 13px; color: var(--ink-2); font-weight: 600; }
 
+/* Invitation band preview (a small copy of the site's dark band) and the red-word buttons */
+.cta-preview { display: grid; gap: 12px; justify-items: start; margin: 4px 0 18px; padding: 26px 24px; border-radius: 12px; background: var(--ink); color: var(--paper); }
+.cta-line { margin: 0; font: 760 clamp(26px, 3.4vw, 40px)/.92 var(--display); font-stretch: 82%; letter-spacing: -.02em; max-width: 14ch; overflow-wrap: anywhere; }
+.cta-line em { font-style: normal; color: var(--accent); }
+.cta-sub { margin: 0; font-size: 14px; color: color-mix(in srgb, var(--paper) 75%, transparent); max-width: 48ch; }
+.cta-btn { padding: 8px 16px; border-radius: 999px; background: var(--paper); color: var(--ink); font-weight: 600; font-size: 14px; }
+.word-picks { display: flex; flex-wrap: wrap; gap: 6px; }
+.word-pick { padding: 7px 13px; border: 1.5px solid var(--line-2); border-radius: 999px; background: var(--mat); cursor: pointer; font-weight: 600; font-size: 14px; color: var(--ink-2); }
+.word-pick:hover { border-color: var(--ink); }
+.word-pick[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
 /* Text lists and records */
 .text-list { display: grid; gap: 10px; }
 .text-list .sortable { display: grid; gap: 8px; }

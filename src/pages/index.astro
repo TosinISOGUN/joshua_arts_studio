@@ -4,6 +4,7 @@ import Pic from "../components/Pic.astro";
 import Icon from "../components/Icon.astro";
 import HeroRing from "../components/HeroRing.astro";
 import Reviews from "../components/Reviews.astro";
+import AskBand from "../components/AskBand.astro";
 import { site, collections, home, groupUrl, collectionUrl, vtName, countLabel, abs, sized } from "../lib/art";
 import art from "../data/art.json";
 import { allCollectionsList } from "../lib/seo";
@@ -99,13 +100,7 @@ const coverAlt = (c: (typeof collections)[number]) => c.groups.find((g) => g.slu
 
   <Reviews limit={3} id="home-words-h" />
 
-  <section class="ask" aria-labelledby="ask-h">
-    <div class="wrap ask-in">
-      <h2 class="ask-line" id="ask-h" data-reveal>Have a <em>creature</em> or character in mind?</h2>
-      <p class="ask-sub" data-reveal>{site.commissions.lede}</p>
-      <a class="btn" href="/enquire" data-reveal>Enquire <Icon name="arrow-right" size={18} /></a>
-    </div>
-  </section>
+  <AskBand fallback={site.commissions.lede} />
 </Base>
 <script src="../scripts/welcome.ts"></script>
 <script src="../scripts/ring.ts"></script>

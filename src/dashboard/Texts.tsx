@@ -74,20 +74,68 @@ export function About({ content, save }: { content: Content; save: Save }) {
   );
 }
 
+// The invitation band. Same defaults and word matching as the site (src/lib/art.ts, CTA_DEFAULT and splitOnWord).
+const CTA_DEFAULT = { headline: "Have a creature or character in mind?", highlight: "creature" };
+const COMMISSIONS_SUB = "Send your idea, deadline and references, and I will reply by email.";
+function splitOnWord(text: string, word: string) {
+  const esc = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const m = word ? new RegExp(`(^|[^\\p{L}\\p{N}])(${esc})(?=$|[^\\p{L}\\p{N}])`, "u").exec(text) : null;
+  if (!m) return { before: text, word: "", after: "" };
+  const at = m.index + m[1].length;
+  return { before: text.slice(0, at), word: m[2], after: text.slice(at + m[2].length) };
+}
+// The words of a headline without their punctuation, for the "red word" buttons.
+const wordsOf = (s: string) => [...new Set(s.split(/\s+/).map((w) => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "")).filter(Boolean))];
+
 export function Commissions({ content, save }: { content: Content; save: Save }) {
   const c = content.site.commissions;
+  const savedCta = content.site.cta?.headline?.trim()
+    ? { headline: content.site.cta.headline, highlight: content.site.cta.highlight ?? "", sub: content.site.cta.sub ?? "" }
+    : { ...CTA_DEFAULT, sub: content.site.cta?.sub ?? "" };
   const [lede, setLede] = useState(c.lede);
   const [takes, setTakes] = useState(c.takes);
   const [pricing, setPricing] = useState(c.pricing);
-  const changed = JSON.stringify([lede, takes, pricing]) !== JSON.stringify([c.lede, c.takes, c.pricing]);
+  const [cta, setCta] = useState(savedCta);
+  const changed = JSON.stringify([lede, takes, pricing, cta]) !== JSON.stringify([c.lede, c.takes, c.pricing, savedCta]);
+  const words = wordsOf(cta.headline);
+  const red = words.includes(cta.highlight) ? cta.highlight : "";
+  const parts = splitOnWord(cta.headline.trim() || CTA_DEFAULT.headline, red);
+  const valid = !!cta.headline.trim();
   return (
-    <Screen eyebrow="Pages" title="Commissions" lede="What you take on. The list also fills the “Type of commission” choices on the enquiry form." changed={changed}
-      onSave={() => save([{ patch: { id: "siteSettings", set: { commissions: { lede: lede.trim(), takes: takes.map((t) => t.trim()).filter(Boolean), pricing: pricing.trim() } } } }], "Commissions saved")}>
+    <Screen eyebrow="Pages" title="Commissions" lede="What you take on. The list also fills the “Type of commission” choices on the enquiry form." changed={changed && valid}
+      onSave={() => save([{ patch: { id: "siteSettings", set: {
+        commissions: { lede: lede.trim(), takes: takes.map((t) => t.trim()).filter(Boolean), pricing: pricing.trim() },
+        cta: { headline: cta.headline.trim(), highlight: red, sub: cta.sub.trim() },
+      } } }], "Commissions saved")}>
       <div className="card">
         <Field label="Introduction"><textarea rows={3} value={lede} onChange={(e) => setLede(e.target.value)} /></Field>
         <Field label="Pricing note"><textarea rows={2} value={pricing} onChange={(e) => setPricing(e.target.value)} /></Field>
         <h3 className="sub">What you take on</h3>
         <TextList values={takes} onChange={setTakes} addLabel="Add a type" placeholder="For example, Creature design concepts" />
+      </div>
+
+      <div className="card">
+        <h2 className="card-title">Invitation</h2>
+        <p className="note">The dark band at the bottom of the home page and the Commissions page, with the Enquire button.</p>
+        <div className="cta-preview" aria-hidden="true">
+          <p className="cta-line">{parts.before}{parts.word && <em>{parts.word}</em>}{parts.after}</p>
+          <p className="cta-sub">{cta.sub.trim() || lede}</p>
+          <span className="cta-btn">Enquire →</span>
+        </div>
+        <Field label="Headline" hint="A short question or invitation. Two lines on a laptop is about 40 characters.">
+          <input value={cta.headline} className={!valid ? "needs" : ""} placeholder={CTA_DEFAULT.headline} onChange={(e) => setCta({ ...cta, headline: e.target.value })} />
+        </Field>
+        <div className="field">
+          <span className="field-label">Word in red</span>
+          <div className="word-picks" role="group" aria-label="Word in red">
+            <button type="button" className="word-pick" aria-pressed={!red} onClick={() => setCta({ ...cta, highlight: "" })}>None</button>
+            {words.map((w) => <button key={w} type="button" className="word-pick" aria-pressed={red === w} onClick={() => setCta({ ...cta, highlight: w })}>{w}</button>)}
+          </div>
+        </div>
+        <Field label="Line under it (optional)" hint={`Leave empty to keep each page's own line: the home page shows your Introduction above, and the Commissions page shows “${COMMISSIONS_SUB}”`}>
+          <textarea rows={2} value={cta.sub} onChange={(e) => setCta({ ...cta, sub: e.target.value })} />
+        </Field>
+        {!valid && <p className="note warn">The headline cannot be empty.</p>}
       </div>
     </Screen>
   );

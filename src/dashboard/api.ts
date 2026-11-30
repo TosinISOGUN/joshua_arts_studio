@@ -21,6 +21,7 @@ export type Site = {
   skills: Item[]; education: Item[]; tools: Item[]; commissions: { lede: string; takes: string[]; pricing: string };
   email: string; instagram: { handle: string; url: string };
   home: { collage: Pick[]; selected: Pick[]; ring: Pick[] }; reviews?: Review[];
+  cta?: { headline?: string; highlight?: string; sub?: string };   // the invitation band (home and Commissions)
   lastEditedAt?: string; lastPublishedAt?: string; lastPublishedBy?: string;
 };
 export type Content = { site: Site; collections: Collection[]; artworks: Artwork[]; assets: { portrait?: string } };

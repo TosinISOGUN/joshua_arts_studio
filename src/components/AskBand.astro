@@ -1,0 +1,18 @@
+---
+// The dark invitation band at the foot of the home and Commissions pages. Joshua edits it in the dashboard
+// (Commissions > Invitation): the headline, which word is red, and an optional line under it. While that line is
+// empty, each page shows its own (`fallback`).
+import Icon from "./Icon.astro";
+import { site, ctaParts } from "../lib/art";
+interface Props { fallback: string }
+const { fallback } = Astro.props;
+const { before, word, after } = ctaParts();
+const sub = site.cta?.sub?.trim() || fallback;
+---
+<section class="ask" aria-labelledby="ask-h">
+  <div class="wrap ask-in">
+    <h2 class="ask-line" id="ask-h" data-reveal>{before}{word && <em>{word}</em>}{after}</h2>
+    {sub && <p class="ask-sub" data-reveal>{sub}</p>}
+    <a class="btn" href="/enquire" data-reveal>Enquire <Icon name="arrow-right" size={18} /></a>
+  </div>
+</section>

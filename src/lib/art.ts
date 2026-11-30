@@ -26,13 +26,14 @@ type Site = {
   homeIntro: string; bio: string[]; skills: { name: string; detail?: string }[]; education: { school: string; program: string }[];
   tools: { name: string; for: string }[]; commissions: { lede: string; takes: string[]; pricing: string };
   email: string; instagram: { handle: string; url: string }; reviews: Review[]; portrait?: string;
+  cta?: { headline?: string; highlight?: string; sub?: string };
 };
 
 const pickQ = `{"collection": artwork->collection->slug.current, "group": artwork->slug.current, imageKey}`;
 const QUERY = `{
   "site": *[_id == "siteSettings"][0]{
     name, shortName, studio, role, wallText, heroLine, homeIntro, bio, skills[]{name, detail}, education[]{school, program},
-    tools[]{name, for}, commissions, email, instagram,
+    tools[]{name, for}, commissions, email, instagram, cta,
     "reviews": reviews[hidden != true && defined(quote) && defined(name)]{ quote, name, context,
       "work": artwork->{ "collection": collection->slug.current, "group": slug.current, title } },
     "portrait": portrait.asset->url,
@@ -88,6 +89,23 @@ site.reviews = (data.site.reviews ?? []).map((r: any): Review => {
   const live = w && collections.find((c) => c.slug === w.collection)?.groups.some((g) => g.slug === w.group);
   return { quote: r.quote, name: r.name, ...(r.context ? { context: r.context } : {}), ...(live ? { work: w } : {}) };
 });
+
+// The invitation band's headline, split around the red word. Until Joshua edits it, today's wording.
+// The dashboard (src/dashboard/Texts.tsx) uses the same defaults.
+export const CTA_DEFAULT = { headline: "Have a creature or character in mind?", highlight: "creature" };
+export function ctaParts() {
+  const headline = site.cta?.headline?.trim() || CTA_DEFAULT.headline;
+  const highlight = site.cta?.headline?.trim() ? (site.cta?.highlight ?? "").trim() : CTA_DEFAULT.highlight;
+  return splitOnWord(headline, highlight);
+}
+// Splits text around the first whole-word match of `word` ("a" never matches inside "Have").
+export function splitOnWord(text: string, word: string) {
+  const esc = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const m = word ? new RegExp(`(^|[^\\p{L}\\p{N}])(${esc})(?=$|[^\\p{L}\\p{N}])`, "u").exec(text) : null;
+  if (!m) return { before: text, word: "", after: "" };
+  const at = m.index + m[1].length;
+  return { before: text.slice(0, at), word: m[2], after: text.slice(at + m[2].length) };
+}
 
 // Local images (framed ring pictures, portrait fallback) handled by astro:assets.
 const files = import.meta.glob<{ default: ImageMetadata }>("/src/assets/{ring,site}/*.webp", { eager: true });
