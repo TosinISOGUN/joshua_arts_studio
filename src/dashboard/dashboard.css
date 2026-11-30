@@ -178,7 +178,9 @@ input[type=range] { accent-color: var(--accent); width: 100%; }
 .portrait img { aspect-ratio: 4 / 5; }
 
 /* Drawer */
-.drawer { position: fixed; inset: 0 0 0 auto; width: min(640px, 100vw); height: 100svh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--paper); color: var(--ink); display: none; flex-direction: column; box-shadow: -20px 0 60px -20px rgba(0, 0, 0, .35); }
+/* Pinned to the top and bottom edges (height: auto), so it always fills the screen, also when a phone's address bar
+   hides; the browser's default dialog size limits are lifted. */
+.drawer { position: fixed; inset: 0 0 0 auto; width: min(640px, 100vw); height: auto; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--paper); color: var(--ink); display: none; flex-direction: column; box-shadow: -20px 0 60px -20px rgba(0, 0, 0, .35); }
 .drawer[open] { display: flex; animation: slide .45s var(--ease); }
 .drawer::backdrop { background: rgba(20, 20, 18, .38); backdrop-filter: blur(2px); animation: fade .3s; }
 @keyframes slide { from { transform: translateX(40px); opacity: 0; } }
@@ -252,7 +254,7 @@ input[type=range] { accent-color: var(--accent); width: 100%; }
   .topbar-title b { display: block; font: 700 16px/1.1 var(--display); font-stretch: 86%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .topbar-title small { display: block; color: rgba(233, 233, 228, .6); font-size: 12.5px; }
 
-  .side { position: fixed; inset: 0 auto 0 0; z-index: 50; width: min(300px, 86vw); height: 100svh; overflow-y: auto; overscroll-behavior: contain;
+  .side { position: fixed; inset: 0 auto 0 0; z-index: 50; width: min(300px, 86vw); height: auto; overflow-y: auto; overscroll-behavior: contain;
     transform: translateX(-100%); visibility: hidden; transition: transform .38s var(--ease), visibility 0s .38s; box-shadow: 24px 0 60px -20px rgba(0, 0, 0, .6); }
   .menu-open .side { transform: none; visibility: visible; transition: transform .38s var(--ease), visibility 0s; }
   .side-close { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 10px; background: none; color: rgba(233, 233, 228, .8); cursor: pointer; flex: none; }
