@@ -8,8 +8,8 @@ import { About, Commissions, Contact } from "./Texts";
 import { Reviews } from "./Reviews";
 
 const SCREENS = [
-  { id: "collections", label: "Collections", icon: "folder" },
   { id: "home", label: "Home page", icon: "house" },
+  { id: "collections", label: "Collections", icon: "folder" },
   { id: "about", label: "About", icon: "user" },
   { id: "commissions", label: "Commissions", icon: "brush" },
   { id: "reviews", label: "Reviews", icon: "quotes" },
@@ -29,7 +29,7 @@ const since = (iso?: string) => {
 export default function App() {
   const [content, setContent] = useState<Content | null>(null);
   const [me, setMe] = useState("");
-  const [screen, setScreen] = useState<ScreenId>(() => (location.hash.slice(1) as ScreenId) || "collections");
+  const [screen, setScreen] = useState<ScreenId>(() => (location.hash.slice(1) as ScreenId) || "home");
   const [toast, setToast] = useState<{ text: string; bad?: boolean } | null>(null);
   const [publishing, setPublishing] = useState<number | null>(null);   // time the update started
   const [error, setError] = useState("");
