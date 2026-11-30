@@ -48,6 +48,7 @@ export default function App() {
   const closeMenu = () => { setMenu(false); menuBtn.current?.focus(); };
   const go = (id: ScreenId) => { setScreen(id); setMenu(false); window.scrollTo(0, 0); };
   // Always asks; warns about unsaved changes when there are any.
+  const [signingOut, setSigningOut] = useState(false);
   const signOut = async (e: { preventDefault: () => void }) => {
     e.preventDefault();
     const unsaved = !!document.querySelector(".savebar");
@@ -56,7 +57,7 @@ export default function App() {
       title: "Sign out of your studio?",
       body: unsaved ? "You have changes you have not saved. They will be lost if you sign out now." : "To come back, you will sign in again with a new code sent to your email.",
       confirm: "Sign out", danger: unsaved, icon: "signOut",
-    })) location.href = "/cdn-cgi/access/logout";
+    })) { setSigningOut(true); location.href = "/cdn-cgi/access/logout"; }
   };
 
   const load = useCallback(async () => {
@@ -115,7 +116,7 @@ export default function App() {
         <div className="side-foot">
           <a className="nav-item" href="/" target="_blank" rel="noopener" aria-label="View the website"><Icon name="external" size={20} /> View the website</a>
           {/* Cloudflare Access ends the session at this address on the site itself. */}
-          <a className="nav-item" href="/cdn-cgi/access/logout" aria-label="Sign out" onClick={signOut}><Icon name="signOut" size={20} /> Sign out</a>
+          <a className="nav-item" href="/cdn-cgi/access/logout" aria-label="Sign out" onClick={signOut} aria-busy={signingOut || undefined}>{signingOut ? <><span className="spinner" aria-hidden="true" /> Signing out…</> : <><Icon name="signOut" size={20} /> Sign out</>}</a>
           {me && <p className="who">Signed in as {me}</p>}
         </div>
       </aside>

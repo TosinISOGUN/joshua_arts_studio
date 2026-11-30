@@ -1,7 +1,7 @@
 // Collections: reorder and hide them, edit their text, and manage the works inside each one.
 import { useMemo, useState } from "react";
 import { api, key, ref, slugify, thumb, uniqueId, pickImage, type Artwork, type Collection, type Content, type Mutation, type ArtImage, type ArtVideo } from "./api";
-import { Drawer, Drop, Field, Icon, Sortable, ask, moved, tell } from "./ui";
+import { Act, Drawer, Drop, Field, Icon, Sortable, ask, moved, tell } from "./ui";
 
 type Save = (m: Mutation[], done: string) => Promise<boolean>;
 const reorder = (ids: string[]): Mutation[] => ids.map((id, n) => ({ patch: { id, set: { order: n + 1 } } }));
@@ -32,9 +32,9 @@ export function Collections({ content, save }: { content: Content; save: Save })
                 <span className="print print-sm">{cover?.image?.url ? <img src={thumb(cover.image.url, 160, 160)} alt="" /> : <span className="ph" />}</span>
                 <span className="row-text"><b>{c.title}</b><span>{n} {n === 1 ? "work" : "works"}{c.theme === "night" ? " · night theme" : ""}</span></span>
               </button>
-              <button type="button" className={`pill${c.hidden ? " off" : ""}`} onClick={() => save([{ patch: { id: c._id, set: { hidden: !c.hidden } } }], c.hidden ? `${c.title} is shown` : `${c.title} is hidden`)}>
+              <Act className={`pill${c.hidden ? " off" : ""}`} busy={c.hidden ? "Showing…" : "Hiding…"} onClick={() => save([{ patch: { id: c._id, set: { hidden: !c.hidden } } }], c.hidden ? `${c.title} is shown` : `${c.title} is hidden`)}>
                 <Icon name={c.hidden ? "eyeOff" : "eye"} size={16} /> {c.hidden ? "Hidden" : "Shown"}
-              </button>
+              </Act>
             </>
           );
         }} />
@@ -54,7 +54,7 @@ function NewCollection({ open, close, content, save }: { open: boolean; close: (
   };
   return (
     <Drawer open={open} title="New collection" onClose={close}
-      footer={<><button type="button" className="btn-ghost" onClick={close}>Cancel</button><button type="button" className="btn" disabled={!title.trim()} onClick={create}>Create collection</button></>}>
+      footer={<><button type="button" className="btn-ghost" onClick={close}>Cancel</button><Act disabled={!title.trim()} busy="Creating…" onClick={create}>Create collection</Act></>}>
       <Field label="Name"><input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="For example, Sketchbook" autoFocus /></Field>
       <Field label="Description" hint="One or two sentences shown at the top of the collection."><textarea rows={4} value={description} onChange={(e) => setDescription(e.target.value)} /></Field>
       <p className="note">A collection appears on the site once it has at least one work in it.</p>
@@ -70,14 +70,14 @@ function CollectionView({ c, content, save, back }: { c: Collection; content: Co
   const cover = pickImage(content, c.cover);
   const editingWork = works.find((w) => w._id === editing);
 
-  const remove = async () => {
+  const confirmRemove = async () => {
     if (works.length) {
       await ask({ title: "This collection still has works", body: `Move its ${works.length} ${works.length === 1 ? "work" : "works"} to another collection, or delete them, before deleting "${c.title}".`, confirm: "OK", cancel: false });
-      return;
+      return false;
     }
-    if (await ask({ title: `Delete "${c.title}"?`, body: "The collection will be removed from your dashboard and, after you publish, from the website. This cannot be undone.", confirm: "Delete collection", danger: true })
-      && (await save([{ delete: { id: c._id } }], `${c.title} deleted`))) back();
+    return ask({ title: `Delete "${c.title}"?`, body: "The collection will be removed from your dashboard and, after you publish, from the website. This cannot be undone.", confirm: "Delete collection", danger: true });
   };
+  const remove = async () => { if (await save([{ delete: { id: c._id } }], `${c.title} deleted`)) back(); };
 
   return (
     <section>
@@ -98,8 +98,8 @@ function CollectionView({ c, content, save, back }: { c: Collection; content: Co
             </span>
           </Field>
           <div className="row-actions">
-            <button type="button" className="btn-ghost danger" onClick={remove}><Icon name="trash" size={16} /> Delete collection</button>
-            <button type="button" className="btn" disabled={!changed || !form.title.trim()} onClick={() => save([{ patch: { id: c._id, set: { title: form.title.trim(), description: form.description.trim(), theme: form.theme, bandFocus: form.bandFocus } } }], "Collection saved")}>Save details</button>
+            <Act className="btn-ghost danger" busy="Deleting…" confirm={confirmRemove} onClick={remove}><Icon name="trash" size={16} /> Delete collection</Act>
+            <Act disabled={!changed || !form.title.trim()} busy="Saving…" onClick={() => save([{ patch: { id: c._id, set: { title: form.title.trim(), description: form.description.trim(), theme: form.theme, bandFocus: form.bandFocus } } }], "Collection saved")}>Save details</Act>
           </div>
         </div>
         <div className="card">
@@ -133,7 +133,7 @@ function CollectionView({ c, content, save, back }: { c: Collection; content: Co
             </button>
             <div className="tile-tools">
               {handle}
-              {w.images[0] && <button type="button" className="btn-ghost sm" onClick={() => save([{ patch: { id: c._id, set: { cover: { _type: "pick", artwork: ref(w._id), imageKey: w.images[0]._key } } } }], "Cover changed")}>Use as cover</button>}
+              {w.images[0] && <Act className="btn-ghost sm" busy="Saving…" onClick={() => save([{ patch: { id: c._id, set: { cover: { _type: "pick", artwork: ref(w._id), imageKey: w.images[0]._key } } } }], "Cover changed")}>Use as cover</Act>}
             </div>
           </>
         )} />
@@ -161,16 +161,14 @@ function CoverVideo({ c, save }: { c: Collection; save: Save }) {
     } catch (e) { tell("The video could not be uploaded", (e as Error).message); }
     setBusy("");
   };
-  const remove = async () => {
-    if (await ask({ title: "Remove the cover video?", body: "The cover picture will show on the home page band instead. You can add a video again at any time.", confirm: "Remove video", danger: true }))
-      save([{ patch: { id: c._id, unset: ["coverVideo", "coverPoster"] } }], "Video removed");
-  };
+  const confirmRemove = { title: "Remove the cover video?", body: "The cover picture will show on the home page band instead. You can add a video again at any time.", confirm: "Remove video", danger: true };
+  const remove = () => save([{ patch: { id: c._id, unset: ["coverVideo", "coverPoster"] } }], "Video removed");
   return (
     <div className="cover-video">
       <Drop onFiles={upload} accept="video/mp4,video/webm,video/quicktime" multiple={false} busy={busy} sub={VIDEO_LIMIT}
         label={c.coverVideoUrl ? "Replace the video: drop a new one here, or click to choose" : "Add a video cover: drop a video here, or click to choose"} />
       <p className="field-hint">MP4 works best. Keep it short (10 to 20 seconds) and without sound; it plays muted and on repeat.</p>
-      {c.coverVideoUrl && !busy && <button type="button" className="btn-ghost sm danger" onClick={remove}><Icon name="trash" size={14} /> Remove video</button>}
+      {c.coverVideoUrl && !busy && <Act className="btn-ghost sm danger" busy="Removing…" confirm={confirmRemove} onClick={remove}><Icon name="trash" size={14} /> Remove video</Act>}
     </div>
   );
 }
@@ -238,8 +236,9 @@ function ArtworkEditor({ open, work, collection, content, save, close }: {
   };
 
   // Deleting a work also takes it off the home page and out of any collection cover that uses it.
+  const confirmRemove = { title: `Delete "${work?.title}"?`, body: "The work and its images will be removed, including from the home page if it is shown there. This cannot be undone. To take it off the site for now, set it to Hidden instead.", confirm: "Delete work", danger: true };
   const remove = async () => {
-    if (!work || !(await ask({ title: `Delete "${work.title}"?`, body: "The work and its images will be removed, including from the home page if it is shown there. This cannot be undone. To take it off the site for now, set it to Hidden instead.", confirm: "Delete work", danger: true }))) return;
+    if (!work) return;
     const s = content.site;
     const keep = (list: typeof s.home.ring) => list.filter((p) => p.artwork._ref !== work._id);
     const m: Mutation[] = [{ patch: { id: "siteSettings", set: { "home.ring": keep(s.home.ring), "home.selected": keep(s.home.selected), "home.collage": keep(s.home.collage) } } }];
@@ -255,10 +254,10 @@ function ArtworkEditor({ open, work, collection, content, save, close }: {
   return (
     <Drawer open={open} title={work ? work.title : "New work"} onClose={close}
       footer={<>
-        {work && <button type="button" className="btn-ghost danger" onClick={remove}><Icon name="trash" size={16} /> Delete</button>}
+        {work && <Act className="btn-ghost danger" busy="Deleting…" confirm={confirmRemove} onClick={remove}><Icon name="trash" size={16} /> Delete</Act>}
         <span className="grow" />
         {!ready && !busy && <span className="foot-hint">{!title.trim() ? "Add a title" : !images.length ? "Add at least one image" : missingAlt ? (videos.some((v) => !v.label?.trim()) ? "Describe every video" : "Describe every image") : ""}</span>}
-        <button type="button" className="btn" disabled={!ready} onClick={submit}>{work ? "Save changes" : "Add to collection"}</button>
+        <Act disabled={!ready} busy={work ? "Saving…" : "Adding…"} onClick={submit}>{work ? "Save changes" : "Add to collection"}</Act>
       </>}>
       <div className="f2">
         <Field label="Title" wide><input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title of the work" /></Field>

@@ -1,7 +1,7 @@
 // Home page: the words on the gallery wall, the intro line, the works on the turning ring and the favourite pieces.
 import { useState } from "react";
 import { key, ref, thumb, pickImage, type Content, type Mutation, type Pick } from "./api";
-import { Drawer, Field, Icon, Sortable, moved } from "./ui";
+import { Act, Drawer, Field, Icon, Sortable, moved } from "./ui";
 
 type Save = (m: Mutation[], done: string) => Promise<boolean>;
 const asPick = (artworkId: string, imageKey: string): Pick => ({ _type: "pick", _key: key(), artwork: ref(artworkId), imageKey });
@@ -38,7 +38,7 @@ export function Home({ content, save }: { content: Content; save: Save }) {
           <div className="wall-preview" aria-hidden="true">{wallText.toUpperCase() || " "}</div>
           <Field label="Line under your name"><textarea rows={3} value={heroLine} onChange={(e) => setHeroLine(e.target.value)} /></Field>
           <div className="row-actions"><span className="grow" />
-            <button type="button" className="btn" disabled={!textChanged || !wallText.trim()} onClick={() => save([{ patch: { id: "siteSettings", set: { wallText: wallText.trim(), heroLine: heroLine.trim() } } }], "Home page words saved")}>Save words</button>
+            <Act disabled={!textChanged || !wallText.trim()} busy="Saving…" onClick={() => save([{ patch: { id: "siteSettings", set: { wallText: wallText.trim(), heroLine: heroLine.trim() } } }], "Home page words saved")}>Save words</Act>
           </div>
         </div>
         <div className="card">
@@ -87,7 +87,7 @@ export function Home({ content, save }: { content: Content; save: Save }) {
         <div className="savebar">
           <span>You changed the ring or the favourite pieces.</span>
           <button type="button" className="btn-ghost" onClick={() => { setRing(s.home.ring); setSelected(s.home.selected); }}>Undo</button>
-          <button type="button" className="btn" onClick={() => save([{ patch: { id: "siteSettings", set: { "home.ring": ring, "home.selected": selected } } }], "Home page works saved")}>Save works</button>
+          <Act busy="Saving…" onClick={() => save([{ patch: { id: "siteSettings", set: { "home.ring": ring, "home.selected": selected } } }], "Home page works saved")}>Save works</Act>
         </div>
       )}
 

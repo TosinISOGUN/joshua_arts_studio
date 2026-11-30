@@ -91,6 +91,32 @@ export const ask = (a: Ask): Promise<boolean> => (opener ? opener(a) : Promise.r
 // A message with only an OK button (problems with an upload, for example).
 export const tell = (title: string, body?: ReactNode) => ask({ title, body, confirm: "OK", cancel: false }).then(() => undefined);
 
+// A button whose action takes a moment (saving, deleting). While it runs it shows a spinner and `busy` (for
+// example "Saving…") and ignores further clicks. `confirm` asks first; the spinner starts only after a yes.
+export function Act({ onClick, busy, confirm, children, className = "btn", disabled, title, ariaLabel }: {
+  onClick: () => unknown; busy: string; confirm?: Ask | (() => Promise<boolean>); children: ReactNode;
+  className?: string; disabled?: boolean; title?: string; ariaLabel?: string;
+}) {
+  const [working, setWorking] = useState(false);
+  const alive = useRef(true), running = useRef(false);   // `running` blocks a second click before the re-render
+  useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
+  const run = async () => {
+    if (running.current) return;
+    running.current = true;
+    try {
+      if (confirm && !(await (typeof confirm === "function" ? confirm() : ask(confirm)))) return;
+      setWorking(true);
+      await onClick();
+    } finally { running.current = false; if (alive.current) setWorking(false); }
+  };
+  return (
+    <button type="button" className={`${className}${working ? " working" : ""}`} disabled={disabled || working} aria-busy={working || undefined}
+      title={title} aria-label={working ? busy : ariaLabel} onClick={run}>
+      {working ? <><span className="spinner" aria-hidden="true" /> {busy}</> : children}
+    </button>
+  );
+}
+
 export function ConfirmHost() {
   const [req, setReq] = useState<(Ask & { resolve: (ok: boolean) => void }) | null>(null);
   const ref = useRef<HTMLDialogElement>(null);

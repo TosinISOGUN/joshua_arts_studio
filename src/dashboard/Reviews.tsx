@@ -1,7 +1,7 @@
 // Reviews: what clients say. They appear on the Commissions page as soon as one is shown.
 import { useState } from "react";
 import { key, ref, thumb, type Content, type Mutation, type Review } from "./api";
-import { Field, Icon, Sortable, ask, moved } from "./ui";
+import { Act, Field, Icon, Sortable, ask, moved } from "./ui";
 import { Picker } from "./Home";
 
 type Save = (m: Mutation[], done: string) => Promise<boolean>;
@@ -88,7 +88,7 @@ export function Reviews({ content, save }: { content: Content; save: Save }) {
         <div className="savebar">
           <span>{incomplete ? "Each review needs their words and their name." : "You have unsaved changes."}</span>
           <button type="button" className="btn-ghost" onClick={() => setList(saved)}>Undo</button>
-          <button type="button" className="btn" disabled={incomplete} onClick={() => save([{ patch: { id: "siteSettings", set: { reviews: list.map(tidy) } } }], "Reviews saved")}>Save reviews</button>
+          <Act disabled={incomplete} busy="Saving…" onClick={() => save([{ patch: { id: "siteSettings", set: { reviews: list.map(tidy) } } }], "Reviews saved")}>Save reviews</Act>
         </div>
       )}
     </section>

@@ -1,7 +1,7 @@
 // About, Commissions, and Contact and links: the site's own words.
 import { useState, type ReactNode } from "react";
 import { api, key, ref, thumb, type Content, type Item, type Mutation } from "./api";
-import { Drop, Field, Icon, Sortable, TextList, ask, moved, tell } from "./ui";
+import { Act, Drop, Field, Icon, Sortable, TextList, ask, moved, tell } from "./ui";
 
 type Save = (m: Mutation[], done: string) => Promise<boolean>;
 
@@ -24,12 +24,12 @@ function Records({ items, fields, onChange, addLabel }: { items: Item[]; fields:
 }
 
 // A screen whose fields save together.
-function Screen({ eyebrow, title, lede, changed, onSave, children }: { eyebrow: string; title: string; lede: string; changed: boolean; onSave: () => void; children: ReactNode }) {
+function Screen({ eyebrow, title, lede, changed, onSave, children }: { eyebrow: string; title: string; lede: string; changed: boolean; onSave: () => unknown; children: ReactNode }) {
   return (
     <section>
       <header className="screen-head"><div><p className="eyebrow">{eyebrow}</p><h1>{title}</h1><p className="lede">{lede}</p></div></header>
       {children}
-      {changed && <div className="savebar"><span>You have unsaved changes.</span><button type="button" className="btn" onClick={onSave}>Save changes</button></div>}
+      {changed && <div className="savebar"><span>You have unsaved changes.</span><Act busy="Saving…" onClick={onSave}>Save changes</Act></div>}
     </section>
   );
 }
