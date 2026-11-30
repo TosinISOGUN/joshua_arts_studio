@@ -119,15 +119,43 @@ document.querySelectorAll<HTMLVideoElement>("video[data-inview]").forEach((v) =>
   new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.4 }).observe(v);
 });
 
-// Enquiry form: builds an email in the visitor's own mail app.
+// Enquiry form: sent straight to Joshua by the Worker (worker/enquiry.ts). If sending is not set up or fails, it
+// falls back to building the email in the visitor's own mail app.
 const form = document.querySelector<HTMLFormElement>("[data-enquiry]");
 if (form) {
+  const started = Date.now();
   const params = new URLSearchParams(location.search);
   const piece = params.get("piece");
+  const from = params.get("from");
   const about = form.querySelector<HTMLTextAreaElement>("[name=details]")!;
   if (piece && !about.value) about.value = `I saw "${piece}" on your site and would like something in a similar spirit.\n\n`;
-  form.addEventListener("submit", (e) => {
+  if (from && /^\/work\/[a-z0-9-]+\/[a-z0-9-]+$/.test(from)) form.querySelector<HTMLInputElement>("[name=path]")!.value = from;
+  const note = form.querySelector<HTMLElement>("[data-sent]")!;
+  const button = form.querySelector<HTMLButtonElement>("[type=submit]")!;
+  const done = document.querySelector<HTMLElement>("[data-done]");
+  const say = (msg: string, bad = false) => { note.textContent = msg; note.classList.toggle("bad", bad); };
+
+  // Ask the Worker to send it. true: sent; false: use the mail app instead; a string: a problem to show.
+  const send = async (d: FormData): Promise<boolean | string> => {
+    try {
+      const res = await fetch("/send-enquiry", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...Object.fromEntries(d), elapsed: Date.now() - started }),
+      });
+      if (res.ok) return true;
+      const { error } = await res.json().catch(() => ({ error: "" }));
+      return res.status === 400 || res.status === 403 || res.status === 413 ? String(error || "Please check the form and try again.") : false;
+    } catch { return false; }
+  };
+
+  done?.querySelector("[data-again]")?.addEventListener("click", () => {
+    done.hidden = true; form.hidden = false;
+    form.querySelector<HTMLInputElement>("[name=name]")!.focus();
+  });
+
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (button.getAttribute("aria-busy") === "true") return;
     let ok = true;
     form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[required]").forEach((f) => {
       const bad = !f.value.trim() || (f.type === "email" && !/^\S+@\S+\.\S+$/.test(f.value));
@@ -138,6 +166,27 @@ if (form) {
     });
     if (!ok) return;
     const d = new FormData(form);
+
+    const label = button.innerHTML;
+    button.setAttribute("aria-busy", "true");
+    button.textContent = "Sending…";
+    say("");
+    const sent = await send(d);
+    button.removeAttribute("aria-busy");
+    button.innerHTML = label;
+    if (sent === true) {
+      if (done) {
+        done.querySelector("[data-done-name]")!.textContent = String(d.get("name")).trim().split(/\s+/)[0];
+        done.querySelector("[data-done-email]")!.textContent = String(d.get("email")).trim();
+        form.reset();
+        form.hidden = true; done.hidden = false; done.focus();
+        done.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+      } else say("Thank you. Your enquiry has been sent, and I will reply by email.");
+      return;
+    }
+    if (typeof sent === "string") return say(sent, true);
+
+    // Fallback: the visitor's own email app.
     const kind = String(d.get("type"));
     const lines = [
       `Name: ${d.get("name")}`,
@@ -150,7 +199,6 @@ if (form) {
     ].filter((l, n) => l !== "" || n === 5);
     const subject = `Commission enquiry: ${kind}`;
     location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
-    const note = form.querySelector("[data-sent]");
-    if (note) note.textContent = "Your email app should now open with everything filled in. If it does not, email me at the address on the left.";
+    say("Your email app should now open with everything filled in. If it does not, email me at the address on the left.");
   });
 }

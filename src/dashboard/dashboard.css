@@ -13,7 +13,6 @@ html, body { margin: 0; }
    space, so the page does not shift sideways when it locks. */
 html { scrollbar-gutter: stable; }
 html:has(dialog[open]), html:has(.menu-open) { overflow: hidden; }
-html:has(dialog[open]) body, html:has(.menu-open) body { overflow: hidden; }
 body { background: var(--paper); color: var(--ink); font: 400 15px/1.5 var(--text); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
 button, input, select, textarea { font: inherit; color: inherit; }
 img { display: block; max-width: 100%; }
@@ -114,6 +113,8 @@ input[type=range] { accent-color: var(--accent); width: 100%; }
 .print { display: block; padding: 6%; background: var(--mat); box-shadow: var(--shadow); border-radius: 2px; }
 .print img { width: 100%; aspect-ratio: 1; object-fit: cover; }
 .print-sm { width: 64px; flex: none; padding: 4px; }
+.print-vid { width: 112px; flex: none; padding: 4px; }
+.print-vid video { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: #111; }
 .ph { display: grid; place-items: center; aspect-ratio: 1; background: repeating-linear-gradient(45deg, var(--paper-2) 0 8px, var(--paper) 8px 16px); color: var(--muted); }
 .frame-0 { background: linear-gradient(135deg, #8a6a24, #f0d98c 30%, #b3913f 55%, #f6e7b0 75%, #7d5c1d); }
 .frame-1 { background: linear-gradient(135deg, #2b1a10, #6b4429 35%, #3e2616 60%, #7a5031); }
@@ -229,6 +230,8 @@ input[type=range] { accent-color: var(--accent); width: 100%; }
 .drop { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 26px; border: 1.5px dashed var(--line-2); border-radius: 12px; color: var(--muted); cursor: pointer; text-align: center; transition: border-color .2s, background .2s; }
 .drop:hover, .drop.hot { border-color: var(--accent); background: rgba(194, 54, 29, .05); color: var(--ink); }
 .drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.drop:has(.drop-sub) { flex-wrap: wrap; row-gap: 4px; }
+.drop-sub { flex-basis: 100%; font-size: 13px; color: var(--muted); }
 
 /* Picker */
 .pick-group { margin-bottom: 8px; }

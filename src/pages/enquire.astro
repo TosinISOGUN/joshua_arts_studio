@@ -3,6 +3,8 @@ import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import { site, abs } from "../lib/art";
 import { breadcrumbs } from "../lib/seo";
+// Cloudflare Turnstile (spam check) shows only once its site key is set at launch (HANDOVER Part 7).
+const turnstile = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
 ---
 <Base title="Enquire" page="Enquire"
   description={`Enquire about a creature or character design commission with ${site.name}. Share your idea, deadline and references; pricing is given by email.`}
@@ -13,12 +15,14 @@ import { breadcrumbs } from "../lib/seo";
   <section class="wrap enq" aria-label="Enquiry form">
     <div class="enq-l" data-reveal>
       <p class="say">Tell me about the creature or character you have in mind.</p>
-      <p>The form opens an email to me with your details filled in, or you can write to me directly.</p>
+      <p>Send the form and your enquiry comes straight to me, or you can write to me directly.</p>
       <p>{site.commissions.pricing}</p>
       <p><a class="tlink" href="/commissions">What I take on</a></p>
       <a class="mail" href={`mailto:${site.email}`}><Icon name="envelope-simple" size={24} /> {site.email}</a>
     </div>
     <form class="form" data-enquiry data-to={site.email} novalidate>
+      <input type="hidden" name="path" />
+      <label class="hp" aria-hidden="true">Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
       <div class="f2">
         <label class="field">Your name<input name="name" type="text" autocomplete="name" required /><span class="err" data-err="name" aria-live="polite"></span></label>
         <label class="field">Your email<input name="email" type="email" autocomplete="email" required /><span class="err" data-err="email" aria-live="polite"></span></label>
@@ -31,10 +35,18 @@ import { breadcrumbs } from "../lib/seo";
       </div>
       <label class="field">About the project<textarea name="details" rows="6" required></textarea><span class="err" data-err="details" aria-live="polite"></span></label>
       <label class="field">Reference links <small>(optional)</small><input name="refs" type="text" placeholder="Links to images or a mood board" /></label>
+      {turnstile && <div class="cf-turnstile" data-sitekey={turnstile} data-appearance="interaction-only" data-response-field-name="turnstile"></div>}
       <div class="form-foot">
         <button class="btn btn-accent" type="submit">Send enquiry <Icon name="arrow-right" size={18} /></button>
-        <p data-sent aria-live="polite">This opens your email app with everything filled in.</p>
+        <p data-sent aria-live="polite">I reply by email, to the address you give.</p>
       </div>
     </form>
+    <div class="enq-done" data-done hidden tabindex="-1">
+      <p class="enq-kicker">Enquiry sent</p>
+      <p class="say">Thank you, <span data-done-name></span>. Your enquiry is with me.</p>
+      <p>I will reply to <b data-done-email></b>. If you do not see my reply, check your spam folder, or write to me at <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      <button class="tlink" type="button" data-again>Send another enquiry</button>
+    </div>
   </section>
+  {turnstile && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 </Base>

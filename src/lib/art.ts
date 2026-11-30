@@ -47,7 +47,7 @@ const QUERY = `{
       "slug": slug.current, title, year, medium,
       "images": images[]{ "key": _key, alt, source, "file": image.asset->url,
         "width": image.asset->metadata.dimensions.width, "height": image.asset->metadata.dimensions.height },
-      "videos": coalesce(videos[]{ "src": file.asset->url, "poster": poster.asset->url, label }, [])
+      "videos": coalesce(videos[defined(file.asset)]{ "src": file.asset->url, "poster": poster.asset->url, label }, [])
     }
   }
 }`;
@@ -72,7 +72,9 @@ export const site: Site = { ...data.site, url: SITE_URL, wallText: data.site.wal
 
 // Hidden collections and works, and works without images, never reach the site; neither do empty collections.
 export const collections: Collection[] = data.collections.filter((c: any) => c.groups?.length).map((c: any) => {
-  const groups: Group[] = c.groups.map((g: any) => ({ ...g, images: g.images ?? [], videos: g.videos ?? [] }));
+  // A video without its own still uses the work's main image.
+  const groups: Group[] = c.groups.map((g: any) => ({ ...g, images: g.images ?? [],
+    videos: (g.videos ?? []).map((v: any) => ({ ...v, poster: v.poster || g.images[0].file, label: v.label || g.title })) }));
   const coverGroup = groups.find((g) => g.slug === c.cover?.group) ?? groups[0];
   const coverImg = coverGroup.images.find((i) => i.key === c.cover?.imageKey) ?? coverGroup.images[0];
   return {

@@ -81,7 +81,20 @@ A Worker cannot be moved between Cloudflare accounts, so we create it again from
 - [ ] Authentication: One-time PIN ticked. Save, then copy the application's **AUD tag**.
 - [ ] Login page (Reusable components > Custom pages > Access login page): organization name `Joshua Lindenblatt Studio`.
 
+## Part 6b. Enquiry emails (Cloudflare Email Routing)
+
+The enquiry form on /enquire sends each enquiry straight to Joshua as a branded email (`worker/enquiry.ts`). Until these steps are done, the form opens the visitor's own email app instead, as before.
+
+- [ ] joshstudio.org > **Email** > Email Routing > **Enable**. Let Cloudflare add its DNS records.
+- [ ] Email Routing > Destination addresses: add `joshua.m.lindenblatt@gmail.com`. Joshua clicks the link in the confirmation email Cloudflare sends him. Only verified addresses can receive enquiries.
+- [ ] Optional, spam check: Turnstile > **Add widget**, hostname `joshstudio.org`, mode Managed. Add the **site key** as a build variable `PUBLIC_TURNSTILE_SITE_KEY` (Worker > Settings > Build > Variables) and the **secret key** as the **Secret** `TURNSTILE_SECRET`. Without it, the form still has its quiet bot traps.
+- [ ] Optional, copies for testing: add Isogun Labs' test address as a second destination address (verify it the same way), then add it as the **Secret** `ENQUIRY_ALSO` on the Worker (several addresses: separate them with commas). Every enquiry then also arrives there. Delete the secret once testing is done (Part 9).
+- [ ] If Joshua later changes his email in the dashboard (Contact and links), verify the new address here too, or enquiries cannot be delivered.
+
 ## Part 7. Code changes for launch (one commit)
+
+- [ ] `wrangler.jsonc`: add the enquiry email binding and sender (Part 6b):
+      `"send_email": [{ "name": "EMAIL" }]` at the top level, and `"ENQUIRY_FROM": "enquiries@joshstudio.org"` in `"vars"`.
 
 - [ ] `wrangler.jsonc`: set `ACCESS_TEAM_DOMAIN` to Joshua's team domain and `ACCESS_AUD` to the tag from Part 6.
 - [ ] `wrangler.jsonc`: set `"workers_dev": false` and `"preview_urls": false`, so the site only answers on joshstudio.org.
@@ -95,6 +108,7 @@ A Worker cannot be moved between Cloudflare accounts, so we create it again from
 - [ ] https://joshstudio.org/api/me without signing in answers "Please sign in" (401).
 - [ ] Joshua changes a small thing, saves, presses **Publish**, and sees it on the site after about 4 minutes. Then he changes it back.
 - [ ] **Sign out** in the dashboard ends the session.
+- [ ] Send a test enquiry from a piece's **Enquire** button. Joshua receives the branded email with the piece shown, and pressing Reply answers the address typed in the form.
 - [ ] The response headers on joshstudio.org no longer include `X-Robots-Tag: noindex`. https://joshstudio.org/robots.txt and /sitemap.xml load.
 - [ ] Share links (WhatsApp, LinkedIn) show the right image and title.
 - [ ] Google Search Console: add joshstudio.org (Cloudflare can verify it in one click) and submit `https://joshstudio.org/sitemap.xml`.
@@ -104,6 +118,7 @@ A Worker cannot be moved between Cloudflare accounts, so we create it again from
 - [ ] Isogun's Cloudflare: delete the Worker `joshua-arts-studio` and its Access application `joshua-arts-studio - Cloudflare Workers`.
 - [ ] Isogun's Zero Trust: remove the policy `Joshua` (it allowed his email on our preview).
 - [ ] Sanity and Cloudflare: remove Isogun Labs as a member if we agreed not to keep access (Part 1).
+- [ ] Joshua's Worker: delete the `ENQUIRY_ALSO` secret and Isogun's destination address in Email Routing, unless we agreed to keep receiving copies (Part 1).
 - [ ] Delete local copies of old tokens: `.env` and `.dev.vars` in this folder.
 
 ## For Joshua

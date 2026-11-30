@@ -1,9 +1,10 @@
-// Cloudflare Worker in front of the static site. Only /api/* and /media/* reach it (run_worker_first in
+// Cloudflare Worker in front of the static site. Only /api/*, /media/* and /send-enquiry reach it (run_worker_first in
 // wrangler.jsonc); every other file is served straight from the static assets.
 //
 // /api/*   The dashboard's server side. Holds the Sanity write token as a Cloudflare secret, so it never reaches a
 //          browser. Every request must carry a valid Cloudflare Access login (verified below).
 // /media/* Answers byte-range requests with 206 (Safari only plays <video> that way).
+// /send-enquiry  The public enquiry form, emailed to Joshua (worker/enquiry.ts).
 //
 // Settings (wrangler.jsonc "vars" and Cloudflare secrets):
 //   SANITY_PROJECT_ID, SANITY_DATASET          which Sanity dataset to edit
@@ -11,7 +12,9 @@
 //   DEPLOY_HOOK_URL (secret)                   Cloudflare deploy hook; "Publish" calls it to rebuild the site
 //   ACCESS_TEAM_DOMAIN, ACCESS_AUD             Cloudflare Access team URL and the application's audience tag
 //   DEV_NO_AUTH = "1"                          local development only (.dev.vars), skips the Access check
-interface Env {
+import { enquiry, type EnquiryEnv } from "./enquiry";
+
+interface Env extends EnquiryEnv {
   ASSETS: { fetch: (req: Request) => Promise<Response> };
   SANITY_PROJECT_ID: string; SANITY_DATASET: string; SANITY_WRITE_TOKEN?: string; DEPLOY_HOOK_URL?: string;
   ACCESS_TEAM_DOMAIN?: string; ACCESS_AUD?: string; DEV_NO_AUTH?: string;
@@ -26,6 +29,10 @@ export default {
     if (url.pathname.startsWith("/api/")) {
       try { return await api(req, url, env); }
       catch (e) { return json({ error: e instanceof Error ? e.message : "Something went wrong" }, 500); }
+    }
+    if (url.pathname === "/send-enquiry") {
+      try { return await enquiry(req, env); }
+      catch (e) { console.error(e); return json({ error: "send-failed" }, 500); }
     }
     return media(req, env);
   },
@@ -77,7 +84,7 @@ function sanity(env: Env, path: string, init: RequestInit = {}) {
 const CONTENT = `{
   "site": *[_id == "siteSettings"][0],
   "collections": *[_type == "collection"] | order(order asc){ ..., "coverVideoUrl": coverVideo.asset->url, "coverPosterUrl": coverPoster.asset->url },
-  "artworks": *[_type == "artwork"] | order(order asc){ ..., "images": images[]{ ..., "url": image.asset->url } },
+  "artworks": *[_type == "artwork"] | order(order asc){ ..., "images": images[]{ ..., "url": image.asset->url }, "videos": videos[]{ ..., "url": file.asset->url, "posterUrl": poster.asset->url } },
   "assets": *[_id == "siteSettings"][0]{ "portrait": portrait.asset->url }
 }`;
 

@@ -361,6 +361,17 @@ a:hover > .print.stack::after { transform: rotate(3.5deg) translate(12px, 6px); 
 .err { color: var(--accent); font-size: 14px; font-weight: 600; min-height: 0; }
 .form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
 .form-foot p { margin: 0; font-size: 14px; color: var(--muted); max-width: 36ch; }
+.form-foot p.bad { color: var(--accent); }
+.form .btn[aria-busy="true"] { opacity: .7; cursor: progress; }
+/* Spam trap: off screen, never seen or reached by people. */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.enq-done { grid-column: 7 / span 6; align-self: start; padding: clamp(28px, 4vw, 44px); background: var(--mat); box-shadow: var(--shadow); outline: none; }
+.enq-done[hidden] { display: none; }
+.enq-done .say { margin-bottom: 18px; }
+.enq-done p { color: var(--ink-2); max-width: 46ch; }
+.enq-done a { color: inherit; }
+.enq-done .tlink { margin-top: 10px; border: 0; padding: 0 0 3px; font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; background-color: transparent; }
+.enq-kicker { margin: 0 0 14px; font: 700 12px/1 var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
 
 /* ---------- Footer ---------- */
 .ft { border-top: 1px solid var(--line); padding-block: clamp(48px, 9vh, 96px) 28px; }
@@ -442,7 +453,7 @@ a:hover > .print.stack::after { transform: rotate(3.5deg) translate(12px, 6px); 
   .info { position: static; grid-column: 1; grid-row: auto; }
   .about-img { grid-column: 1 / span 6; position: static; }
   .about-txt { grid-column: 1 / -1; }
-  .takes-l, .takes-r, .enq-l, .form { grid-column: 1 / -1; }
+  .takes-l, .takes-r, .enq-l, .form, .enq-done { grid-column: 1 / -1; }
 }
 @media (max-width: 767px) {
   :root { --hd-h: 64px; }

@@ -1,6 +1,6 @@
 // Collections: reorder and hide them, edit their text, and manage the works inside each one.
 import { useMemo, useState } from "react";
-import { api, key, ref, slugify, thumb, uniqueId, pickImage, type Artwork, type Collection, type Content, type Mutation, type ArtImage } from "./api";
+import { api, key, ref, slugify, thumb, uniqueId, pickImage, type Artwork, type Collection, type Content, type Mutation, type ArtImage, type ArtVideo } from "./api";
 import { Drawer, Drop, Field, Icon, Sortable, ask, moved, tell } from "./ui";
 
 type Save = (m: Mutation[], done: string) => Promise<boolean>;
@@ -128,7 +128,7 @@ function CollectionView({ c, content, save, back }: { c: Collection; content: Co
           <>
             <button type="button" className="tile-main" onClick={() => setEditing(w._id)}>
               <span className="print">{w.images[0]?.url ? <img src={thumb(w.images[0].url, 400, 400)} alt="" loading="lazy" /> : <span className="ph" />}</span>
-              <span className="tile-cap"><b>{w.title}</b><span>{w.year}{w.images.length > 1 ? ` · ${w.images.length} images` : ""}</span></span>
+              <span className="tile-cap"><b>{w.title}</b><span>{w.year}{w.images.length > 1 ? ` · ${w.images.length} images` : ""}{w.videos?.length ? ` · ${w.videos.length === 1 ? "1 video" : `${w.videos.length} videos`}` : ""}</span></span>
               {w.hidden && <span className="badge">Hidden</span>}
             </button>
             <div className="tile-tools">
@@ -146,6 +146,7 @@ function CollectionView({ c, content, save, back }: { c: Collection; content: Co
 // Add, replace or remove a collection's video cover. A new video uses the cover picture as its still (the old
 // still belonged to the old video), so the poster is cleared. Cloudflare accepts uploads up to 100 MB.
 const MAX_VIDEO_MB = 95;
+const VIDEO_LIMIT = `MP4, WebM or MOV, up to ${MAX_VIDEO_MB} MB. A clip of 10 to 20 seconds is usually under 20 MB.`;
 function CoverVideo({ c, save }: { c: Collection; save: Save }) {
   const [busy, setBusy] = useState("");
   const upload = async (files: File[]) => {
@@ -166,7 +167,7 @@ function CoverVideo({ c, save }: { c: Collection; save: Save }) {
   };
   return (
     <div className="cover-video">
-      <Drop onFiles={upload} accept="video/mp4,video/webm,video/quicktime" multiple={false} busy={busy}
+      <Drop onFiles={upload} accept="video/mp4,video/webm,video/quicktime" multiple={false} busy={busy} sub={VIDEO_LIMIT}
         label={c.coverVideoUrl ? "Replace the video: drop a new one here, or click to choose" : "Add a video cover: drop a video here, or click to choose"} />
       <p className="field-hint">MP4 works best. Keep it short (10 to 20 seconds) and without sound; it plays muted and on repeat.</p>
       {c.coverVideoUrl && !busy && <button type="button" className="btn-ghost sm danger" onClick={remove}><Icon name="trash" size={14} /> Remove video</button>}
@@ -184,8 +185,10 @@ function ArtworkEditor({ open, work, collection, content, save, close }: {
   const [colId, setColId] = useState(work?.collection._ref ?? collection._id);
   const [hidden, setHidden] = useState(!!work?.hidden);
   const [images, setImages] = useState<ArtImage[]>(work?.images ?? []);
+  const [videos, setVideos] = useState<ArtVideo[]>(work?.videos ?? []);
   const [busy, setBusy] = useState("");
-  const missingAlt = images.some((i) => !i.alt?.trim());
+  const [vidBusy, setVidBusy] = useState("");
+  const missingAlt = images.some((i) => !i.alt?.trim()) || videos.some((v) => !v.label?.trim());
   const ids = useMemo(() => new Set(content.artworks.map((a) => a._id)), [content.artworks]);
 
   const add = async (files: File[]) => {
@@ -200,9 +203,29 @@ function ArtworkEditor({ open, work, collection, content, save, close }: {
     setBusy("");
   };
 
+  // Videos play after the images on the work's page. A new video uses the main image as its still.
+  const addVideos = async (files: File[]) => {
+    const list = files.filter((f) => /^video\/(mp4|webm|quicktime)$/.test(f.type));
+    if (!list.length) return tell("That is not a video", "Choose a video file: MP4, WebM or MOV.");
+    for (const [n, f] of list.entries()) {
+      if (f.size > MAX_VIDEO_MB * 1024 * 1024) { await tell(`“${f.name}” is too large`, `It is ${Math.round(f.size / 1048576)} MB; videos must be under ${MAX_VIDEO_MB} MB. A short clip of 10 to 20 seconds is usually under 20 MB, and loads faster for visitors too.`); continue; }
+      setVidBusy(`Uploading ${list.length > 1 ? `video ${n + 1} of ${list.length}` : "the video"} (${Math.round(f.size / 1048576)} MB)…`);
+      try {
+        const up = await api.upload(f, "file");
+        setVideos((xs) => [...xs, { _type: "artVideo", _key: key(), label: "", file: { _type: "file", asset: ref(up.id) }, source: f.name, url: up.url }]);
+      } catch (e) { await tell(`“${f.name}” could not be uploaded`, (e as Error).message); }
+    }
+    setVidBusy("");
+  };
+  const removeVideo = async (i: number) => {
+    if (await ask({ title: "Remove this video?", body: "It comes off this work when you save. Until then you can close the panel without saving to keep it.", confirm: "Remove video", danger: true }))
+      setVideos((xs) => xs.filter((_, j) => j !== i));
+  };
+
   const submit = async () => {
     const clean = images.map(({ url, ...i }) => ({ ...i, alt: i.alt.trim() }));
-    const fields = { title: title.trim(), year: year.trim(), medium: medium.trim(), hidden, images: clean };
+    const cleanVideos = videos.map(({ url, posterUrl, ...v }) => ({ ...v, label: v.label.trim() }));
+    const fields = { title: title.trim(), year: year.trim(), medium: medium.trim(), hidden, images: clean, videos: cleanVideos };
     if (work) {
       const moving = colId !== work.collection._ref;
       const order = moving ? content.artworks.filter((a) => a.collection._ref === colId).length + 1 : work.order;
@@ -210,7 +233,7 @@ function ArtworkEditor({ open, work, collection, content, save, close }: {
     } else {
       const id = uniqueId("artwork", slugify(fields.title), ids);
       const order = content.artworks.filter((a) => a.collection._ref === colId).length + 1;
-      if (await save([{ create: { _id: id, _type: "artwork", ...fields, slug: { _type: "slug", current: id.replace(/^artwork-/, "") }, collection: ref(colId), order, videos: [] } }], `${fields.title} added`)) close();
+      if (await save([{ create: { _id: id, _type: "artwork", ...fields, slug: { _type: "slug", current: id.replace(/^artwork-/, "") }, collection: ref(colId), order } }], `${fields.title} added`)) close();
     }
   };
 
@@ -228,13 +251,13 @@ function ArtworkEditor({ open, work, collection, content, save, close }: {
     if (await save(m, `${work.title} deleted`)) close();
   };
 
-  const ready = title.trim() && images.length && !missingAlt && !busy;
+  const ready = title.trim() && images.length && !missingAlt && !busy && !vidBusy;
   return (
     <Drawer open={open} title={work ? work.title : "New work"} onClose={close}
       footer={<>
         {work && <button type="button" className="btn-ghost danger" onClick={remove}><Icon name="trash" size={16} /> Delete</button>}
         <span className="grow" />
-        {!ready && !busy && <span className="foot-hint">{!title.trim() ? "Add a title" : !images.length ? "Add at least one image" : missingAlt ? "Describe every image" : ""}</span>}
+        {!ready && !busy && <span className="foot-hint">{!title.trim() ? "Add a title" : !images.length ? "Add at least one image" : missingAlt ? (videos.some((v) => !v.label?.trim()) ? "Describe every video" : "Describe every image") : ""}</span>}
         <button type="button" className="btn" disabled={!ready} onClick={submit}>{work ? "Save changes" : "Add to collection"}</button>
       </>}>
       <div className="f2">
@@ -264,7 +287,21 @@ function ArtworkEditor({ open, work, collection, content, save, close }: {
         </>
       )} />
       <Drop onFiles={add} label="Drop images here, or click to choose" busy={busy} />
-      {work?.videos?.length ? <p className="note">This work also has {work.videos.length === 1 ? "a video" : `${work.videos.length} videos`}, kept as they are.</p> : null}
+
+      <h3 className="sub">Videos <span>They play after the images on the work's page.</span></h3>
+      {videos.length > 0 && <Sortable items={videos} className="img-list" itemClass="img-row" onMove={(a, b) => setVideos(moved(videos, a, b))} render={(v, i, handle) => (
+        <>
+          {handle}
+          <span className="print print-vid">{v.url ? <video src={v.url} poster={v.posterUrl ? thumb(v.posterUrl, 320) : images[0]?.url ? thumb(images[0].url, 320) : undefined} muted loop playsInline preload="metadata"
+            onMouseEnter={(e) => e.currentTarget.play().catch(() => {})} onMouseLeave={(e) => e.currentTarget.pause()} /> : <span className="ph" />}</span>
+          <Field label="Description" hint={!v.label?.trim() ? "Needed: describe what happens in the video, for people who cannot see it." : undefined}>
+            <input value={v.label ?? ""} placeholder="What does the video show?" className={!v.label?.trim() ? "needs" : ""}
+              onChange={(e) => setVideos(videos.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)))} />
+          </Field>
+          <button type="button" className="icon-btn" aria-label="Remove video" onClick={() => removeVideo(i)}><Icon name="x" /></button>
+        </>
+      )} />}
+      <Drop onFiles={addVideos} accept="video/mp4,video/webm,video/quicktime" label={videos.length ? "Add another video: drop it here, or click to choose" : "Add a video: drop it here, or click to choose"} busy={vidBusy} sub={`${VIDEO_LIMIT.replace("MB.", "MB each.")}`} />
     </Drawer>
   );
 }

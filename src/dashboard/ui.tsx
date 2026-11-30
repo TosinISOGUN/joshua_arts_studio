@@ -116,13 +116,13 @@ export function ConfirmHost() {
 }
 
 // Upload area: click or drop files.
-export function Drop({ onFiles, label, accept = "image/*", multiple = true, busy }: { onFiles: (f: File[]) => void; label: string; accept?: string; multiple?: boolean; busy?: string }) {
+export function Drop({ onFiles, label, accept = "image/*", multiple = true, busy, sub }: { onFiles: (f: File[]) => void; label: string; accept?: string; multiple?: boolean; busy?: string; sub?: string }) {
   const [hot, setHot] = useState(false);
   return (
     <label className={`drop${hot ? " hot" : ""}`} onDragOver={(e) => { e.preventDefault(); setHot(true); }} onDragLeave={() => setHot(false)}
       onDrop={(e) => { e.preventDefault(); setHot(false); onFiles([...e.dataTransfer.files]); }}>
       <input type="file" accept={accept} multiple={multiple} onChange={(e) => { onFiles([...(e.target.files ?? [])]); e.target.value = ""; }} />
-      <Icon name="upload" size={22} /><span>{busy || label}</span>
+      <Icon name="upload" size={22} /><span>{busy || label}</span>{sub && !busy && <small className="drop-sub">{sub}</small>}
     </label>
   );
 }

@@ -2,7 +2,7 @@
 export type Ref = { _type: "reference"; _ref: string };
 export type Pick = { _type: "pick"; _key: string; artwork: Ref; imageKey: string };
 export type ArtImage = { _type: "artImage"; _key: string; image: { _type: "image"; asset: Ref }; alt: string; source?: string; url?: string };
-export type ArtVideo = { _type: "artVideo"; _key: string; label: string; file?: unknown; poster?: unknown };
+export type ArtVideo = { _type: "artVideo"; _key: string; label: string; file?: { _type: "file"; asset: Ref }; poster?: { _type: "image"; asset: Ref }; source?: string; url?: string; posterUrl?: string };
 export type Artwork = {
   _id: string; _type: "artwork"; title: string; slug: { current: string }; year: string; medium: string;
   collection: Ref; order: number; hidden?: boolean; images: ArtImage[]; videos?: ArtVideo[];
