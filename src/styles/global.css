@@ -193,7 +193,7 @@ a:hover > .print.stack::after { transform: rotate(3.5deg) translate(12px, 6px); 
 
 /* ---------- Page heads ---------- */
 .pagehead { padding-top: calc(var(--hd-h) + clamp(40px, 9vh, 110px)); padding-bottom: clamp(32px, 6vh, 72px); }
-.h1 { font-size: clamp(64px, 12vw, 210px); font-weight: 760; font-stretch: 82%; letter-spacing: -0.022em; line-height: .84; }
+.h1 { font-size: clamp(min(64px, 16.5vw), 12vw, 210px); font-weight: 760; font-stretch: 82%; letter-spacing: -0.022em; line-height: .84; }
 .h1 .ln { display: inline-block; overflow: hidden; padding-bottom: .05em; vertical-align: top; }
 .h1 .ln > span { display: inline-block; animation: rise 1.1s var(--ease) both; }
 .ph-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; align-items: end; margin-top: 28px; animation: fade 1s .45s both; }
