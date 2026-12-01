@@ -83,7 +83,7 @@ function sanity(env: Env, path: string, init: RequestInit = {}) {
 // Everything the dashboard shows, including hidden collections and works.
 const CONTENT = `{
   "site": *[_id == "siteSettings"][0],
-  "collections": *[_type == "collection"] | order(order asc){ ..., "coverVideoUrl": coverVideo.asset->url, "coverPosterUrl": coverPoster.asset->url },
+  "collections": *[_type == "collection"] | order(order asc){ ..., "coverVideoUrl": coverVideo.asset->url, "coverPosterUrl": coverPoster.asset->url, "coverImageUrl": coverImage.asset->url },
   "artworks": *[_type == "artwork"] | order(order asc){ ..., "images": images[]{ ..., "url": image.asset->url }, "videos": videos[]{ ..., "url": file.asset->url, "posterUrl": poster.asset->url } },
   "assets": *[_id == "siteSettings"][0]{ "portrait": portrait.asset->url }
 }`;

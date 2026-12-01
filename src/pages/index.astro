@@ -15,7 +15,7 @@ const sigRatio = (art.signature.width / art.signature.height).toFixed(3);
 const posters: Record<string, string> = {};
 for (const c of collections) if (c.coverVideo) posters[c.slug] = await sized(c.coverVideo.poster, 1600);
 const coverOf = (c: (typeof collections)[number]) => c.cover.file;
-const coverAlt = (c: (typeof collections)[number]) => c.groups.find((g) => g.slug === c.cover.group)!.images.find((i) => i.file === c.cover.file)!.alt;
+const coverAlt = (c: (typeof collections)[number]) => c.cover.alt;
 ---
 <Base
   fullTitle

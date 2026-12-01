@@ -23,13 +23,13 @@ export function Collections({ content, save }: { content: Content; save: Save })
       <Sortable items={content.collections} className="rows" itemClass="row"
         onMove={(a, b) => save(reorder(moved(content.collections, a, b).map((c) => c._id)), "Order saved")}
         render={(c, _i, handle) => {
-          const cover = pickImage(content, c.cover);
+          const coverUrl = c.coverImageUrl || pickImage(content, c.cover)?.image?.url;
           const n = works(c).length;
           return (
             <>
               {handle}
               <button type="button" className="row-main" onClick={() => setOpenId(c._id)}>
-                <span className="print print-sm">{cover?.image?.url ? <img src={thumb(cover.image.url, 160, 160)} alt="" /> : <span className="ph" />}</span>
+                <span className="print print-sm">{coverUrl ? <img src={thumb(coverUrl, 160, 160)} alt="" /> : <span className="ph" />}</span>
                 <span className="row-text"><b>{c.title}</b><span>{n} {n === 1 ? "work" : "works"}{c.theme === "night" ? " · night theme" : ""}</span></span>
               </button>
               <Act className={`pill${c.hidden ? " off" : ""}`} busy={c.hidden ? "Showing…" : "Hiding…"} onClick={() => save([{ patch: { id: c._id, set: { hidden: !c.hidden } } }], c.hidden ? `${c.title} is shown` : `${c.title} is hidden`)}>
@@ -67,7 +67,7 @@ function CollectionView({ c, content, save, back }: { c: Collection; content: Co
   const [editing, setEditing] = useState<string | null>(null);   // artwork id, or "new"
   const [form, setForm] = useState({ title: c.title, description: c.description, theme: c.theme, bandFocus: c.bandFocus || "50% 50%" });
   const changed = form.title !== c.title || form.description !== c.description || form.theme !== c.theme || form.bandFocus !== (c.bandFocus || "50% 50%");
-  const cover = pickImage(content, c.cover);
+  const coverUrl = c.coverImageUrl || pickImage(content, c.cover)?.image?.url;
   const editingWork = works.find((w) => w._id === editing);
 
   const confirmRemove = async () => {
@@ -105,15 +105,15 @@ function CollectionView({ c, content, save, back }: { c: Collection; content: Co
         <div className="card">
           <h2 className="card-title">Cover</h2>
           {c.coverVideoUrl
-            ? <p className="note">This collection has a <b>video cover</b>. It plays on the home page band. The picture chosen with “Use as cover” shows on the Work page, and while the video loads.</p>
-            : <p className="note">Shown on the home page band and the Work page. Choose it from the works below with “Use as cover”, or add a video to make it move.</p>}
+            ? <p className="note">This collection has a <b>video cover</b>. It plays on the home page band. The cover picture shows on the Work page, and while the video loads.</p>
+            : <p className="note">Shown on the home page band and the Work page. Choose a picture from the works below with “Use as cover”, or upload one here. Upload a video to make it move.</p>}
           <div className="cover-box">
             {c.coverVideoUrl
-              ? <video key={c.coverVideoUrl} src={c.coverVideoUrl} poster={c.coverPosterUrl ? thumb(c.coverPosterUrl, 900) : cover?.image?.url ? thumb(cover.image.url, 900) : undefined}
+              ? <video key={c.coverVideoUrl} src={c.coverVideoUrl} poster={c.coverPosterUrl ? thumb(c.coverPosterUrl, 900) : coverUrl ? thumb(coverUrl, 900) : undefined}
                   muted loop autoPlay playsInline style={{ objectPosition: form.bandFocus }} />
-              : cover?.image?.url ? <img src={thumb(cover.image.url, 900)} alt="" style={{ objectPosition: form.bandFocus }} /> : <span className="ph" />}
+              : coverUrl ? <img src={thumb(coverUrl, 900)} alt="" style={{ objectPosition: form.bandFocus }} /> : <span className="ph" />}
           </div>
-          <CoverVideo c={c} save={save} />
+          <CoverUpload c={c} save={save} />
           <Field label="Which part of the cover to show on the home page band" hint="Slide to move the crop up or down.">
             <input type="range" min={0} max={100} value={parseInt(form.bandFocus.split(" ")[1]) || 50} onChange={(e) => setForm({ ...form, bandFocus: `50% ${e.target.value}%` })} />
           </Field>
@@ -133,7 +133,7 @@ function CollectionView({ c, content, save, back }: { c: Collection; content: Co
             </button>
             <div className="tile-tools">
               {handle}
-              {w.images[0] && <Act className="btn-ghost sm" busy="Saving…" onClick={() => save([{ patch: { id: c._id, set: { cover: { _type: "pick", artwork: ref(w._id), imageKey: w.images[0]._key } } } }], "Cover changed")}>Use as cover</Act>}
+              {w.images[0] && <Act className="btn-ghost sm" busy="Saving…" onClick={() => save([{ patch: { id: c._id, set: { cover: { _type: "pick", artwork: ref(w._id), imageKey: w.images[0]._key } }, unset: ["coverImage"] } }], "Cover changed")}>Use as cover</Act>}
             </div>
           </>
         )} />
@@ -143,32 +143,55 @@ function CollectionView({ c, content, save, back }: { c: Collection; content: Co
   );
 }
 
-// Add, replace or remove a collection's video cover. A new video uses the cover picture as its still (the old
-// still belonged to the old video), so the poster is cleared. Cloudflare accepts uploads up to 100 MB.
+// Upload a cover: a picture (used instead of the one picked from the works) or a video (plays on the home page
+// band). A new video uses the cover picture as its still (the old still belonged to the old video), so the poster
+// is cleared. Cloudflare accepts uploads up to 100 MB.
 const MAX_VIDEO_MB = 95;
+const MAX_IMAGE_MB = 20;
 const VIDEO_LIMIT = `MP4, WebM or MOV, up to ${MAX_VIDEO_MB} MB. A clip of 10 to 20 seconds is usually under 20 MB.`;
-function CoverVideo({ c, save }: { c: Collection; save: Save }) {
+const COVER_LIMIT = `Pictures (JPG, PNG or WebP) up to ${MAX_IMAGE_MB} MB · videos (MP4, WebM or MOV) up to ${MAX_VIDEO_MB} MB.`;
+const IMAGE_TYPES = /^image\/(jpeg|png|webp|avif)$/;
+const VIDEO_TYPES = /^video\/(mp4|webm|quicktime)$/;
+const mb = (f: File) => Math.max(1, Math.round(f.size / 1048576));
+function CoverUpload({ c, save }: { c: Collection; save: Save }) {
   const [busy, setBusy] = useState("");
   const upload = async (files: File[]) => {
-    const f = files.find((x) => /^video\/(mp4|webm|quicktime)$/.test(x.type));
-    if (!f) return tell("That is not a video", "Choose a video file: MP4, WebM or MOV.");
-    if (f.size > MAX_VIDEO_MB * 1024 * 1024) return tell("That video is too large", `It is ${Math.round(f.size / 1048576)} MB; videos must be under ${MAX_VIDEO_MB} MB. A short clip of 10 to 20 seconds is usually under 20 MB, and loads faster for visitors too.`);
+    const f = files.find((x) => IMAGE_TYPES.test(x.type) || VIDEO_TYPES.test(x.type));
+    if (!f) return tell("That file cannot be used as a cover", "Choose a picture (JPG, PNG or WebP) or a video (MP4, WebM or MOV).");
+    if (IMAGE_TYPES.test(f.type)) {
+      if (f.size > MAX_IMAGE_MB * 1024 * 1024) return tell("That picture is too large", `It is ${mb(f)} MB; pictures must be under ${MAX_IMAGE_MB} MB. Save it as a JPG or WebP and try again.`);
+      if (c.coverImageUrl && !(await ask({ title: "Replace the cover picture?", body: `“${f.name}” will be the cover instead of the current picture.`, confirm: "Replace picture", icon: "upload" }))) return;
+      setBusy(`Uploading the picture (${mb(f)} MB)…`);
+      try {
+        const up = await api.upload(f);
+        await save([{ patch: { id: c._id, set: { coverImage: { _type: "image", asset: ref(up.id) } } } }], c.coverImageUrl ? "Cover picture replaced" : "Cover picture added");
+      } catch (e) { tell("The picture could not be uploaded", (e as Error).message); }
+      return setBusy("");
+    }
+    if (f.size > MAX_VIDEO_MB * 1024 * 1024) return tell("That video is too large", `It is ${mb(f)} MB; videos must be under ${MAX_VIDEO_MB} MB. A short clip of 10 to 20 seconds is usually under 20 MB, and loads faster for visitors too.`);
     if (c.coverVideoUrl && !(await ask({ title: "Replace the cover video?", body: `“${f.name}” will play on the home page band instead of the current video.`, confirm: "Replace video", icon: "upload" }))) return;
-    setBusy(`Uploading the video (${Math.round(f.size / 1048576)} MB)…`);
+    setBusy(`Uploading the video (${mb(f)} MB)…`);
     try {
       const up = await api.upload(f, "file");
       await save([{ patch: { id: c._id, set: { coverVideo: { _type: "file", asset: ref(up.id) } }, unset: ["coverPoster"] } }], c.coverVideoUrl ? "Video replaced" : "Video cover added");
     } catch (e) { tell("The video could not be uploaded", (e as Error).message); }
     setBusy("");
   };
-  const confirmRemove = { title: "Remove the cover video?", body: "The cover picture will show on the home page band instead. You can add a video again at any time.", confirm: "Remove video", danger: true };
-  const remove = () => save([{ patch: { id: c._id, unset: ["coverVideo", "coverPoster"] } }], "Video removed");
+  const confirmRemoveVideo = { title: "Remove the cover video?", body: "The cover picture will show on the home page band instead. You can add a video again at any time.", confirm: "Remove video", danger: true };
+  const removeVideo = () => save([{ patch: { id: c._id, unset: ["coverVideo", "coverPoster"] } }], "Video removed");
+  const confirmRemovePicture = { title: "Remove the uploaded cover picture?", body: "The picture chosen from the works with “Use as cover” will be the cover again.", confirm: "Remove picture", danger: true };
+  const removePicture = () => save([{ patch: { id: c._id, unset: ["coverImage"] } }], "Cover picture removed");
   return (
     <div className="cover-video">
-      <Drop onFiles={upload} accept="video/mp4,video/webm,video/quicktime" multiple={false} busy={busy} sub={VIDEO_LIMIT}
-        label={c.coverVideoUrl ? "Replace the video: drop a new one here, or click to choose" : "Add a video cover: drop a video here, or click to choose"} />
-      <p className="field-hint">MP4 works best. Keep it short (10 to 20 seconds) and without sound; it plays muted and on repeat.</p>
-      {c.coverVideoUrl && !busy && <Act className="btn-ghost sm danger" busy="Removing…" confirm={confirmRemove} onClick={remove}><Icon name="trash" size={14} /> Remove video</Act>}
+      <Drop onFiles={upload} accept="image/jpeg,image/png,image/webp,image/avif,video/mp4,video/webm,video/quicktime" multiple={false} busy={busy} sub={COVER_LIMIT}
+        label="Upload a cover: drop a picture or a video here, or click to choose" />
+      <p className="field-hint">A picture replaces the cover chosen from the works. A video plays on the home page band: MP4 works best, kept short (10 to 20 seconds) and without sound, since it plays muted and on repeat.</p>
+      {!busy && (c.coverImageUrl || c.coverVideoUrl) && (
+        <div className="cover-remove">
+          {c.coverImageUrl && <Act className="btn-ghost sm danger" busy="Removing…" confirm={confirmRemovePicture} onClick={removePicture}><Icon name="trash" size={14} /> Remove uploaded picture</Act>}
+          {c.coverVideoUrl && <Act className="btn-ghost sm danger" busy="Removing…" confirm={confirmRemoveVideo} onClick={removeVideo}><Icon name="trash" size={14} /> Remove video</Act>}
+        </div>
+      )}
     </div>
   );
 }

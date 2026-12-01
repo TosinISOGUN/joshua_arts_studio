@@ -16,7 +16,7 @@ export type Video = { src: string; poster: string; label: string };
 export type Group = { slug: string; title: string; year: string; medium: string; images: Img[]; videos: Video[] };
 export type Collection = {
   slug: string; title: string; description: string; theme: "paper" | "night"; bandFocus: string;
-  cover: { group: string; file: string }; coverVideo?: { src: string; poster: string }; groups: Group[];
+  cover: { group: string; file: string; alt: string }; coverVideo?: { src: string; poster: string }; groups: Group[];
 };
 // A client review; `work` is the piece it was about, when it is still on the site.
 export type Review = { quote: string; name: string; context?: string; work?: { collection: string; group: string; title: string } };
@@ -42,6 +42,7 @@ const QUERY = `{
   "collections": *[_type == "collection" && hidden != true] | order(order asc){
     "slug": slug.current, title, description, theme, bandFocus,
     "cover": cover{ "group": artwork->slug.current, imageKey },
+    "coverImage": coverImage.asset->url,
     "coverVideo": coverVideo.asset->url, "coverPoster": coverPoster.asset->url,
     "groups": *[_type == "artwork" && references(^._id) && hidden != true && count(images) > 0] | order(order asc){
       "slug": slug.current, title, year, medium,
@@ -77,10 +78,13 @@ export const collections: Collection[] = data.collections.filter((c: any) => c.g
     videos: (g.videos ?? []).map((v: any) => ({ ...v, poster: v.poster || g.images[0].file, label: v.label || g.title })) }));
   const coverGroup = groups.find((g) => g.slug === c.cover?.group) ?? groups[0];
   const coverImg = coverGroup.images.find((i) => i.key === c.cover?.imageKey) ?? coverGroup.images[0];
+  // A picture uploaded just for the cover (not one of the works) wins over the one picked from the works.
+  const coverFile: string = c.coverImage || coverImg.file;
+  const coverAlt: string = c.coverImage ? c.title : coverImg.alt;
   return {
     slug: c.slug, title: c.title, description: c.description, theme: c.theme === "night" ? "night" : "paper",
-    bandFocus: c.bandFocus || "50% 50%", cover: { group: coverGroup.slug, file: coverImg.file },
-    ...(c.coverVideo ? { coverVideo: { src: c.coverVideo, poster: c.coverPoster || coverImg.file } } : {}),
+    bandFocus: c.bandFocus || "50% 50%", cover: { group: coverGroup.slug, file: coverFile, alt: coverAlt },
+    ...(c.coverVideo ? { coverVideo: { src: c.coverVideo, poster: c.coverPoster || coverFile } } : {}),
     groups,
   };
 });
