@@ -266,12 +266,12 @@ input[type=range] { accent-color: var(--accent); width: 100%; }
 
 
 /* Reviews */
-.reviews { display: grid; gap: 16px; }
-.review-card { margin: 0; }
+.reviews { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.review-card { margin: 0; min-width: 0; }
 .review-top { display: flex; align-items: center; gap: 8px; margin: -6px -6px 12px; }
 .review-who { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 16px; }
 .review-work { display: grid; gap: 8px; justify-items: start; }
-.review-linked { display: flex; align-items: center; gap: 12px; }
+.review-linked { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .review-linked b { font-weight: 650; }
 .review-card .field textarea { font-size: 16px; }
 
@@ -301,7 +301,7 @@ input[type=range] { accent-color: var(--accent); width: 100%; }
   .split, .f2 { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
-  .review-who { grid-template-columns: 1fr; }
+  .review-who { grid-template-columns: minmax(0, 1fr); }
   .rec { grid-template-columns: 1fr; }
   .row { flex-wrap: wrap; row-gap: 4px; padding: 8px 10px; }
   .row-main { flex-basis: 100%; }

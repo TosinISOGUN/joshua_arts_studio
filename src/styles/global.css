@@ -492,7 +492,11 @@ a:hover > .print.stack::after { transform: rotate(3.5deg) translate(12px, 6px); 
   .cap b { font-size: 16.5px; }
   .pn b { font-size: clamp(24px, 7vw, 36px); }
   .more { columns: 1; }
-  .next-up { grid-template-columns: 1fr 34vw; }
+  /* Side by side while the next title fits; a long word sends the picture to its own line instead of widening the page. */
+  .next-up { display: flex; flex-wrap: wrap; gap: 20px 24px; }
+  .next-up > span:first-child { flex: 1 1 0; }
+  .next-up > .print { flex: 0 0 34vw; margin-left: auto; }
+  .next-up b { display: block; font-size: min(44px, 11.5vw); overflow-wrap: break-word; }
   .about-img { grid-column: 2 / span 10; }
   .cv { grid-template-columns: 1fr; }
   .f2 { grid-template-columns: 1fr; }
