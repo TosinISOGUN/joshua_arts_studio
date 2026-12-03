@@ -33,9 +33,9 @@ export async function enquiry(req: Request, env: EnquiryEnv): Promise<Response> 
   try { body = await req.json(); } catch { return reply({ error: "Please try again." }, 400); }
   const str = (k: string) => (typeof body[k] === "string" ? (body[k] as string) : "").replace(/\r\n?/g, "\n").trim();
 
-  // Bots: a hidden field people never see, and forms sent faster than a person could fill them in. They are told
-  // it worked, so they do not try again.
-  if (str("website") || Number(body.elapsed) < 2500) return reply({ ok: true });
+  // Bots: a hidden field people never see, and forms sent faster than a person could fill them in, or with no
+  // timing at all (something posting here without using the form). They are told it worked, so they do not try again.
+  if (str("website") || !(Number(body.elapsed) >= 2500)) return reply({ ok: true });
 
   if (env.TURNSTILE_SECRET) {
     const form = new FormData();
