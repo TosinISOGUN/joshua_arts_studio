@@ -6,15 +6,15 @@
   "compatibility_date": "2025-11-01",
   // The Worker (worker/index.ts): the /dashboard API and byte-range answers for video.
   "main": "./worker/index.ts",
-  "workers_dev": true,
-  "preview_urls": true,
+  "workers_dev": false,
+  "preview_urls": false,
   // Public settings. Secrets (SANITY_WRITE_TOKEN, DEPLOY_HOOK_URL) are set in Cloudflare, never here.
   // ACCESS_TEAM_DOMAIN and ACCESS_AUD come from the Cloudflare Access application that guards /dashboard.
   "vars": {
     "SANITY_PROJECT_ID": "6r5xr1xl",
     "SANITY_DATASET": "production",
-    "ACCESS_TEAM_DOMAIN": "https://isogunlabs.cloudflareaccess.com",
-    "ACCESS_AUD": "6b41c974bcffde9fd61b762a51e2ae02450b7c45c654e3d5f1890c679481ff0d"
+    "ACCESS_TEAM_DOMAIN": "https://joshstudio.cloudflareaccess.com",
+    "ACCESS_AUD": "9e45d81feff3b2cd47f7de897a35930d58ca129502df6d42f97cf3fb2e1d79a4"
   },
   "assets": {
     "directory": "./dist",
