@@ -30,11 +30,10 @@ Every page has its own title, description, canonical URL and share image (`publi
 
 ## Hosting
 
-- **Cloudflare Workers** (`wrangler.jsonc`): static site plus the Worker for `/api/*` and `/media/*`. Cloudflare builds and deploys on every push to `dev`.
-- **Preview now:** https://joshua-arts-studio.oluwatomisinisogun.workers.dev, behind a Cloudflare Access sign-in and `noindex` (`public/_headers`).
-- **Launch:** joshstudio.org on Joshua's own accounts. Every step is in [HANDOVER.md](HANDOVER.md).
+- **Cloudflare Workers** (`wrangler.jsonc`): static site plus the Worker for `/api/*`, `/media/*` and `/send-enquiry`.
+- **Live:** https://joshstudio.org, on Joshua's own Cloudflare account. Cloudflare builds and deploys `main`; work on `dev` and merge into `main` to publish code.
+- Accounts, settings and open items are in [HANDOVER.md](HANDOVER.md).
 
 ## Still to come
 
-- The enquiry form opens the visitor's email app; it could send directly instead.
-- Dashboard: uploading videos, and showing one work in two collections.
+- Dashboard: showing one work in two collections.
