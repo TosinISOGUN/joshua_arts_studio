@@ -8,7 +8,7 @@ import { breadcrumbs } from "../lib/seo";
 const cw = collection("commissioned-works");
 const tilt = [-1.5, 1, -0.6, 1.4, -1, 0.6, -1.3, 0.9, -0.5];
 ---
-<Base title="Commissions" page="Commissions"
+<Base title="Commissions" page="Commissions" image={abs("/og/commissions.jpg")} imageAlt={`Creature and character design commissions by ${site.name}`}
   description={`Commission ${site.name} for creature or character design concepts. Send your idea, deadline and references; pricing is given by email.`}
   jsonld={[{ "@type": "WebPage", "@id": abs("/commissions"), url: abs("/commissions"), name: `Commission ${site.name}`, mainEntity: { "@type": "Service", "@id": abs("/commissions#service"), name: "Creature and character design concepts", provider: { "@id": abs("/#joshua") }, potentialAction: { "@type": "CommunicateAction", target: abs("/enquire") } } }, breadcrumbs([["Home", "/"], ["Commissions", "/commissions"]])]}>
   <section class="wrap pagehead">

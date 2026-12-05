@@ -6,7 +6,7 @@ import { breadcrumbs } from "../lib/seo";
 // Cloudflare Turnstile (spam check) shows only once its site key is set at launch (HANDOVER Part 7).
 const turnstile = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
 ---
-<Base title="Enquire" page="Enquire"
+<Base title="Enquire" page="Enquire" image={abs("/og/commissions.jpg")} imageAlt={`Creature and character design commissions by ${site.name}`}
   description={`Enquire about a creature or character design commission with ${site.name}. Share your idea, deadline and references; pricing is given by email.`}
   jsonld={[{ "@type": "ContactPage", "@id": abs("/enquire"), url: abs("/enquire"), name: `Enquire with ${site.name}`, about: { "@id": abs("/commissions#service") } }, breadcrumbs([["Home", "/"], ["Enquire", "/enquire"]])]}>
   <section class="wrap pagehead">

@@ -6,7 +6,7 @@ import displayFont from "@fontsource-variable/bricolage-grotesque/files/bricolag
 import textFont from "@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url";
 import Icon from "../components/Icon.astro";
 import { site, abs, collections, collectionUrl } from "../lib/art";
-import { person, website } from "../lib/seo";
+import { person, website, snippet } from "../lib/seo";
 
 interface Props {
   title: string;            // page part of the <title>; the home page passes the full title
@@ -21,6 +21,7 @@ interface Props {
   intro?: boolean;          // home only: the welcome screen before the gallery opens
 }
 const { title, description, image = abs("/og/home.jpg"), imageAlt = `Artwork by ${site.name}`, type = "website", jsonld = [], theme = "paper", page = "", fullTitle = false, intro = false } = Astro.props;
+const summary = snippet(description);
 const canonical = abs(Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "") || "/");
 const docTitle = fullTitle ? title : `${title} | ${site.name}`;
 const graph = { "@context": "https://schema.org", "@graph": [website(), person(), ...jsonld] };
@@ -35,8 +36,9 @@ const year = new Date().getFullYear();
   <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>{docTitle}</title>
-  <meta name="description" content={description} />
+  <meta name="description" content={summary} />
   <link rel="canonical" href={canonical} />
+  <meta name="robots" content="max-image-preview:large" />
   <meta name="author" content={site.name} />
   <meta name="theme-color" content={theme === "night" ? "#0d1716" : "#eeefeb"} />
   <meta name="color-scheme" content="light" />
@@ -45,19 +47,21 @@ const year = new Date().getFullYear();
   <meta property="og:locale" content="en_CA" />
   <meta property="og:type" content={type} />
   <meta property="og:title" content={docTitle} />
-  <meta property="og:description" content={description} />
+  <meta property="og:description" content={summary} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={image} />
+  <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content={imageAlt} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={docTitle} />
-  <meta name="twitter:description" content={description} />
+  <meta name="twitter:description" content={summary} />
   <meta name="twitter:image" content={image} />
   <meta name="twitter:image:alt" content={imageAlt} />
 
   <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="/icons/icon-512.png" sizes="512x512" type="image/png" />
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="sitemap" href="/sitemap.xml" />

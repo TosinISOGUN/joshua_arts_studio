@@ -20,7 +20,9 @@ const coverAlt = (c: (typeof collections)[number]) => c.cover.alt;
 <Base
   fullTitle
   title={`${site.name} | Artist, creature and character designer`}
-  description="Joshua Lindenblatt is a Canadian artist and graphic designer. Explore his creature and character design, illustration, the WYLD speculative biology compendium, graphic design and commissions."
+  description="Canadian artist and graphic designer Joshua Lindenblatt: creature and character design, illustration, the WYLD speculative biology compendium and commissions."
+  image={abs("/og/home.jpg")}
+  imageAlt={`${site.name}, artist, creature and character designer, with four of his artworks`}
   intro
   jsonld={[{ "@type": "WebPage", "@id": abs("/"), url: abs("/"), name: site.name, about: { "@id": abs("/#joshua") }, mainEntity: allCollectionsList() }]}
 >

@@ -2,12 +2,12 @@
 import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
 import Pic from "../../components/Pic.astro";
-import { collections, collectionUrl, countLabel, abs } from "../../lib/art";
+import { collections, collectionUrl, countLabel, abs, site } from "../../lib/art";
 import { allCollectionsList, breadcrumbs } from "../../lib/seo";
 const total = collections.reduce((s, c) => s + c.groups.length, 0);
 ---
-<Base title="Work" page="Work"
-  description={`All of Joshua Lindenblatt's work in one place: ${collections.map((c) => c.title).join(", ")}. ${total} works of illustration, creature design and graphic design.`}
+<Base title="Work" page="Work" image={abs("/og/work.jpg")} imageAlt={`Artwork by ${site.name}`}
+  description={`${total} works by Joshua Lindenblatt: ${collections.map((c) => c.title).join(", ")}. Illustration, creature design and graphic design.`}
   jsonld={[{ "@type": "CollectionPage", "@id": abs("/work"), url: abs("/work"), name: "Work by Joshua Lindenblatt", mainEntity: allCollectionsList() }, breadcrumbs([["Home", "/"], ["Work", "/work"]])]}>
   <section class="wrap pagehead">
     <h1 class="h1"><span class="ln"><span>Work</span></span></h1>

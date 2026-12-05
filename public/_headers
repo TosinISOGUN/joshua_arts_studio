@@ -5,5 +5,3 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  # PREVIEW ONLY: keeps the workers.dev address out of search results. Remove this line at launch on joshstudio.org.
-  X-Robots-Tag: noindex, nofollow

@@ -12,7 +12,7 @@ const DATASET = import.meta.env.PUBLIC_SANITY_DATASET || "production";
 const SITE_URL = "https://joshstudio.org";
 
 export type Img = { key: string; file: string; width: number; height: number; alt: string; source: string };
-export type Video = { src: string; poster: string; label: string };
+export type Video = { src: string; poster: string; label: string; uploaded?: string };
 export type Group = { slug: string; title: string; year: string; medium: string; images: Img[]; videos: Video[] };
 export type Collection = {
   slug: string; title: string; description: string; theme: "paper" | "night"; bandFocus: string;
@@ -48,7 +48,7 @@ const QUERY = `{
       "slug": slug.current, title, year, medium,
       "images": images[]{ "key": _key, alt, source, "file": image.asset->url,
         "width": image.asset->metadata.dimensions.width, "height": image.asset->metadata.dimensions.height },
-      "videos": coalesce(videos[defined(file.asset)]{ "src": file.asset->url, "poster": poster.asset->url, label }, [])
+      "videos": coalesce(videos[defined(file.asset)]{ "src": file.asset->url, "poster": poster.asset->url, "uploaded": file.asset->_createdAt, label }, [])
     }
   }
 }`;

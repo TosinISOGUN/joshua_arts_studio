@@ -14,6 +14,9 @@ public/media/
 public/og/*
 !public/og/home.jpg
 !public/og/about.jpg
+!public/og/about-card.jpg
+!public/og/work.jpg
+!public/og/commissions.jpg
 
 # Local Worker secrets (wrangler dev)
 .dev.vars

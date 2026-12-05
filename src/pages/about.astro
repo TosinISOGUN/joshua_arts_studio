@@ -6,8 +6,8 @@ import { site, abs } from "../lib/art";
 import { breadcrumbs } from "../lib/seo";
 const [lead, ...more] = site.bio;
 ---
-<Base title="About" page="About" type="profile" image={abs("/og/about.jpg")} imageAlt={`Portrait of ${site.name}`}
-  description={`About ${site.name} (Josh), a Canadian artist and graphic designer trained at ODE2 School of Art, Toronto Film School and Yorkville University. Skills, education and the tools he uses.`}
+<Base title="About" page="About" type="profile" image={abs("/og/about-card.jpg")} imageAlt={`Portrait of ${site.name}`}
+  description={`About ${site.name} (Josh), a Canadian artist and graphic designer trained at ODE2 School of Art, Toronto Film School and Yorkville University.`}
   jsonld={[{ "@type": "ProfilePage", "@id": abs("/about"), url: abs("/about"), name: `About ${site.name}`, mainEntity: { "@id": abs("/#joshua") } }, breadcrumbs([["Home", "/"], ["About", "/about"]])]}>
   <section class="wrap about">
     <div class="print about-img"><Pic file={site.portrait ?? "assets/site/joshua.webp"} alt={`Portrait of ${site.name} smiling, in a blue suit`} sizes="(max-width: 767px) 84vw, (max-width: 1023px) 50vw, 38vw" eager max={1100} /></div>
