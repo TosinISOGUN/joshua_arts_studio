@@ -26,6 +26,7 @@ const canonical = abs(Astro.url.pathname.replace(/\.html$/, "").replace(/\/index
 const docTitle = fullTitle ? title : `${title} | ${site.name}`;
 const graph = { "@context": "https://schema.org", "@graph": [website(), person(), ...jsonld] };
 const nav = [["Work", "/work"], ["About", "/about"], ["Commissions", "/commissions"]];
+// The build year; site.ts swaps in the visitor's current year, so the footer turns over on 1 January without a rebuild.
 const year = new Date().getFullYear();
 ---
 <!doctype html>
@@ -137,7 +138,7 @@ const year = new Date().getFullYear();
       {/* Easter egg: the © opens Joshua's dashboard. Looks like plain text; kept out of tab order and screen readers
           (it is his private shortcut, and the dashboard still asks for a sign-in). */}
       <div class="ft-small">
-        <p><a class="egg" href="/dashboard" rel="nofollow" tabindex="-1" aria-hidden="true">&copy;</a> {year} {site.name}, {site.studio}</p>
+        <p><a class="egg" href="/dashboard" rel="nofollow" tabindex="-1" aria-hidden="true">&copy;</a> <span data-year>{year}</span> {site.name}, {site.studio}</p>
         {/* Credit for the studio that designed and built the site, at Joshua's invitation. */}
         <p class="ft-credit">Website by <a href="https://isogunlabs.com/" target="_blank" rel="noopener">Isogun Labs<span class="sr"> (opens in a new tab)</span></a></p>
       </div>

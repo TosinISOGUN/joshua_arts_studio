@@ -3,6 +3,9 @@ const root = document.documentElement;
 root.classList.add("js");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// Copyright year: the HTML carries the year the site was built in, so show the visitor's current year instead.
+for (const el of document.querySelectorAll("[data-year]")) el.textContent = String(new Date().getFullYear());
+
 // Header: solid once scrolled, tucks away on the way down, returns on the way up
 // and as soon as scrolling stops.
 const hd = document.querySelector<HTMLElement>("[data-hd]");
